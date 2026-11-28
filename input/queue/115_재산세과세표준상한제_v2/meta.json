@@ -1,0 +1,110 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 지방세법 시행령 재산세 과세표준상한제 · 행정안전부 보도자료",
+  "youtube_title": "집값은 그대론데 재산세는 왜 또 오를까요 #재산세 #과세표준상한제",
+  "youtube_description": "재산세 과세표준상한제는 집값(공시가격)이 많이 올라도, 재산세 계산 기준이 되는 과세표준은 전년보다 5퍼센트까지만 오르도록 묶어두는 제도예요(보유 주택 수와 관계없이 적용).\n\n문제는 이 5퍼센트를 넘는 나머지 금액이 사라지는 게 아니라 다음 해로 그대로 넘어간다는 점이에요. 그래서 올해 집값이 그대로이거나 크게 안 올라도, 작년에 못 다 오른 부분이 남아있으면 재산세가 또 오를 수 있어요. (영상 속 140만 원·110만 원·30만 원은 이해를 돕기 위한 가정 금액입니다.)\n\n내 집의 과세표준이 얼마나 밀려 있는지는 재산세 고지서에서 바로 확인할 수 있어요.\n\n출처: 지방세법 시행령 재산세 과세표준상한제, 행정안전부 보도자료\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#재산세 #과세표준상한제 #부동산세금 #보유세 #지방세 #부동산정책 #재테크 #shorts",
+  "tags": "재산세,과세표준상한제,부동산세금,보유세,지방세",
+  "tiktok_caption": "집값은 그대론데 재산세는 왜 또 오를까요? 작년에 못 다 오른 세금이 내년으로 넘어가서 그래요 😮 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분 동네는 작년보다 얼마나 올랐어요? #재산세 #과세표준상한제 #부동산세금",
+  "instagram_caption": "집값은 그대론데 재산세는 왜 또 오를까요? 작년에 못 다 오른 세금이 내년으로 넘어가서 그래요 😮 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분 동네는 작년보다 얼마나 올랐어요? #재산세 #과세표준상한제 #부동산세금",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "집값 그대론데 세금 올라요?",
+      "caption": "집값 그대론데\n{세금}이 올라요?",
+      "image_prompt": "photorealistic Korean apartment complex exterior under a clear blue sky, tall residential towers, bright daylight, high detail, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "결론부터 말하면, 작년에 못 오른 세금이 남아있으면 올해 또 올라요.",
+      "caption": "결론\n작년에 {못 다 오른 세금}이\n남아있으면 또 올라요",
+      "image_prompt": "photorealistic wooden desk with a calculator and a small potted plant, warm lamp light, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "재산세 과세표준은 법으로 1년에 최대 5퍼센트까지만 오를 수 있어요.",
+      "caption": "과세표준 연간 상한",
+      "big": "연 5%",
+      "badge": "법정 한도"
+    },
+    {
+      "kind": "photo",
+      "voice": "집값이 그보다 많이 뛰면, 못 오른 나머지는 다음 해로 넘어가요.",
+      "caption": "못 오른 나머지는\n{다음 해}로 넘어가요",
+      "image_prompt": "photorealistic city skyline at dusk with glowing apartment windows, soft bokeh lights, cinematic, no text"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어 재산세가 원래 140만 원까지 올라야 하는 집이 있어요.",
+      "caption": "예를 들어\n원래는 {140만 원}",
+      "amount": 140,
+      "unit": "만 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "timeline",
+      "voice": "상한 때문에 올해는 110만 원까지만 올랐어요.",
+      "caption": "상한 때문에\n올해는 {110만 원}까지만",
+      "active": [1],
+      "cards": [
+        {"date": "작년", "who": "이미 상한 꽉 채움", "color": "white"},
+        {"date": "올해", "who": "상한 110만 원까지만", "color": "gold"},
+        {"date": "내년", "who": "남은 30만 원 반영돼서 또 오름", "color": "red"}
+      ]
+    },
+    {
+      "kind": "timeline",
+      "voice": "못 오른 나머지 30만 원은 사라지지 않고 쌓여요.",
+      "caption": "{못 오른 30만 원}은\n사라지지 않아요",
+      "active": [1, 2],
+      "cards": [
+        {"date": "작년", "who": "이미 상한 꽉 채움", "color": "white"},
+        {"date": "올해", "who": "상한 110만 원까지만", "color": "gold"},
+        {"date": "내년", "who": "남은 30만 원 반영돼서 또 오름", "color": "red"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 내년에도 집값이 똑같으면, 세금은 어떻게 될까요?",
+      "caption": "근데 {내년에도} 집값이\n똑같으면?",
+      "image_prompt": "photorealistic front door of a quiet suburban house at dusk, warm glowing window light, shallow depth of field, no text"
+    },
+    {
+      "kind": "timeline",
+      "voice": "남은 30만 원이 반영돼서 또 올라요.",
+      "caption": "{남은 30만 원}이\n반영돼서 또 올라요",
+      "active": [2],
+      "sfx": "ding",
+      "cards": [
+        {"date": "작년", "who": "이미 상한 꽉 채움", "color": "white"},
+        {"date": "올해", "who": "상한 110만 원까지만", "color": "gold"},
+        {"date": "내년", "who": "남은 30만 원 반영돼서 또 오름", "color": "red"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "voice": "그래서 집값이 그대로여도 재산세는 더 오를 수 있어요.",
+      "caption": "집값이 안정돼도\n{몇 년 더} 오를 수 있어요",
+      "image_prompt": "photorealistic wooden desk with a cup of tea and a pair of reading glasses, soft morning light, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "내 과세표준이 밀려있는지는 재산세 고지서에서 확인할 수 있어요.",
+      "caption": "확인 방법",
+      "big": "고지서 확인"
+    },
+    {
+      "kind": "photo",
+      "voice": "집 가진 가족에게 이 영상을 꼭 보내주세요.",
+      "caption": "집 가진 가족에게\n{꼭 보내}주세요",
+      "image_prompt": "photorealistic brass house key resting next to a small model house on a wooden table, soft warm light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분 동네는 작년보다 얼마나 올랐어요?",
+      "caption": "여러분 동네는\n{얼마나} 올랐어요?",
+      "image_prompt": "photorealistic night cityscape with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

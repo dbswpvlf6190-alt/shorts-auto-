@@ -502,14 +502,20 @@ def extra_slot_open(names):
     now = datetime.now()
     if now.hour < EXTRA_FROM_HOUR:
         return False
+    one_a_day = now.date().isoformat() <= ONE_SHORT_A_DAY_UNTIL
     for n in names:
         item_dir = os.path.join(QUEUE_DIR, n)
         done = os.path.join(item_dir, "done.txt")
-        if is_extra(item_dir) and os.path.exists(done):
+        if (is_extra(item_dir) or one_a_day) and os.path.exists(done):
             with open(done, "r", encoding="utf-8") as f:
                 if f.read().strip()[:10] == now.date().isoformat():
                     return False
     return True
+
+
+# 2026-11-29 사장님 "ㄱㄱ": 하루 2편 날(107·114)에 노출이 거의 0이었던 가설을 시험 — 이 날짜까지는 쇼츠를 하루 1편만.
+# 오늘 이미 쇼츠(일반이든 추가분이든)가 나갔으면 추가분은 다음 날로 미룬다. 12/21부터 원래대로(하루 2편 허용).
+ONE_SHORT_A_DAY_UNTIL = "2026-12-20"
 
 
 def main():

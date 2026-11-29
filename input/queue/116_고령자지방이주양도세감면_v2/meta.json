@@ -1,0 +1,99 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 2026년 세제개편안(기획재정부 2026-08-03 발표), 뉴시스·데일리안 보도",
+  "youtube_title": "65세 이상 수도권 집 팔고 지방 가면 양도세 반값, 1년 늦으면 30%만 깎아줍니다 #양도세 #고령자특례",
+  "youtube_description": "65세 이상이고 수도권 1세대 1주택자가 집을 팔고 비수도권으로 이주하면 양도소득세를 깎아주는 특례가 2026년 세제개편안에 담겼어요(아직 국회 통과 전인 정부안입니다).\n\n2027년에 파는 경우 양도세의 50퍼센트(최대 5억 원)를, 2028년에 파는 경우 30퍼센트(최대 3억 원)를 깎아주는데, 한 해 늦게 팔수록 혜택이 줄어들어요. 집은 5년 이상 보유하고 2년 이상 거주해야 하고, 판 뒤 6개월 안에 비수도권으로 옮겨야 해요. 5년 안에 수도권 주택을 다시 사거나 돌아오면 깎아준 세금을 다시 추징당해요.\n\n(영상 속 8000만 원·4000만 원·5600만 원은 이해를 돕기 위한 가정 금액입니다. 실제 시행 여부와 세부 내용은 국회 심의 결과에 따라 달라질 수 있어요.)\n\n출처: 2026년 세제개편안(기획재정부, 2026-08-03 발표) 보도자료\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#양도세 #고령자특례 #부동산세금 #세제개편 #지방이주 #부동산정책 #재테크 #shorts",
+  "tags": "양도세,고령자특례,부동산세금,세제개편,지방이주",
+  "tiktok_caption": "수도권 집 팔고 지방 가면 양도세 반값인데, 1년만 늦게 팔아도 혜택이 반토막이에요 😮 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 부모님은 지방으로 내려갈 계획 있으세요? #양도세 #고령자특례 #부동산세금",
+  "instagram_caption": "수도권 집 팔고 지방 가면 양도세 반값인데, 1년만 늦게 팔아도 혜택이 반토막이에요 😮 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 부모님은 지방으로 내려갈 계획 있으세요? #양도세 #고령자특례 #부동산세금",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "내년 넘기면 세금 더 내요?",
+      "caption": "{내년} 넘기면\n세금 [더] 내요?",
+      "image_prompt": "photorealistic apartment complex exterior in a Korean city under a clear sky, tall residential towers, bright daylight, high detail, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "결론부터 말하면, 65세 이상이 수도권 집 팔고 지방 가면 양도세를 깎아줘요.",
+      "caption": "결론\n{수도권 집} 팔고 지방 가면\n양도세를 깎아줘요",
+      "image_prompt": "photorealistic wooden desk with a calculator and a cup of coffee, warm lamp light, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "그런데 언제 파느냐에 따라 깎아주는 비율이 달라요.",
+      "caption": "언제 파느냐에 따라\n{비율}이 달라요",
+      "big": "비율이 달라요"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어 양도세가 8000만 원 나오는 집이 있어요.",
+      "caption": "예를 들어\n양도세 {8000만 원}",
+      "amount": 8000,
+      "unit": "만 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "timeline",
+      "voice": "2027년에 팔면 50퍼센트를 깎아줘서 4000만 원만 내요.",
+      "caption": "2027년에 팔면\n{4000만 원}만 내요",
+      "active": [0],
+      "cards": [
+        {"date": "2027년", "who": "50% 감면, 4000만 원만", "color": "gold"},
+        {"date": "2028년", "who": "30% 감면, 5600만 원", "color": "white"},
+        {"date": "2029년~", "who": "감면 없음, 8000만 원", "color": "red"}
+      ]
+    },
+    {
+      "kind": "timeline",
+      "voice": "2028년에 팔면 30퍼센트만 깎아줘서 5600만 원을 내요.",
+      "caption": "2028년엔\n{5600만 원}을 내요",
+      "active": [1],
+      "cards": [
+        {"date": "2027년", "who": "50% 감면, 4000만 원만", "color": "gold"},
+        {"date": "2028년", "who": "30% 감면, 5600만 원", "color": "white"},
+        {"date": "2029년~", "who": "감면 없음, 8000만 원", "color": "red"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "voice": "조건도 있어요, 양도 뒤 6개월 안에 지방으로 이사해야 해요.",
+      "caption": "양도 뒤 {6개월} 안에\n지방으로 이사해야 해요",
+      "image_prompt": "photorealistic countryside village street lined with traditional houses, autumn trees, soft morning light, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 혜택 받고 5년 안에 수도권으로 다시 돌아오면 어떻게 될까요?",
+      "caption": "근데 {5년} 안에\n다시 돌아오면?",
+      "image_prompt": "photorealistic empty highway stretching toward a distant city skyline at dusk, long exposure light trails, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "받은 감면액을 전부 다시 내야 해요.",
+      "caption": "{감면액}을\n전부 다시 내요",
+      "big": "감면액 반환",
+      "badge": "5년 이내",
+      "sfx": "ding"
+    },
+    {
+      "kind": "big",
+      "voice": "집은 5년 넘게 보유하고, 2년은 계속 살아야 조건에 맞아요.",
+      "caption": "{5년 보유}·{2년 거주}\n조건을 채워야 해요",
+      "big": "5년 보유·2년 거주"
+    },
+    {
+      "kind": "photo",
+      "voice": "수도권에 집 가진 부모님께 이 영상을 꼭 보내주세요.",
+      "caption": "부모님께\n{꼭 보내}주세요",
+      "image_prompt": "photorealistic brass house key resting on a wooden table next to a small potted plant, soft warm light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분 부모님은 지방으로 내려갈 계획 있으세요?",
+      "caption": "부모님은 {지방}으로\n내려갈 계획 있으세요?",
+      "image_prompt": "photorealistic night cityscape with illuminated apartment windows, soft bokeh lights, cinematic view, no text"
+    }
+  ]
+}

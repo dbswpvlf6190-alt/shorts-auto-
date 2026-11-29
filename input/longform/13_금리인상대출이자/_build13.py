@@ -352,7 +352,7 @@ meta = {
         'style': 'v7', 'lines': ['"또 올랐다"', '내 대출 [언제] 오를까?'],
         'art_prompt': f'on the right third {HOST}, head and shoulders, shocked expression with wide eyes and mouth slightly open, his whole head visible with space above it; '
                       'on the left side a small house model on a dark table under a huge glowing red 3D arrow pointing upward, a large red LED sign showing 3.25%, dark room with warm golden and red light',
-        'shift_up': 0.06, 'brightness': 1.08},
+        'shift_up': 0.26, 'brightness': 1.08},
     'thumbnail_b': {
         'style': 'v7', 'lines': ['"3억 빌렸는데"', '이자가 [얼마나] 더?'],
         'art_prompt': f'on the right third {HOST}, head and shoulders, worried expression looking down at a smartphone in his hand, his whole head visible with space above it; '

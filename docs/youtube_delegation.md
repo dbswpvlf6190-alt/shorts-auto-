@@ -27,3 +27,4 @@
 - 사실 확인·숫자 지어내지 않기, 썸네일은 궁금증으로, 숫자는 카드·목소리는 비유, AI 표시(synthetic) 유지.
 - 쇼츠 하루 1편 시험(~12/20, `ONE_SHORT_A_DAY_UNTIL`)과 롱폼 10~13분 결정은 사장님 결정이라 그대로.
 - 도구: 업로드 `scripts/youtube_upload.py`·`scripts/upload_longform.py`(제목·썸네일 수정도 같은 API 자격 증명 사용).
+- 제목 시험 도구: `scripts/ab_title.py` (apply·check·revert), 기록 `docs/ab_tests.json`·`docs/ab_tests.md`.

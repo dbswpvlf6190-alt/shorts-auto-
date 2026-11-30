@@ -1,0 +1,94 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 국세청 종합부동산세 납부유예 안내, 조세일보 등 보도",
+  "youtube_title": "집 한 채에 60세 넘었으면 종부세 12월 12일까지 미룰 수 있습니다 #종부세 #납부유예",
+  "youtube_description": "1세대 1주택자이면서 60세 이상이거나, 5년 이상 보유했다면 올해 종합부동산세(종부세) 납부를 미룰 수 있어요. 신청 기한은 12월 12일까지입니다(종부세 납부 기간은 12월 1일부터 15일까지).\n\n소득 기준도 있어요. 직전 과세기간 총급여가 7천만 원 이하, 또는 종합소득금액이 6천만 원 이하여야 하고, 해당 연도 종부세액이 100만 원을 넘어야 신청할 수 있어요.\n\n다만 유예를 받으려면 담보를 제공해야 하고, 유예 기간 중 집을 팔거나 증여·상속하면 그때 미뤄둔 세금과 이자를 한 번에 정산해야 해요. (영상 속 150만 원은 이해를 돕기 위한 가정 금액입니다.)\n\n출처: 국세청 종합부동산세 납부유예 안내, 조세일보 등 보도\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#종부세 #납부유예 #부동산세금 #종합부동산세 #고령자특례 #부동산정책 #재테크 #shorts",
+  "tags": "종부세,납부유예,고령자특례,부동산세금,종합부동산세",
+  "tiktok_caption": "60세 넘었는데 종부세를 그대로 냈다고요 😮 12월 12일까지 신청하면 미룰 수 있어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 부모님은 신청하셨어요? #종부세 #납부유예 #부동산세금",
+  "instagram_caption": "60세 넘었는데 종부세를 그대로 냈다고요 😮 12월 12일까지 신청하면 미룰 수 있어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 부모님은 신청하셨어요? #종부세 #납부유예 #부동산세금",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "60세인데 세금 또 냈어요?",
+      "caption": "60세인데\n세금 또 냈어요?",
+      "image_prompt": "photorealistic Korean apartment complex at dusk, warm lights glowing in windows, quiet residential street, shallow depth of field, cinematic, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "집 한 채에 60세 이상이거나 5년 넘게 보유했으면 종부세를 미룰 수 있어요.",
+      "caption": "결론\n{60세 이상} 또는\n{5년 이상 보유}면 미뤄요",
+      "image_prompt": "photorealistic Korean apartment complex exterior on a clear bright morning, tall residential towers, blue sky, high detail, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "신청 기한은 12월 12일까지예요.",
+      "caption": "신청 기한\n{12월 12일}까지",
+      "big": "12/12까지",
+      "badge": "넘기면 전액 납부"
+    },
+    {
+      "kind": "timeline",
+      "voice": "나이나 보유기간, 둘 중 하나만 맞아도 돼요.",
+      "caption": "{나이} 또는 {보유기간}\n하나만 맞으면 유예",
+      "active": "all",
+      "cards": [
+        {"date": "60세 이상", "who": "유예 가능", "color": "gold"},
+        {"date": "5년 이상 보유", "who": "유예 가능", "color": "gold"},
+        {"date": "둘 다 아니면", "who": "전액 납부", "color": "red"}
+      ]
+    },
+    {
+      "kind": "big",
+      "voice": "소득 기준도 있어요, 총급여가 7천만 원 이하면 돼요.",
+      "caption": "소득 기준\n총급여 [7천만 원] 이하",
+      "big": "총급여 7천만원 이하"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어 종부세가 한 해 150만 원인 집이 있어요.",
+      "caption": "예를 들어\n종부세 {150만 원}",
+      "amount": 150,
+      "unit": "만 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "photo",
+      "voice": "그 돈은 지금 안 내고, 나중에 집을 팔 때 같이 내요.",
+      "caption": "지금 안 내고\n집 팔 때 같이 내요",
+      "image_prompt": "photorealistic modern bank branch exterior with large glass windows, daytime, shallow depth of field, cinematic, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 59세인데 5년 넘게 살았으면 안 될까요?",
+      "caption": "근데 {59세}인데\n5년 넘게 살았으면?",
+      "image_prompt": "photorealistic countryside house exterior surrounded by autumn trees, soft morning light, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "아니에요, 나이는 상관없이 돼요.",
+      "caption": "{나이 상관없이}\n가능해요",
+      "big": "나이 상관없이 가능",
+      "sfx": "ding"
+    },
+    {
+      "kind": "big",
+      "voice": "다만 담보를 맡겨야 하고, 집을 팔거나 물려주면 그때 정산해요.",
+      "caption": "[담보] 필요\n팔면 그때 정산",
+      "big": "담보 필요·정산 필수"
+    },
+    {
+      "kind": "photo",
+      "voice": "부모님께 꼭 보내드리세요.",
+      "caption": "부모님께\n{꼭 보내}드리세요",
+      "image_prompt": "photorealistic brass house key resting beside a small potted plant on a wooden table, warm soft light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "부모님은 신청하셨어요?",
+      "caption": "부모님은\n{신청}하셨어요?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

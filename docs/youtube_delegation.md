@@ -28,3 +28,4 @@
 - 쇼츠 하루 1편 시험(~12/20, `ONE_SHORT_A_DAY_UNTIL`)과 롱폼 10~13분 결정은 사장님 결정이라 그대로.
 - 도구: 업로드 `scripts/youtube_upload.py`·`scripts/upload_longform.py`(제목·썸네일 수정도 같은 API 자격 증명 사용).
 - 제목 시험 도구: `scripts/ab_title.py` (apply·check·revert), 기록 `docs/ab_tests.json`·`docs/ab_tests.md`.
+- **새 롱폼 썸네일 시험(12/1~):** 공개 직후 Studio → 동영상 세부정보 → 썸네일 옵션(⋮) → A/B 테스팅 → 썸네일 2에 thumb_b.png 업로드 → 테스트 설정 → 저장. 노출은 공개 첫 주에 몰리므로 미루지 말 것. Chrome 확장(파일 업로드 도구) 필요.

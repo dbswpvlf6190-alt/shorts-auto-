@@ -1,0 +1,147 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 국회 재정경제기획위원회 세제개편안 심의(2026-11-30), 관련 보도",
+  "youtube_title": "같은 집인데 언제 파느냐에 따라 양도세가 8000만 원 갈립니다 #양도소득세 #다주택자",
+  "youtube_description": "국회 재정경제기획위원회가 지난달 30일, 다주택자 양도소득세 중과세율을 낮추는 세제개편안을 정부 원안대로 의결했어요. 아직 국회 본회의를 통과해야 확정되는 내용입니다.\n\n지금은 조정대상지역 2주택자가 집을 팔면 기본 양도세에 20퍼센트포인트를, 3주택 이상은 30퍼센트포인트를 더 내요. 개정안이 그대로 시행되면 2027년엔 각각 5퍼센트포인트, 10퍼센트포인트로 줄고, 2028년엔 10퍼센트포인트, 15퍼센트포인트로 다시 오른 뒤 2029년부터는 지금 수준으로 돌아갑니다.\n\n양도차익 5억 원인 2주택자를 기준으로 하면, 2027년에 팔 때가 2029년에 팔 때보다 양도세를 약 8200만 원 덜 내는 것으로 추산돼요. (영상 속 금액은 이해를 돕기 위한 가정입니다.)\n\n출처: 국회 재정경제기획위원회 세제개편안 심의(2026-11-30), 관련 보도\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#양도소득세 #다주택자양도세 #양도세중과 #세제개편안 #부동산세금 #부동산정책 #부동산 #재테크 #shorts",
+  "tags": "양도소득세,다주택자양도세,양도세중과,세제개편안,부동산세금",
+  "tiktok_caption": "같은 집인데 파는 시점 따라 양도세가 8000만 원 갈린다고요? 😱 다주택자 양도세 중과완화 세제개편안, 아직 국회 본회의 전이지만 미리 알아두세요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분은 지금 파실 건가요, 내년까지 기다리실 건가요? #양도소득세 #다주택자양도세 #세제개편안",
+  "instagram_caption": "같은 집인데 파는 시점 따라 양도세가 8000만 원 갈린다고요? 😱 다주택자 양도세 중과완화 세제개편안, 아직 국회 본회의 전이지만 미리 알아두세요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분은 지금 파실 건가요, 내년까지 기다리실 건가요? #양도소득세 #다주택자양도세 #세제개편안",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "올해 팔았는데 손해라고요?",
+      "caption": "올해 팔았는데\n{손해}라고요?",
+      "image_prompt": "photorealistic Korean apartment complex exterior on an overcast day, tall residential towers, documentary style, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "결론부터 말하면, 파는 시점에 따라 양도세가 최대 8000만 원 넘게 갈려요.",
+      "caption": "결론\n시점 따라 양도세\n{최대 8000만 원} 차이",
+      "image_prompt": "photorealistic two uneven piles of coins split apart on a dark wooden table, dramatic side lighting, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "다주택자 양도세 중과세율을 낮추는 개편안이 지난주 국회 재정위를 통과했어요.",
+      "caption": "국회 재정위 통과\n{중과세율 2027년 인하}",
+      "big": "중과세율\n2027년 인하",
+      "badge": "국회 재정위 통과"
+    },
+    {
+      "kind": "timeline",
+      "voice": "지금은 조정대상지역 2주택자가 팔면 20퍼센트포인트를 더 내요.",
+      "caption": "{지금} 2주택자는\n+20%p 더 내요",
+      "active": [
+        0
+      ],
+      "cards": [
+        {
+          "date": "2026년",
+          "who": "지금 · +20%p",
+          "color": "red"
+        },
+        {
+          "date": "2027년",
+          "who": "완화 · +5%p",
+          "color": "green"
+        },
+        {
+          "date": "2029년",
+          "who": "원복 · +20%p",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "kind": "timeline",
+      "voice": "근데 내년, 2027년에 팔면 5퍼센트포인트만 더 내요.",
+      "caption": "{2027년}엔\n+5%p만 더 내요",
+      "active": [
+        1
+      ],
+      "cards": [
+        {
+          "date": "2026년",
+          "who": "지금 · +20%p",
+          "color": "red"
+        },
+        {
+          "date": "2027년",
+          "who": "완화 · +5%p",
+          "color": "green"
+        },
+        {
+          "date": "2029년",
+          "who": "원복 · +20%p",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "kind": "money",
+      "voice": "양도차익이 5억 원인 2주택자를 예로 들어볼게요.",
+      "caption": "양도차익\n5억 원이라면",
+      "amount": 5,
+      "unit": "억 원",
+      "note": "(양도차익 예시)"
+    },
+    {
+      "kind": "big",
+      "voice": "2027년에 팔면 2029년보다 양도세를 약 8200만 원 덜 내요.",
+      "caption": "{2027년}에 팔면\n[8200만 원] 덜 내요",
+      "big": "8200만 원\n덜 내요",
+      "badge": "2027년에 팔면"
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 1년 더 기다렸다가 2029년에 팔면 어떻게 될까요?",
+      "caption": "근데 {2029년}에\n팔면?",
+      "image_prompt": "photorealistic empty apartment balcony at sunset, quiet atmosphere, soft warm light, shallow depth of field, no text"
+    },
+    {
+      "kind": "timeline",
+      "voice": "다시 20퍼센트포인트를 물어요, 세금 부담이 확 늘어요.",
+      "caption": "다시 {+20%p}\n세금 부담이 확 늘어요",
+      "active": [
+        2
+      ],
+      "sfx": "ding",
+      "cards": [
+        {
+          "date": "2026년",
+          "who": "지금 · +20%p",
+          "color": "red"
+        },
+        {
+          "date": "2027년",
+          "who": "완화 · +5%p",
+          "color": "green"
+        },
+        {
+          "date": "2029년",
+          "who": "원복 · +20%p",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "kind": "photo",
+      "voice": "아직 국회 본회의를 통과해야 확정돼요.",
+      "caption": "아직 {국회 본회의}\n통과해야 확정돼요",
+      "image_prompt": "photorealistic government building facade with tall classical columns under a clear blue sky, wide angle, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "집 파는 걸 고민 중인 가족에게 꼭 보내주세요.",
+      "caption": "고민 중인 가족에게\n{공유}해주세요",
+      "image_prompt": "photorealistic brass house key resting beside a small wooden model house on a table, soft warm light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분은 지금 파실 건가요, 내년까지 기다리실 건가요?",
+      "caption": "여러분은\n{지금} vs {내년}?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

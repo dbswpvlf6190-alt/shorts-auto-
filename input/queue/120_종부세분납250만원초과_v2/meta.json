@@ -1,0 +1,100 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 종합부동산세법 시행령 제16조 · 국세청 2026년 종부세 안내",
+  "youtube_title": "종부세 250만 원 넘으면, 12월 15일까지 신청하면 나눠 낼 수 있습니다 #종합부동산세 #종부세분납",
+  "youtube_description": "올해(2026년 귀속) 종합부동산세 고지서가 전국 82만 명에게 발송됐고, 납부기한은 12월 15일(화)까지입니다.\n\n세액이 250만 원을 넘으면 분납이 가능해요. 250만~500만 원인 경우 250만 원을 넘는 금액을, 500만 원을 넘는 경우 세액의 50% 이하를 6개월까지 나눠 낼 수 있습니다(이자상당가산액 없음). 분납 신청도 12월 15일까지 홈택스·손택스에서 해야 해요. (영상 속 420만 원은 이해를 돕기 위한 가정 금액입니다.)\n\n신청하지 않고 기한을 넘기면 3%의 가산세가 붙어 세금이 더 늘어납니다.\n\n출처: 종합부동산세법 시행령 제16조, 국세청 2026년 종부세 안내\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#종합부동산세 #종부세분납 #종부세납부기한 #부동산세금 #보유세 #부동산정책 #부동산 #재테크 #shorts",
+  "tags": "종합부동산세,종부세분납,종부세납부기한,부동산세금,보유세",
+  "privacy": "public",
+  "tiktok_caption": "종부세 고지서 받았는데 한 번에 못 내요? 😱 250만 원 넘으면 12월 15일까지 신청하면 6개월 나눠 낼 수 있어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분은 종부세 한 번에 내시나요 나눠 내시나요? #종합부동산세 #종부세분납 #부동산세금",
+  "instagram_caption": "종부세 고지서 받았는데 한 번에 못 내요? 😱 250만 원 넘으면 12월 15일까지 신청하면 6개월 나눠 낼 수 있어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분은 종부세 한 번에 내시나요 나눠 내시나요? #종합부동산세 #종부세분납 #부동산세금",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "고지서 받았는데 못 내요?",
+      "caption": "고지서 받았는데\n[못 내요]?",
+      "image_prompt": "photorealistic apartment complex exterior against a cold winter sky, warm lights glowing in a few windows, cinematic wide shot, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "결론부터 말하면, 250만 원 넘으면 나눠 낼 수 있어요.",
+      "caption": "결론\n{250만 원} 넘으면 나눠내기",
+      "big": "나눠내기 가능",
+      "badge": "250만원 초과"
+    },
+    {
+      "kind": "big",
+      "voice": "종부세 납부기한은 이번 달 12월 15일이에요.",
+      "caption": "납부기한\n{12월 15일}",
+      "big": "12월 15일",
+      "badge": "납부기한"
+    },
+    {
+      "kind": "photo",
+      "voice": "올해 종부세 고지서가 82만 명에게 왔어요.",
+      "caption": "올해 고지\n{82만 명}",
+      "image_prompt": "photorealistic exterior of a modern government office building with a glass facade, overcast sky, wide shot, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "250만 원부터 500만 원까지는, 넘는 금액만 나눠 내요.",
+      "caption": "{250만~500만 원}\n넘는 금액만 분납",
+      "big": "초과분만",
+      "badge": "250만~500만 원"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어 종부세가 420만 원인 집이 있어요.",
+      "caption": "예를 들어\n종부세가",
+      "amount": 420,
+      "unit": "만 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "big",
+      "voice": "250만 원만 지금 내고, 170만 원은 6개월 미뤄요.",
+      "caption": "{250만 원}만 지금\n[170만 원]은 6개월 뒤",
+      "big": "170만 원",
+      "badge": "6개월 유예"
+    },
+    {
+      "kind": "big",
+      "voice": "500만 원 넘으면, 세액 50퍼센트까지 나눠 내요.",
+      "caption": "{500만 원} 넘으면\n50%까지 분납",
+      "big": "50%",
+      "badge": "500만원 초과"
+    },
+    {
+      "kind": "photo",
+      "voice": "분납은 홈택스나 손택스에서 신청하면 돼요.",
+      "caption": "신청은\n{홈택스·손택스}",
+      "image_prompt": "photorealistic laptop computer on a wooden desk with a warm desk lamp glowing, home office at night, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 신청 안 하고 늦게 내면 어떻게 될까요?",
+      "caption": "근데 신청 안 하고\n늦게 내면?",
+      "image_prompt": "photorealistic empty office desk with a red ink stamp and ink pad, dramatic side light, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "3퍼센트 가산세가 붙어서, 세금이 오히려 더 늘어나요.",
+      "caption": "[+3%] 가산세\n세금이 더 늘어요",
+      "big": "+3%",
+      "badge": "가산세",
+      "sfx": "ding"
+    },
+    {
+      "kind": "photo",
+      "voice": "분납 모르는 가족이 있다면 꼭 보내주세요.",
+      "caption": "가족에게\n{꼭 공유}해주세요",
+      "image_prompt": "photorealistic cozy living room sofa with warm lamp light in the evening, quiet home atmosphere, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분은 종부세, 한 번에 내시나요 나눠 내시나요?",
+      "caption": "여러분은\n{한 번에} vs {나눠서}?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic wide shot, no text"
+    }
+  ]
+}

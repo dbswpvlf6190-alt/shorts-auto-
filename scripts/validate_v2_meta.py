@@ -146,6 +146,12 @@ def check(meta):
         E("중간 반전 질문(?)이 없음")
     if not any(k in "".join(str(s.get("voice", "")) for s in scenes[-3:]) for k in ("보내", "공유", "알려")):
         W("공유 유도 문장이 마지막 3장면 안에 없음")
+    else:
+        share = [str(s.get("voice", "")) for s in scenes[-3:] if any(k in str(s.get("voice", "")) for k in ("보내", "공유", "알려"))]
+        if share and not re.search(r"\d|전에|모르면|놓치면|까지|차이", share[0]):
+            W("공유 장면에 '왜 지금'(기한·금액·모르면)이 없음 — 예: '~께 보내 주세요, 15일 전에 보셔야 해요'")
+    if re.search(r"어떻게|왜 |무엇을|어떤 생각", last) or len(last) > 35:
+        W("마지막 질문이 길거나 열린 질문 — 한두 단어로 답할 수 있게(고르기·숫자·예/아니요)")
     return errs, warns
 
 

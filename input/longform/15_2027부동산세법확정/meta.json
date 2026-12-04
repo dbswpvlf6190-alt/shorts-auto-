@@ -111,7 +111,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a korean woman in her late fifties holding a smartphone in a cozy living room, curious expression, screen facing away, warm light",
+     "image_prompt": "a wide aerial view of dense seoul apartment complexes at dusk with many lit windows, cool blue tones",
      "voice": "막내는 서울에 집이 두 채예요. 하나를 정리할까 고민 중이죠. 그리고 첫째의 오랜 친구, 한강변에 사는 최 사장님도 이 단톡방 이야기에 끼게 됩니다."
     },
     {
@@ -253,7 +253,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a korean man in his early sixties sitting in a small rented apartment in a provincial city, looking at the window, quiet evening light",
+     "image_prompt": "a modest older korean apartment building in a quiet residential street, late afternoon, soft light, no signs",
      "voice": "둘째는 억울하대요. \"회사 때문에 간 건데, 집 한 채 있는 사람이 투기꾼이냐.\" 실제로 국회에서도 이런 반대 목소리가 있었어요. 그래서 부득이한 사정을 어디까지 인정하느냐가 앞으로 가장 중요한 숫자가 됩니다."
     }
    ]
@@ -541,7 +541,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a small rural korean town with low houses and mountains behind, late autumn, soft light, no people",
+     "image_prompt": "a map-like aerial view of seoul and surrounding cities at night with glowing roads, no text",
      "voice": "수도권 집을 팔고 지방으로 내려가는 고령자의 양도세를 깎아 주는 제도도 새로 생겼어요. 나이와 비율은 시행령으로 정해져요."
     },
     {
@@ -584,7 +584,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "an older korean man reading a newspaper on a park bench in winter morning light, newspaper blurred, seen from the side",
+     "image_prompt": "five small wooden blocks lined up in a row on a dark table, each slightly different height, soft side light",
      "voice": "그래서 세 남매는 당장 사고팔기보다, 각자 어느 쪽인지부터 정리하기로 했어요."
     }
    ]
@@ -629,7 +629,7 @@
    "scenes": [
     {
      "kind": "art",
-     "image_prompt": "an older korean man in his sixties smiling while watering plants on a sunny apartment balcony, seen from the side",
+     "image_prompt": "a korean apartment complex at noon with a family carrying groceries into a building entrance, seen from behind, bright light",
      "voice": "첫째는 그대로 살기로 했어요. 공제는 올라가고 장기보유 공제도 그대로니까요. 할 일은 내년 고지서가 14억으로 계산됐는지 확인하는 것뿐이에요."
     },
     {
@@ -639,7 +639,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "two house keys on two separate keyrings on a wooden table, soft side light",
+     "image_prompt": "three small house models in a row on a dark table next to one large house model, side light",
      "voice": "막내는 작은 집을 2027년 안에 정리하는 쪽으로 기울었어요. 더 붙는 양도세가 가장 낮은 해니까요."
     },
     {
@@ -708,12 +708,12 @@
     },
     {
      "kind": "art",
-     "image_prompt": "an envelope on a wooden table next to reading glasses, warm lamp light, no text",
+     "image_prompt": "an older korean man holding an envelope at his apartment door, seen from the side, soft hallway light",
      "voice": "첫째가 \"올해 고지서도 줄겠네\" 했는데, 아니에요. 올해 고지서는 그대로예요. 막내가 \"이제 중과 없지?\" 했는데, 양도세 중과는 없어진 게 아니라 2028년까지 낮춘 거예요."
     },
     {
      "kind": "art",
-     "image_prompt": "an hourglass on a wooden shelf with sand running, soft side light",
+     "image_prompt": "a large metal gear slowly turning in a dim workshop with warm light, close up",
      "voice": "둘째가 \"10년 가졌으니 괜찮겠지\" 했는데, 2029년부터는 가진 기간이 아니라 산 기간이에요. 그리고 누군가 \"이제 다 정해졌네\" 했는데, 세부 기준은 아직 시행령이 남았어요."
     }
    ]
@@ -764,12 +764,12 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a korean family living room at night with warm light and a smartphone lying face down on the coffee table",
+     "image_prompt": "a row of identical apartment balconies with only a few lights on at night, wide view",
      "voice": "여러분은 세 남매 중 누구와 가장 비슷하세요? 첫째, 둘째, 막내 중 하나만 댓글로 남겨 주세요."
     },
     {
      "kind": "art",
-     "image_prompt": "a korean grandmother holding her grandchild's hand walking out of a building into bright sunlight, seen from behind",
+     "image_prompt": "an older korean woman holding a toddler's hand on a playground near apartments, seen from behind, autumn afternoon",
      "voice": "둘째처럼 집을 세 주고 다른 데 사는 가족이 있다면 이 영상을 꼭 보내 주세요. 2029년 전에 알아야 몇천만 원이 달라집니다."
     },
     {

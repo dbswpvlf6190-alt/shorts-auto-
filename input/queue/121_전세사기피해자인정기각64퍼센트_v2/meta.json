@@ -1,0 +1,115 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 전세사기피해자 지원 및 주거안정에 관한 특별법 · 국토교통부 전세사기피해지원위원회 발표",
+  "youtube_title": "전세사기 심사 받았는데, 64%가 떨어집니다 #전세사기 #피해자인정",
+  "youtube_description": "전세사기 피해자로 인정받으려면 네 가지 요건을 모두 충족해야 합니다. 보증금을 못 받았어도, 집주인이 여러 세입자에게 일부러 반환하지 않았다는 사정(이른바 기망 의도, 요건4)을 증명하지 못하면 피해자로 인정되지 않습니다.\n\n국토교통부에 따르면 최근 열린 전체회의에서는 1,331건을 심의해 480건만 전세사기피해자등으로 최종 가결했습니다. 지금까지 누적으로는 4만 2천여 건이 피해자로 인정됐습니다.\n\n그동안 기각된 사례 중에서는 이 요건4(기망 의도) 하나를 충족하지 못해 떨어진 경우가 가장 많아, 전체 기각 사유의 약 68%를 차지했습니다.\n\n기각되더라도 이후 사정이 바뀌면 다시 신청해 구제받을 수 있습니다.\n\n출처: 전세사기피해자 지원 및 주거안정에 관한 특별법, 국토교통부 전세사기피해지원위원회 발표\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#전세사기 #피해자인정 #전세사기피해자 #전세사기특별법 #부동산정책 #부동산 #재테크 #shorts",
+  "tags": "전세사기,피해자인정,전세사기피해자,전세사기특별법,부동산정책",
+  "tiktok_caption": "전세사기 피해자로 신청해도 64%가 떨어진다는 사실, 알고 계셨나요 😮 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분은 네 가지 요건 중 몇 개 해당되세요? #전세사기 #피해자인정 #전세사기특별법",
+  "instagram_caption": "전세사기 피해자로 신청해도 64%가 떨어진다는 사실, 알고 계셨나요 😮 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분은 네 가지 요건 중 몇 개 해당되세요? #전세사기 #피해자인정 #전세사기특별법",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "전세사기 당했는데 거절?",
+      "caption": "전세사기 당했는데\n[거절]?",
+      "image_prompt": "photorealistic old multi-unit villa building exterior in a quiet Korean residential alley, overcast day, documentary style, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "결론부터 말하면, 집주인이 일부러 안 갚았다는 증거가 필요해요.",
+      "caption": "결론\n[증거]가 필요해요",
+      "big": "증거 필요",
+      "badge": "인정 조건"
+    },
+    {
+      "kind": "big",
+      "voice": "지금까지 전세사기 피해자로 인정된 건 누적 4만 2천 건이 넘어요.",
+      "caption": "누적 인정\n{4만 2천 건}",
+      "big": "4만 2천 건",
+      "badge": "누적 인정"
+    },
+    {
+      "kind": "big",
+      "voice": "그런데 최근 심의에서는 1331건 중 480건만 가결됐어요.",
+      "caption": "최근 심의\n1331건 중 [480건]만",
+      "big": "480건",
+      "badge": "심의 1331건 중"
+    },
+    {
+      "kind": "photo",
+      "voice": "피해자로 인정받으려면 네 가지 요건을 다 갖춰야 해요.",
+      "caption": "인정 요건\n{네 가지} 모두 충족",
+      "image_prompt": "photorealistic magnifying glass lying on a wooden desk under warm desk lamp light, shallow depth of field, no text"
+    },
+    {
+      "kind": "timeline",
+      "voice": "그중 가장 많이 걸리는 건 네 번째 요건, 바로 이 증거예요.",
+      "caption": "가장 많이 걸리는\n[네 번째 요건]",
+      "active": [
+        3
+      ],
+      "cards": [
+        {
+          "date": "요건1",
+          "who": "계약·대항력",
+          "color": "white"
+        },
+        {
+          "date": "요건2",
+          "who": "경매·집행권원",
+          "color": "white"
+        },
+        {
+          "date": "요건3",
+          "who": "임대인 무자력",
+          "color": "white"
+        },
+        {
+          "date": "요건4",
+          "who": "기망 의도 증명",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "kind": "big",
+      "voice": "떨어진 경우 중 68퍼센트가 이 요건 하나 때문이었어요.",
+      "caption": "떨어진 경우 중\n[68퍼센트]가 이 요건",
+      "big": "68퍼센트",
+      "badge": "요건4 때문"
+    },
+    {
+      "kind": "photo",
+      "voice": "보증금을 못 받아도, 다른 세입자 피해도 같이 보여줘야 해요.",
+      "caption": "다른 세입자도\n[못 받았다는 증거] 필요",
+      "image_prompt": "photorealistic row of small metal mailboxes mounted on an apartment building exterior wall, warm afternoon light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 저 혼자만 피해를 봤다면 어떻게 될까요?",
+      "caption": "근데 {혼자만}\n피해를 봤다면?",
+      "image_prompt": "photorealistic dim narrow stairwell inside an old apartment building, quiet atmosphere, soft light, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "인정되기 더 어려워요, 그래도 기각돼도 다시 신청할 수 있어요.",
+      "caption": "{다시 신청} 가능해요",
+      "big": "재신청 가능",
+      "badge": "사정변경 시",
+      "sfx": "ding"
+    },
+    {
+      "kind": "photo",
+      "voice": "전세 보증금 못 받은 지인께 꼭 보내주세요, 모르면 놓쳐요.",
+      "caption": "보증금 못 받은 지인께\n{공유}해주세요",
+      "image_prompt": "photorealistic two brass house keys resting on a wooden table, soft warm light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분은 네 가지 요건 중 몇 개 해당되세요?",
+      "caption": "몇 개 {해당}되세요?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

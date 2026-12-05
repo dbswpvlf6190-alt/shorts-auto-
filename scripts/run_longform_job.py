@@ -25,6 +25,7 @@ def main():
     ap.add_argument("name", help="input/longform 아래 폴더 이름(예: 12_자녀증여세금폭탄)")
     ap.add_argument("--start-after", default="", help="HH:MM — 이 시각까지 기다렸다가 시작")
     ap.add_argument("--max-hours", default="8")
+    ap.add_argument("--publish-at", default="", help="'YYYY-MM-DD HH:MM'(KST) — 렌더가 성공하면 upload_longform.py로 예약 업로드(12/5 유튜브 위임·사장님 '바로 제작하고 예약')")
     args = ap.parse_args()
     try:
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
@@ -64,6 +65,18 @@ def main():
                            cwd=BASE, stdout=f, stderr=subprocess.STDOUT, env=env)
     ok = r.returncode == 0 and os.path.exists(os.path.join(out, "long.mp4"))
     print("렌더 " + ("완료: " + os.path.join(out, "long.mp4") if ok else "실패 — _render.log 확인"), flush=True)
+    if ok and args.publish_at:
+        with open(os.path.join(out, "_upload.log"), "w", encoding="utf-8") as f:
+            r = subprocess.run([sys.executable, os.path.join(BASE, "scripts", "upload_longform.py"), "--out-dir", out, "--publish-at", args.publish_at],
+                               cwd=BASE, stdout=f, stderr=subprocess.STDOUT, env=env)
+        up = open(os.path.join(out, "_upload.log"), encoding="utf-8").read()
+        vid = ""
+        for line in up.splitlines():
+            if "youtu.be/" in line:
+                vid = line.split("youtu.be/")[-1].strip()
+        _notify(("📅 롱폼 예약 완료: " if r.returncode == 0 and vid else "❌ 롱폼 예약 실패: ") + args.name,
+                f"{args.publish_at} 공개 · https://youtu.be/{vid}" if vid else "_upload.log 확인")
+        sys.exit(0 if r.returncode == 0 else 1)
     _notify(("🎬 롱폼 렌더 완료: " if ok else "❌ 롱폼 렌더 실패: ") + args.name, "검수 후 사장님 확인 → 예약(업로드는 아직 안 함)")
     sys.exit(0 if ok else 1)
 

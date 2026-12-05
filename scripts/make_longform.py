@@ -963,7 +963,73 @@ def make_thumb_v3(meta, img_dir, out):
     im.convert("RGB").save(out)
 
 
+def make_thumb_v8(meta, img_dir, out):
+    """12/5 사장님: 영상 속 장면 그림이 더 좋아 보인다 + 100만 유튜버(김작가TV·월급쟁이부자들TV·슈카월드) 글자 카피.
+    그림 = 장면 프롬프트(scene_prompt)로 이미 만든 art 파일(새 그림 비용 없음), 과한 보정 없음.
+    글자 = 아래 2줄 가로 꽉, 굵은 검은 테두리(흐린 그림자 없음), 1줄 흰색·2줄 노랑({…}만 노랑으로도 가능), 작은 빨간 라벨."""
+    th = meta.get("thumbnail", {})
+    tw, thh = 1280, 720
+    p = th.get("image_path") or os.path.join(img_dir, "art_" + hashlib.md5(th["scene_prompt"].encode("utf-8")).hexdigest()[:12] + ".png")
+    im = Image.open(p).convert("RGB")
+    s = max(tw / im.width, thh / im.height)
+    im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
+    im = im.crop(((im.width - tw) // 2, (im.height - thh) // 2, (im.width - tw) // 2 + tw, (im.height - thh) // 2 + thh))
+    ys = np.arange(thh, dtype=np.float32)[:, None] / thh
+    shade = np.broadcast_to(np.clip((ys - 0.42) / 0.58, 0, 1) ** 1.2 * 0.85, (thh, tw))
+    im = Image.composite(Image.new("RGB", (tw, thh), (0, 0, 0)), im, Image.fromarray((shade * 255).astype(np.uint8))).convert("RGBA")
+    YELLOW, WHITE_, BLK = (255, 228, 0), (255, 255, 255), (0, 0, 0)
+    d = ImageDraw.Draw(im)
+    l1, l2 = th["lines"]
+
+    def segs(line, default):
+        out_, col, buf = [], default, ""
+        for ch in line:
+            if ch in "{[":
+                if buf:
+                    out_.append((buf, col))
+                buf, col = "", (YELLOW if ch == "{" else (235, 40, 40))
+            elif ch in "}]":
+                if buf:
+                    out_.append((buf, col))
+                buf, col = "", default
+            else:
+                buf += ch
+        if buf:
+            out_.append((buf, col))
+        return out_
+
+    def fitf(text, maxw, start):
+        sz = start
+        while sz > 40 and d.textlength(text, font=tfont(sz)) > maxw:
+            sz -= 2
+        return tfont(sz)
+
+    f2 = fitf(plain(l2), tw - 70, 190)
+    f1 = fitf(plain(l1), tw - 160, int(f2.size * 0.8))
+    y2 = thh - 34 - f2.size
+    y1 = y2 - f1.size - 6
+    if th.get("tag"):
+        lf = tfont(40)
+        w = d.textlength(th["tag"], font=lf) + 36
+        x = (tw - w) / 2
+        d.rounded_rectangle([x, y1 - 74, x + w, y1 - 16], radius=8, fill=(235, 40, 40))
+        d.text((x + 18, y1 - 66), th["tag"], font=lf, fill=WHITE_)
+    for line, f, default, stroke in ((l1, f1, WHITE_, 9), (l2, f2, th.get("line2_color") == "white" and WHITE_ or YELLOW, 10)):
+        x0 = (tw - d.textlength(plain(line), font=f)) / 2
+        for pass_ in (0, 1):
+            x = x0
+            for t, c in segs(line, default):
+                if pass_ == 0:
+                    d.text((x, y1 if line is l1 else y2), t, font=f, fill=BLK, stroke_width=stroke + 4, stroke_fill=BLK)
+                else:
+                    d.text((x, y1 if line is l1 else y2), t, font=f, fill=c, stroke_width=stroke, stroke_fill=BLK)
+                x += d.textlength(t, font=f)
+    im.convert("RGB").save(out)
+
+
 def make_thumb(meta, img_dir, out):
+    if meta.get("thumbnail", {}).get("style") == "v8":
+        return make_thumb_v8(meta, img_dir, out)
     # 11/21: script_version이 "v3"로 시작하지 않아도 v6·v7 썸네일이면 새 방식(11 초안이 "v1 ..."이라 그림 없는 옛 썸네일이 나왔음)
     if str(meta.get("script_version", "")).startswith("v3") or meta.get("thumbnail", {}).get("style") in ("v6", "v7"):
         return make_thumb_v3(meta, img_dir, out)

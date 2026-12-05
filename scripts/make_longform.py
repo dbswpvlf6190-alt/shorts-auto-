@@ -865,9 +865,12 @@ def make_thumb_v3(meta, img_dir, out):
             canvas = Image.new("RGB", (tw, thh), (8, 10, 16))
             canvas.paste(im.crop((0, sh_px, tw, thh)), (0, 0))
             im = canvas
-        im = ImageEnhance.Brightness(im).enhance(th.get("brightness", 1.12))
-        im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.3)).enhance(1.12)
-        im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=80, threshold=2))
+        if th.get("soft"):  # 12/5 사장님 "영상 속 그림이 썸네일보다 퀄리티 좋아 보인다": 영상 장면 그림을 그대로(과한 채도·대비·선명도 없이)
+            im = ImageEnhance.Brightness(im).enhance(th.get("brightness", 1.0))
+        else:
+            im = ImageEnhance.Brightness(im).enhance(th.get("brightness", 1.12))
+            im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.3)).enhance(1.12)
+            im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=80, threshold=2))
     else:
         im = gfx.vertical_gradient(tw, thh, gfx.BG_TOP, gfx.BG_BOTTOM)
     # 비네트(가장자리) + 글자 자리(아래쪽)만 짙게 — 전체를 어둡게 하지 않는다

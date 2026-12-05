@@ -79,7 +79,7 @@ P = {  # 이미 만든 그림(프롬프트 그대로 재사용 → 무료 한도
 }
 chapters = [
     ch('인트로', '세 남매', '세 남매의 [단톡방]', 'Three Siblings', SRC_STORY, [
-        A('three korean siblings in their late fifties and sixties each looking at a smartphone in different living rooms, split into three warm interiors, screens facing away',
+        A(P['dense_aerial'],
           '12월 3일 아침, 박씨네 세 남매 단톡방이 시끄러워졌어요. 막내가 뉴스 하나를 올렸거든요. "어젯밤 국회 통과래. 내년부터 집 세금 바뀐다는데?"'),
         A(P['two_bldg'],
           '첫째와 둘째는 같은 단지, 같은 평수 아파트를 한 채씩 갖고 있어요. 공시가격도 똑같이 20억 원이에요. 그런데 내년 고지서는 달라집니다.'),
@@ -213,7 +213,7 @@ chapters = [
     ch('세 남매의 결정', '결정', '세 남매의 [결정]', 'What They Decided', SRC_STORY, [
         A(P['groceries'],
           '첫째는 그대로 살기로 했어요. 공제는 올라가고 장기보유 공제도 그대로니까요. 할 일은 내년 고지서가 14억으로 계산됐는지 확인하는 것뿐이에요.'),
-        A('a korean man in his early sixties sitting alone at a kitchen table at night with a calculator, thoughtful, warm lamp light',
+        A(P['scale_coins'],
           '둘째는 계산기를 두드렸어요. 2027년에 팔지, 2028년 전에 다시 들어가 살지, 그냥 둘지. 세 가지를 세무사와 비교해 보기로 했어요.'),
         A(P['models3'],
           '막내는 작은 집을 2027년 안에 정리하는 쪽으로 기울었어요. 더 붙는 양도세가 가장 낮은 해니까요.'),
@@ -223,7 +223,7 @@ chapters = [
                        ('둘째 · 20억 · 세 줌', '종부세 [그대로 12억] · 2029년 공제 16%', 'red'),
                        ('막내 · 두 채', '2027년 양도 {+5%p} · 2028년 +10%p', 'orange')],
           '한눈에 정리하면 이래요. 첫째는 덜 내고, 둘째는 공제 혜택이 줄고, 막내는 시기가 중요해졌어요.'),
-        A('an older korean man talking with a tax advisor across a desk, both seen from the side, documents blurred, warm office light',
+        A(P['hallway_gov'],
           '그리고 셋 다 같은 약속을 했어요. 시행령이 나오면 한 번 더 확인하고 결정하자. 실거주 기준 한 줄이 결과를 바꿀 수 있으니까요.'),
     ]),
     ch('흔한 착각', '착각', '흔한 [착각] 4가지', 'Four Common Myths', SRC_NA, [
@@ -242,7 +242,7 @@ chapters = [
                               dict(text='양도세 중과 2027 +5·10%p, 2028 +10·15%p', right='시기', right_color='orange'),
                               dict(text='장기보유 공제 → 산 기간 중심, 한도 생김', right='2028~', right_color='red')],
            '정리할게요. 사는 집 14억, 계산 비율 70%, 몇 채보다 얼마, 2027년이 가장 낮은 양도세 중과, 그리고 산 기간 중심의 장기보유 공제.'),
-        A('an older korean couple smiling at a dining table with cups of tea, a sense of relief, warm evening light',
+        A(P['park_bench'],
           '내년부터 세금의 질문이 바뀌어요. 몇 채를 가졌느냐보다, 그 집에 실제로 사느냐, 그리고 집값이 얼마냐.'),
         A(P['balconies'],
           '여러분은 세 남매 중 누구와 가장 비슷하세요? 첫째, 둘째, 막내 중 하나만 댓글로 남겨 주세요.'),

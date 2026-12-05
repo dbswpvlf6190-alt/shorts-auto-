@@ -101,7 +101,7 @@
    "scenes": [
     {
      "kind": "art",
-     "image_prompt": "three korean siblings in their late fifties and sixties each looking at a smartphone in different living rooms, split into three warm interiors, screens facing away",
+     "image_prompt": "a wide aerial view of dense seoul apartment complexes at dusk with many lit windows, cool blue tones",
      "voice": "12월 3일 아침, 박씨네 세 남매 단톡방이 시끄러워졌어요. 막내가 뉴스 하나를 올렸거든요. \"어젯밤 국회 통과래. 내년부터 집 세금 바뀐다는데?\""
     },
     {
@@ -634,7 +634,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a korean man in his early sixties sitting alone at a kitchen table at night with a calculator, thoughtful, warm lamp light",
+     "image_prompt": "a balance scale on a wooden table with a small house model on one side and stacked coins on the other, perfectly level, side light",
      "voice": "둘째는 계산기를 두드렸어요. 2027년에 팔지, 2028년 전에 다시 들어가 살지, 그냥 둘지. 세 가지를 세무사와 비교해 보기로 했어요."
     },
     {
@@ -671,7 +671,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "an older korean man talking with a tax advisor across a desk, both seen from the side, documents blurred, warm office light",
+     "image_prompt": "a long hallway inside a korean government building with tall windows and morning light, no people, no signs",
      "voice": "그리고 셋 다 같은 약속을 했어요. 시행령이 나오면 한 번 더 확인하고 결정하자. 실거주 기준 한 줄이 결과를 바꿀 수 있으니까요."
     }
    ]
@@ -759,7 +759,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "an older korean couple smiling at a dining table with cups of tea, a sense of relief, warm evening light",
+     "image_prompt": "an older korean couple holding hands on a bench in a quiet park, seen from behind, soft afternoon light",
      "voice": "내년부터 세금의 질문이 바뀌어요. 몇 채를 가졌느냐보다, 그 집에 실제로 사느냐, 그리고 집값이 얼마냐."
     },
     {

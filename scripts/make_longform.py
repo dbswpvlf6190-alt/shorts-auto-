@@ -65,7 +65,15 @@ THUMB_STYLE_V7 = ("photorealistic youtube thumbnail photograph, {p}, sharp focus
                   "high contrast, vivid saturated colors, shallow depth of field, all important elements in the upper two thirds, "
                   "lower third of the image darker and simpler, no korean text, no watermark")
 HEAD_H = 96
-SUB_TOP = 880  # 이 아래는 자막 자리 — 카드가 들어오지 않게 한다
+SUB_TOP = 880
+# 12/5 사장님 "a로 가자": 정보 카드 다크 테마(짙은 남색 바탕·흰 글자·노란 숫자). meta "card_theme": "dark"면 main()이 켠다.
+DARK = False
+YEL = (255, 214, 0)
+D_INK, D_MUTED, D_CARD, D_LINE = (238, 242, 250), (168, 178, 198), (26, 34, 58), (66, 78, 108)
+
+
+def P(light, dark):
+    return dark if DARK else light  # 이 아래는 자막 자리 — 카드가 들어오지 않게 한다
 
 
 def ease(x):
@@ -131,7 +139,13 @@ def wrap(d, text, f, max_w):
     return out
 
 
-def draw_rich(d, xy, text, f, base_col, anchor="l", stroke=0, stroke_fill=None, hi=ORANGE, warn=RED):
+def draw_rich(d, xy, text, f, base_col, anchor="l", stroke=0, stroke_fill=None, hi=None, warn=None):
+    hi = hi or P(ORANGE, YEL)
+    warn = warn or P(RED, (255, 96, 96))
+    if DARK and base_col == INK:
+        base_col = D_INK
+    elif DARK and base_col == MUTED:
+        base_col = D_MUTED
     segs = segs_of(text, base_col, hi, warn)
     total = sum(d.textlength(s, font=f) for s, _ in segs)
     x, y = xy
@@ -155,13 +169,17 @@ def draw_block(d, text, f, max_w, x, y, col, anchor="l", gap=12, **kw):
 
 # ---------- 공통 틀 ----------
 def frame_base(ctx, dark=False):
-    if dark:
+    if DARK and not dark:  # 다크 카드: 위는 남색, 아래로 갈수록 거의 검정 + 위쪽 은은한 빛
+        im = gfx.vertical_gradient(W, H, (20, 30, 56), (4, 6, 12))
+        im = gfx.add_glow(im, (W // 2, H // 2 - 220), 720, (70, 96, 160), opacity=34)
+        dark = True
+    elif dark:
         im = gfx.vertical_gradient(W, H, gfx.BG_TOP, gfx.BG_BOTTOM)
         im = gfx.add_glow(im, (W // 2, H // 2 - 80), 620, gfx.ACCENT, opacity=40)
     else:
         im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, W, HEAD_H], fill=NAVY)
+    d.rectangle([0, 0, W, HEAD_H], fill=P(NAVY, (8, 12, 26)))
     d.rectangle([0, HEAD_H, W, HEAD_H + 6], fill=GOLD)
     tag = ctx.get("tag", "")
     if tag:
@@ -177,11 +195,14 @@ def frame_base(ctx, dark=False):
 
 def heading(d, text, y=150, dark=False):
     f = fit(d, [text], W - 200, 66, 44)
-    draw_rich(d, (W / 2, y), text, f, (255, 255, 255) if dark else INK, anchor="c", hi=GOLD if dark else ORANGE)
+    dark = dark or DARK
+    draw_rich(d, (W / 2, y), text, f, (255, 255, 255) if dark else INK, anchor="c", hi=YEL if DARK else GOLD if dark else ORANGE)
     return y + f.size + 40
 
 
 def shadow_card(im, box, radius=28, fill=CARD, outline=None, width=0):
+    if DARK and fill == CARD:
+        fill, outline, width = D_CARD, outline or D_LINE, width or 2
     x0, y0, x1, y1 = [int(v) for v in box]
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle([x0 + 4, y0 + 10, x1 + 4, y1 + 10], radius=radius, fill=(20, 30, 50, 40))
@@ -267,8 +288,10 @@ def draw_number(sc, ctx, t):
     val = amount * ease(t / 0.9)
     shown = f"{val:.1f}" if isinstance(amount, float) and not float(amount).is_integer() else f"{int(round(val)):,}"
     unit = sc.get("unit", "")
-    nf, uf = gfx.font(250), gfx.font(110)
+    nf, uf = (tfont(270), tfont(120)) if DARK else (gfx.font(250), gfx.font(110))
     col = COLORS.get(sc.get("color", "red"), RED)
+    if DARK:
+        col = {"red": (255, 96, 96), "green": (70, 220, 140)}.get(sc.get("color", "red"), YEL)
     total = d.textlength(shown, font=nf) + 20 + d.textlength(unit, font=uf)
     x = W / 2 - total / 2
     y = top + 80
@@ -292,7 +315,7 @@ def check_mark(d, cx, cy, r, on, col, mark="check"):
         else:
             d.line([(cx - r * 0.45, cy), (cx - r * 0.1, cy + r * 0.38), (cx + r * 0.5, cy - r * 0.35)], fill=(255, 255, 255), width=int(r * 0.28))
     else:
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=LINE, width=5)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=P(LINE, D_LINE), width=5)
 
 
 def draw_checklist(sc, ctx, t, reveal):
@@ -307,16 +330,16 @@ def draw_checklist(sc, ctx, t, reveal):
     for i, it in enumerate(items):
         y = top + i * row
         on = i < reveal
-        shadow_card(im, (180, y, W - 180, y + row - 26), radius=24, fill=CARD if on else (250, 251, 253))
+        shadow_card(im, (180, y, W - 180, y + row - 26), radius=24, fill=CARD if on else P((250, 251, 253), (16, 22, 40)))
         d = ImageDraw.Draw(im)
         mid = y + (row - 26) / 2
         col = COLORS.get(it.get("color", "green"), GREEN)
         check_mark(d, 250, mid, 32, on, col, it.get("mark", "check"))
-        draw_rich(d, (310, mid - f.size / 2 - 6), it["text"], f, INK if on else (180, 186, 198))
+        draw_rich(d, (310, mid - f.size / 2 - 6), it["text"], f, INK if on else P((180, 186, 198), (84, 94, 116)))
         if it.get("right"):
             rf = gfx.font(46)
             d.text((W - 220 - d.textlength(it["right"], font=rf), mid - rf.size / 2 - 6), it["right"], font=rf,
-                   fill=COLORS.get(it.get("right_color", "red"), RED) if on else (200, 204, 212))
+                   fill=COLORS.get(it.get("right_color", "red"), RED) if on else P((200, 204, 212), (84, 94, 116)))
     return im
 
 
@@ -356,12 +379,14 @@ def draw_timeline(sc, ctx, t, reveal):
     n = len(pts)
     ly = (top + SUB_TOP) / 2 - 40
     x0, x1 = (330, W - 330) if n > 2 else (520, W - 520)
-    d.line([(x0, ly), (x1, ly)], fill=LINE, width=10)
+    d.line([(x0, ly), (x1, ly)], fill=P(LINE, D_LINE), width=10)
     step = (x1 - x0) / max(n - 1, 1)
     for i, p in enumerate(pts):
         x = x0 + i * step if n > 1 else W / 2
         on = i < reveal
-        col = COLORS.get(p.get("color", "navy"), NAVY) if on else (200, 204, 212)
+        col = COLORS.get(p.get("color", "navy"), NAVY) if on else P((200, 204, 212), (70, 80, 104))
+        if DARK and on and p.get("color", "navy") == "navy":
+            col = (150, 180, 240)
         r = 34 if p.get("active") else 24
         d.ellipse([x - r, ly - r, x + r, ly + r], fill=col)
         if not on:
@@ -408,7 +433,7 @@ def draw_quote(sc, ctx, t):
     avail = SUB_TOP - 40 - top
     y0 = top + max((avail - bh) / 2, 0)
     box = (220, y0, W - 220, y0 + min(bh, avail))
-    shadow_card(im, box, fill=(255, 252, 244))
+    shadow_card(im, box, fill=P((255, 252, 244), (30, 38, 64)), outline=P(None, D_LINE), width=P(0, 2))
     d = ImageDraw.Draw(im)
     d.rectangle([box[0], box[1] + 30, box[0] + 14, box[3] - 30], fill=GOLD)
     y = draw_block(d, sc["text"], qf, box[2] - box[0] - 160, box[0] + 80, box[1] + 60, INK, gap=18)
@@ -1060,6 +1085,11 @@ def fmt_chapter(t):
     return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
 
 
+def set_theme(meta):
+    global DARK
+    DARK = meta.get("card_theme") == "dark"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--meta", required=True)
@@ -1072,6 +1102,7 @@ def main():
     with open(args.meta, encoding="utf-8") as f:
         meta = json.load(f)
     validate(meta)
+    set_theme(meta)
     rate = meta.get("rate", "+10%")
     out_dir = args.out_dir
     work = os.path.join(out_dir, "_work")

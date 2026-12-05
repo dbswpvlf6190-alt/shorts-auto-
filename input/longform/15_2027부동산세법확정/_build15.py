@@ -256,7 +256,7 @@ chapters = [
 
 HOST = 'a korean man in his early sixties with short gray hair, rimless glasses, navy cardigan over a white shirt'
 meta = {
-    'format': 'long', 'rate': '+30%', 'voice_style': 'M1', 'field': 'realestate',
+    'format': 'long', 'rate': '+30%', 'voice_style': 'M1', 'field': 'realestate', 'card_theme': 'dark',
     'script_version': 'v9 이야기형 (12/4 사장님 "너무 정보성 공부하는 느낌이라서 재미가 없어" → 세 남매 이야기·퀴즈 2개·대화체, 사실은 v1과 동일)',
     'privacy': 'private',
     'fact_check': (

@@ -1,0 +1,97 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 소득세법 제59조의3(연금계좌 세액공제) · 국세청 연말정산 안내",
+  "youtube_title": "연금저축 900만 원 채웠다고 끝이 아닙니다, 자칫하면 49만 원 날립니다 #연금저축 #IRP",
+  "youtube_description": "연금저축과 IRP를 합쳐 연 900만 원까지 넣으면 세액공제를 받을 수 있어요. 연금저축만 600만 원을 채우면 99만 원, IRP까지 더해 900만 원을 채우면 148만 원을 돌려받습니다(소득 구간에 따라 공제율 13.2~16.5% 적용, 총급여 5,500만 원 이하 기준 16.5%).\n\n납입 기준은 12월 31일까지입니다. 자동이체일이 31일 이후로 잡혀 있으면 올해 공제를 못 받고 다음 해로 넘어가니, 미리 날짜를 확인하세요. 계약 중도 해지 시에는 공제받은 금액에 기타소득세가 부과될 수 있습니다. (영상 속 148만 원·99만 원은 소득세법상 한도·공제율을 적용한 예시 금액입니다.)\n\n출처: 소득세법 제59조의3(연금계좌 세액공제), 국세청 연말정산 안내\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#연금저축 #IRP #세액공제 #연말정산 #재테크 #절세 #shorts",
+  "tags": "연금저축,IRP,세액공제,연말정산,절세",
+  "tiktok_caption": "연금저축 900만 원 채웠다고 끝이 아니에요 😳 자동이체일이 12/31 넘으면 공제가 다음 해로 넘어가요. 팔로우하면 매일 새로운 부동산·세금·재테크 정보 받아보실 수 있어요 🔔 댓글👇 올해 연금저축 다 채우셨어요? #연금저축 #IRP #세액공제",
+  "instagram_caption": "연금저축 900만 원 채웠다고 끝이 아니에요 😳 자동이체일이 12/31 넘으면 공제가 다음 해로 넘어가요. 팔로우하면 매일 새로운 부동산·세금·재테크 정보 받아보실 수 있어요 🔔 댓글👇 올해 연금저축 다 채우셨어요? #연금저축 #IRP #세액공제",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "연금 넣었는데 49만원 날렸다?",
+      "caption": "연금 넣었는데\n{49만 원} 날렸다고요?",
+      "image_prompt": "photorealistic modern bank branch exterior building at dusk, glass facade, warm interior lights, empty quiet street, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "결론부터 말하면, 연금저축에 아이알피까지 더해 900만 원을 채워야 148만 원을 돌려받아요.",
+      "caption": "900만 원 채우면\n최대 {148만 원} 환급",
+      "big": "900만원 → 148만원",
+      "badge": "12/31까지"
+    },
+    {
+      "kind": "photo",
+      "voice": "연금저축은 600만 원, 아이알피를 더하면 900만 원까지 공제돼요.",
+      "caption": "{연금저축 600만 원}\n+IRP 300만 원",
+      "image_prompt": "photorealistic close-up of a glass piggy bank filled with coins on a wooden desk, soft window light, shallow depth of field, no text"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어 올해 900만 원을 다 채운 직장인이에요.",
+      "caption": "예를 들어\n900만 원 채운\n직장인이에요",
+      "amount": 900,
+      "unit": "만 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "timeline",
+      "voice": "연금저축 600만 원만 채우면 99만 원을 돌려받아요.",
+      "caption": "{600만 원}만 채우면\n99만 원",
+      "active": [0],
+      "cards": [
+        {"date": "600만 원만", "who": "99만 원 환급", "color": "gold"},
+        {"date": "900만 원 채움", "who": "148만 원 환급", "color": "green"}
+      ]
+    },
+    {
+      "kind": "timeline",
+      "voice": "아이알피까지 300만 원 더 채우면 148만 원을 돌려받아요.",
+      "caption": "{900만 원} 채우면\n148만 원",
+      "active": [1],
+      "cards": [
+        {"date": "600만 원만", "who": "99만 원 환급", "color": "gold"},
+        {"date": "900만 원 채움", "who": "148만 원 환급", "color": "green"}
+      ]
+    },
+    {
+      "kind": "big",
+      "voice": "결국 300만 원 차이가 49만 원을 갈라요.",
+      "caption": "300만 원 차이가\n{49만 원}을 갈라요",
+      "big": "300만원 차이 = 49만원"
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 자동이체일이 12월 31일 이후면 어떻게 될까요?",
+      "caption": "근데 {자동이체일}이\n12/31 이후면?",
+      "image_prompt": "photorealistic empty office desk with a closed laptop and a cup of coffee, soft morning light through a window, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "이번 해 공제를 못 받고, 다음 해로 넘어가요.",
+      "caption": "{이번 해 공제} 못 받고\n다음 해로 넘어가요",
+      "big": "공제 다음 해 이월",
+      "sfx": "ding"
+    },
+    {
+      "kind": "photo",
+      "voice": "소득 구간에 따라 공제율은 16.5퍼센트나 13.2퍼센트예요.",
+      "caption": "소득 구간별\n{16.5%} 또는 13.2%",
+      "image_prompt": "photorealistic open ledger book with a pen resting on top, on a wooden desk, warm lamp light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "연말정산 앞둔 동료에게 보내주세요, 12월 31일까지 넣어야 받아요.",
+      "caption": "동료에게\n{공유}해주세요",
+      "image_prompt": "photorealistic two coffee cups on an office desk near a large window, soft daylight, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "올해 연금저축, 다 채우셨어요?",
+      "caption": "올해 연금저축\n{다 채우셨어요}?",
+      "image_prompt": "photorealistic city office building skyline at dusk, warm lit windows, soft bokeh lights, shallow depth of field, no text"
+    }
+  ]
+}

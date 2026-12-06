@@ -1,0 +1,107 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 종합부동산세법 개정안(2026-12-02 국회 본회의 통과) · 국회·언론 보도",
+  "youtube_title": "종부세법 국회 통과, 실거주자만 공제 2억 늘었습니다 #종부세 #1세대1주택",
+  "youtube_description": "국회는 2026년 12월 2일 본회의에서 종합부동산세법 개정안을 통과시켰어요. 1세대 1주택 실거주자의 기본공제는 2027년부터 12억 원에서 14억 원으로 오르지만, 세를 준 비거주 1주택자는 공제가 12억 원 그대로예요.\n\n3주택 이상 다주택자는 중과세율이 폐지되고, 2028년부터 과세표준 구간별 단일세율 체계로 바뀌어요. (영상 속 2억 원은 이해를 돕기 위한 가정 금액입니다.)\n\n출처: 종합부동산세법 개정안(2026년 12월 2일 국회 본회의 통과), 국회·언론 보도\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#종부세 #종합부동산세 #1세대1주택 #부동산세금 #부동산정책 #부동산 #재테크 #shorts",
+  "tags": "종부세,종합부동산세,1세대1주택,부동산세금,부동산정책",
+  "tiktok_caption": "세 준 집은 종부세 공제가 그대로래요 😮 국회 통과한 종부세법, 실거주자만 공제가 2억 늘었어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 두 채 이상이면 세금이 줄어들까요, 늘어날까요? #종부세 #종합부동산세 #부동산세금",
+  "instagram_caption": "세 준 집은 종부세 공제가 그대로래요 😮 국회 통과한 종부세법, 실거주자만 공제가 2억 늘었어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 두 채 이상이면 세금이 줄어들까요, 늘어날까요? #종부세 #종합부동산세 #부동산세금",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "세 줬더니 세금 그대로?",
+      "caption": "세 줬더니\n[세금] 그대로?",
+      "image_prompt": "photorealistic Korean apartment complex at golden sunset, multiple residential towers, warm light, shallow depth of field, cinematic, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "결론부터 말하면, 공제가 늘어난 건 실거주자뿐이에요.",
+      "caption": "결론\n{실거주자}만 공제 늘어요",
+      "image_prompt": "photorealistic modern government building exterior with glass facade under clear blue sky, daytime, high detail, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "1세대 1주택 실거주자 기본공제가 12억 원에서 14억 원으로 올라요.",
+      "caption": "실거주자 공제\n12억 원 → 14억 원",
+      "big": "12억 → 14억",
+      "badge": "실거주자만"
+    },
+    {
+      "kind": "big",
+      "voice": "이 공제는 내년인 2027년부터 적용돼요.",
+      "caption": "적용 시기\n{2027년}부터",
+      "big": "2027년부터"
+    },
+    {
+      "kind": "photo",
+      "voice": "그런데 세를 준 비거주 1주택자는 공제가 12억 원 그대로예요.",
+      "caption": "세 준 사람은\n[12억 원] 그대로",
+      "image_prompt": "photorealistic apartment building facade reflected in a calm river at blue hour, distant city lights, long exposure, shallow depth of field, no text"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어 공제가 2억 원 차이 나요.",
+      "caption": "공제 차이\n{2억 원}",
+      "amount": 2,
+      "unit": "억 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "timeline",
+      "voice": "지금은 실거주자와 비거주자 모두 공제가 12억 원으로 같아요.",
+      "caption": "{지금}은\n공제가 같아요",
+      "active": [0],
+      "cards": [
+        { "date": "지금(2026년)", "who": "실거주자·비거주자 모두 12억", "color": "white" },
+        { "date": "2027년부터", "who": "실거주자는 14억", "color": "gold" },
+        { "date": "2027년부터", "who": "비거주자는 그대로 12억", "color": "red" }
+      ]
+    },
+    {
+      "kind": "timeline",
+      "voice": "2027년부터는 실거주자만 14억 원으로 늘어요.",
+      "caption": "{2027년}부터\n실거주자만 {14억}",
+      "active": [1, 2],
+      "cards": [
+        { "date": "지금(2026년)", "who": "실거주자·비거주자 모두 12억", "color": "white" },
+        { "date": "2027년부터", "who": "실거주자는 14억", "color": "gold" },
+        { "date": "2027년부터", "who": "비거주자는 그대로 12억", "color": "red" }
+      ]
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 세 준 비거주자는 전혀 혜택이 없을까요?",
+      "caption": "세 준 사람은\n혜택이 없을까요?",
+      "image_prompt": "photorealistic apartment tower windows lit up at night, soft bokeh city lights, quiet atmosphere, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "다주택자라면 중과세율 폐지로 세금이 줄어들 수 있어요.",
+      "caption": "다주택자는\n[중과세율] 폐지",
+      "big": "다주택자는\n중과세율 폐지",
+      "badge": "세금 감소",
+      "sfx": "ding"
+    },
+    {
+      "kind": "big",
+      "voice": "3주택 이상은 2028년부터 세율이 하나로 합쳐져요.",
+      "caption": "{2028년}부터\n단일세율",
+      "big": "2028년부터",
+      "badge": "단일세율"
+    },
+    {
+      "kind": "photo",
+      "voice": "두 채 이상 가진 분께 보내주세요, 2027년부터 공제가 달라져요.",
+      "caption": "두 채 이상이면\n{공유}해주세요",
+      "image_prompt": "photorealistic rooftop view of a dense apartment neighborhood under overcast sky, soft diffused light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분 집은 몇 채예요?",
+      "caption": "여러분 집은\n{몇 채}예요?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

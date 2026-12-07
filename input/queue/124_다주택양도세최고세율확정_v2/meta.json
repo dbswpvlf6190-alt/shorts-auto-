@@ -1,0 +1,111 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 국회 본회의 소득세법 개정안 의결(2026-12-02), 관련 보도",
+  "youtube_title": "다주택자 양도세 최고세율, 71.5%에서 55%로 확정됐어요 #양도소득세 #다주택자",
+  "youtube_description": "지난 12월 2일 국회 본회의에서 다주택자 양도소득세 중과를 한시적으로 완화하는 소득세법 개정안이 통과됐어요.\n\n조정대상지역 2주택자는 지방세까지 합친 양도세 최고세율이 71.5%에서 55%로, 3주택 이상은 82.5%에서 60.5%로 내려가요. 적용 기간은 2027년부터 2028년까지고, 2029년부터는 다시 지금 수준으로 돌아가요.\n\n올해 5월 10일부터 12월 31일 사이에 이미 집을 판 경우에도, 신고를 내년 이후에 하면 낮아진 세율을 적용받을 수 있어요.\n\n영상 속 금액은 이해를 돕기 위한 가정입니다.\n\n출처: 국회 본회의 소득세법 개정안 의결(2026-12-02), 관련 보도\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#양도소득세 #다주택자양도세 #양도세중과완화 #세제개편안 #부동산세금 #부동산정책 #부동산 #재테크 #shorts",
+  "tags": "양도소득세,다주택자양도세,양도세중과완화,세제개편안,부동산세금",
+  "tiktok_caption": "다주택자 양도세 최고세율이 71.5%에서 55%로 내려간대요 😮 국회가 12월 2일 확정했어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 몇 주택 가지고 계세요? #양도소득세 #다주택자양도세 #세제개편안",
+  "instagram_caption": "다주택자 양도세 최고세율이 71.5%에서 55%로 내려간대요 😮 국회가 12월 2일 확정했어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 몇 주택 가지고 계세요? #양도소득세 #다주택자양도세 #세제개편안",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "두 채인데 세금 70퍼센트?",
+      "caption": "집 두 채인데\n세금 {70%}대?",
+      "image_prompt": "photorealistic Korean high-rise apartment complex exterior under overcast sky, two identical towers side by side, documentary style, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "근데 국회가 양도세를 낮추기로 확정했어요.",
+      "caption": "국회가 {양도세}\n낮추기로 확정",
+      "big": "양도세\n인하 확정",
+      "badge": "12월 2일 국회 통과"
+    },
+    {
+      "kind": "big",
+      "voice": "2주택자 최고세율이 71.5퍼센트에서 55퍼센트로 내려가요.",
+      "caption": "2주택자 최고세율\n{71.5%} → [55%]",
+      "big": "71.5%→55%",
+      "badge": "2주택자"
+    },
+    {
+      "kind": "big",
+      "voice": "3주택 이상은 82.5퍼센트에서 60.5퍼센트로 내려가요.",
+      "caption": "3주택 이상\n{82.5%} → [60.5%]",
+      "big": "82.5%→60.5%",
+      "badge": "3주택 이상"
+    },
+    {
+      "kind": "timeline",
+      "voice": "지금 2주택자는 20퍼센트포인트를 더 내는데, 내년엔 5퍼센트포인트만 더 내요.",
+      "caption": "{지금} +20%p\n[내년] +5%p",
+      "active": [0, 1],
+      "cards": [
+        {"date": "2026년", "who": "지금 · +20%p", "color": "red"},
+        {"date": "2027년", "who": "완화 · +5%p", "color": "green"},
+        {"date": "2028년", "who": "다시 · +10%p", "color": "gold"},
+        {"date": "2029년", "who": "원복 · +20%p", "color": "red"}
+      ]
+    },
+    {
+      "kind": "timeline",
+      "voice": "2028년엔 10퍼센트포인트, 2029년부턴 다시 20퍼센트포인트예요.",
+      "caption": "{2028년} +10%p\n[2029년] 원복",
+      "active": [2, 3],
+      "cards": [
+        {"date": "2026년", "who": "지금 · +20%p", "color": "red"},
+        {"date": "2027년", "who": "완화 · +5%p", "color": "green"},
+        {"date": "2028년", "who": "다시 · +10%p", "color": "gold"},
+        {"date": "2029년", "who": "원복 · +20%p", "color": "red"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 올해 5월부터 12월까지 이미 판 집은 어떻게 될까요?",
+      "caption": "근데 {올해 판 집}은\n어떻게 될까요?",
+      "image_prompt": "photorealistic empty apartment living room with moving boxes stacked near a window, soft natural light, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "신고를 내년에 하면 낮은 세율을 받을 수 있어요.",
+      "caption": "내년 신고하면\n{낮은 세율} 적용",
+      "big": "내년 신고하면\n세율 완화",
+      "badge": "이미 판 집도",
+      "sfx": "ding"
+    },
+    {
+      "kind": "photo",
+      "voice": "대상은 조정대상지역 2년 이상 보유 주택이에요.",
+      "caption": "적용 대상\n{조정대상지역} 2년 이상 보유",
+      "image_prompt": "photorealistic residential neighborhood street lined with mid-rise apartment buildings at dusk, warm window lights, shallow depth of field, no text"
+    },
+    {
+      "kind": "money",
+      "voice": "양도차익이 2억 원인 2주택자를 예로 들어볼게요.",
+      "caption": "양도차익\n2억 원이라면",
+      "amount": 2,
+      "unit": "억 원",
+      "note": "(양도차익 예시)"
+    },
+    {
+      "kind": "big",
+      "voice": "최고세율 차이만 계산해도 세금이 약 3300만 원 줄어요.",
+      "caption": "최고세율 차이로만\n[약 3300만 원] 줄어요",
+      "big": "약 3300만 원\n줄어요",
+      "badge": "최고세율 차이 (가정)"
+    },
+    {
+      "kind": "photo",
+      "voice": "다주택자 형제자매께 보내주세요, 신고 시점 놓치면 세금 더 내요.",
+      "caption": "다주택자 형제자매께\n{공유}해주세요",
+      "image_prompt": "photorealistic pair of apartment key fobs resting on a wooden table next to a small potted plant, soft window light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "몇 주택 가지고 계세요?",
+      "caption": "여러분은\n{몇 주택}?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

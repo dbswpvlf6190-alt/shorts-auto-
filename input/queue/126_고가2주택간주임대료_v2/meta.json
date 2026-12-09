@@ -1,0 +1,101 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 소득세법 시행령 · 국세청 주택임대소득 안내",
+  "youtube_title": "전세만 줬는데 세금 폭탄, 고가 2주택자도 이제 냅니다 #간주임대료 #전세보증금",
+  "youtube_description": "기준시가 12억 원을 넘는 주택을 2채 가지고 있고, 전세보증금 합계도 12억 원을 넘으면 2026년 귀속분부터 보증금에 간주임대료가 매겨져요. 그동안은 3주택 이상만 대상이었는데, 고가 2주택자도 새로 포함됐어요.\n\n계산은 보증금 합계에서 3억 원을 뺀 금액의 60%에 정기예금이자율(3.1%)을 곱하는 방식이에요. (영상 속 15억 원·2,232만 원은 이해를 돕기 위한 가정입니다.) 실제 신고·납부는 2027년 5월 종합소득세 신고 때 처음 이뤄져요.\n\n전용 40제곱미터·기준시가 2억 원 이하 소형주택을 주택 수에서 빼주는 특례는 2026년 12월 31일로 끝나요, 연장 여부는 아직 확정되지 않았어요.\n\n출처: 소득세법 시행령, 국세청 주택임대소득 안내\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#간주임대료 #전세보증금 #임대소득세 #부동산세금 #종합소득세 #부동산 #재테크 #shorts",
+  "tags": "간주임대료,전세보증금,임대소득세,부동산세금,2주택자",
+  "tiktok_caption": "전세만 줬는데 세금 폭탄이라고요? 😱 고가 집 두 채 가진 분, 올해부터 보증금에도 세금이 붙어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분 전세보증금 총 얼마예요? #간주임대료 #전세보증금 #임대소득세",
+  "instagram_caption": "전세만 줬는데 세금 폭탄이라고요? 😱 고가 집 두 채 가진 분, 올해부터 보증금에도 세금이 붙어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분 전세보증금 총 얼마예요? #간주임대료 #전세보증금 #임대소득세",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "전세 줬는데 세금 낸다고요?",
+      "caption": "전세 줬는데\n{세금} 낸다고요?",
+      "image_prompt": "photorealistic luxury high-rise apartment building exterior at dusk, glowing windows, blue hour sky, shallow depth of field, cinematic, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "결론부터 말하면, 고가 2주택자도 이제 세금을 내요.",
+      "caption": "결론\n{고가 2주택자}도 세금 내요",
+      "image_prompt": "photorealistic two modern residential towers side by side against a clear sky, high detail, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "기준시가 12억 넘는 집 두 채, 보증금도 12억 넘으면 대상이에요.",
+      "caption": "새 과세 대상",
+      "big": "12억 + 12억",
+      "badge": "2026년 귀속부터"
+    },
+    {
+      "kind": "big",
+      "voice": "보증금도 임대 소득으로 보고 세금을 매기는 간주임대료예요.",
+      "caption": "간주임대료란",
+      "big": "보증금 = 소득?",
+      "badge": "새 규정"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어, 보증금 합계가 15억 원인 경우를 볼게요.",
+      "caption": "예를 들어\n보증금 합계가",
+      "amount": 15,
+      "unit": "억 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "big",
+      "voice": "보증금에서 3억 원을 뺀 금액의 60퍼센트에 이자율을 곱해요.",
+      "caption": "계산 방식",
+      "big": "(보증금-3억)×60%",
+      "badge": "이자율 3.1%"
+    },
+    {
+      "kind": "money",
+      "voice": "한 해 약 2232만 원이 소득으로 잡혀요.",
+      "caption": "한 해 소득으로\n잡히는 금액",
+      "amount": 2232,
+      "unit": "만 원",
+      "note": "(2026년 귀속, 예시)"
+    },
+    {
+      "kind": "photo",
+      "voice": "이 세금은 내년 5월 종합소득세 신고 때 처음 내요.",
+      "caption": "첫 신고는\n{내년 5월}",
+      "image_prompt": "photorealistic modern office desk with an open laptop and a cup of coffee, warm ambient light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 작은 집 하나 더 있으면 피할 수 있을까요?",
+      "caption": "근데 {작은 집}\n하나 더 있으면?",
+      "image_prompt": "photorealistic small studio apartment building facade in a narrow alley, afternoon light, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "작은 집, 40제곱미터에 2억 원 이하면 주택 수에서 빠져요.",
+      "caption": "소형주택 제외",
+      "big": "40㎡·2억 이하",
+      "badge": "주택 수 제외",
+      "sfx": "ding"
+    },
+    {
+      "kind": "big",
+      "voice": "근데 이 혜택이 이번 달 말, 12월 31일에 끝나요.",
+      "caption": "소형주택 특례",
+      "big": "12/31 종료",
+      "badge": "연장 여부 미정"
+    },
+    {
+      "kind": "photo",
+      "voice": "고가 전세 지인께 보내주세요, 모르면 내년 5월에 세금 폭탄 맞아요.",
+      "caption": "고가 전세 2채 지인께\n{공유}해주세요",
+      "image_prompt": "photorealistic two small wooden model houses on a dark wooden table, dramatic warm side light, shallow depth of field, cinematic, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분 전세보증금은 총 얼마예요?",
+      "caption": "여러분 전세보증금은\n{총 얼마}예요?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

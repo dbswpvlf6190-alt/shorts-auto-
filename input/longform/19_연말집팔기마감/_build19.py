@@ -206,7 +206,7 @@ chapters = [
         CL('집 팔기 전, 연말에 확인할 4가지', [dict(text='잔금일이 올해인가 내년인가', right='중과 20→5', right_color='green'),
                                     dict(text='전세 재계약은 12월 31일 안에', right='상생임대', right_color='red'),
                                     dict(text='12억 넘는 1주택이면 장기보유공제', right='2027 유지', right_color='orange'),
-                                    dict(text='보유세 기준일 6월 1일', right='보유세', right_color='navy')],
+                                    dict(text='보유세 기준일 6월 1일', right='보유세', right_color='green')],
            '정리하면 연말에 볼 건 네 가지예요. 잔금일, 전세 재계약 날짜, 비싼 집 한 채의 장기보유공제, 그리고 6월 1일이에요.'),
     ]),
     ch('흔한 착각 4가지', '착각', '흔한 [착각] 4가지', 'Four Common Myths', SRC_STORY, [
@@ -242,7 +242,7 @@ meta = {
         '[비유] 2주택 20→5%p = 4분의 1, 2028 10%p = 절반, 3주택 30→10 = 3분의 1, 5억 차익 세금 2.7억(54% ‘절반 넘음’)→2억(40% ‘열 중 넷’), 15억 중 12억 초과 3억 = 5분의 1, 장특 48%→16% = 만 원 중 4,800→1,600원. [가정] 세 사람·금액·잔금일은 모두 가정(인트로에서 밝힘).'),
     'thumbnail': {'style': 'v8', 'scene_prompt': R('a desk calendar showing december with one date circled in red'),
                   'lines': ['"잔금 날짜 하나로"', '세금 {수천만 원}?'], 'tag': '12월 vs 1월'},
-    'thumbnail_b': {'style': 'v8', 'scene_prompt': R('a dense seoul cityscape at dusk under heavy clouds'),
+    'thumbnail_b': {'style': 'v8', 'scene_prompt': R('a wide view of a seoul residential neighborhood from a hill at sunset'),
                     'lines': ['"올해 팔면 손해?"', '집 팔기 [마감] 3가지'], 'tag': '연말 집 정리'},
     'upload': {
         'title': '12월에 팔까 1월에 팔까, 잔금 날짜 하나로 양도세 수천만 원 갈린다 (다주택 중과 완화·상생임대인 종료·장기보유공제)',

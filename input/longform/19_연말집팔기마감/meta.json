@@ -18,7 +18,7 @@
  },
  "thumbnail_b": {
   "style": "v8",
-  "scene_prompt": "a dense seoul cityscape at dusk under heavy clouds, many apartment towers, a shadow passing over the city, cinematic",
+  "scene_prompt": "a wide view of a seoul residential neighborhood from a hill at sunset, many apartment buildings, soft golden light",
   "lines": [
    "\"올해 팔면 손해?\"",
    "집 팔기 [마감] 3가지"
@@ -570,7 +570,7 @@
       {
        "text": "보유세 기준일 6월 1일",
        "right": "보유세",
-       "right_color": "navy"
+       "right_color": "green"
       }
      ],
      "voice": "정리하면 연말에 볼 건 네 가지예요. 잔금일, 전세 재계약 날짜, 비싼 집 한 채의 장기보유공제, 그리고 6월 1일이에요."

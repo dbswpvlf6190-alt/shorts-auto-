@@ -1,0 +1,95 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 국세청·기획재정부 2026년 귀속 종합부동산세 고지 보도자료",
+  "youtube_title": "서울 공시가격만 올랐는데 종부세가 2배 넘게 늘었어요 #종합부동산세 #종부세",
+  "youtube_description": "국세청이 2026년 귀속 종합부동산세 고지서를 보냈는데요, 대상자가 82만 명으로 작년보다 19만 명 늘고 금액도 6조 원이 됐어요.\n\n서울 아파트 공시가격이 올해 18퍼센트 넘게 오르면서, 1세대 1주택자가 내는 종부세가 작년보다 두 배 넘게 늘었어요. 공시가격이 1주택자 기본공제 기준인 12억 원을 처음 넘은 집이라면, 작년엔 없던 고지서를 올해 처음 받았을 수 있어요.\n\n낼 세금(농어촌특별세 포함)이 300만 원을 넘으면 내년 6월 15일까지 나눠 낼 수 있고, 납부기한(12월 15일)을 하루라도 넘기면 3% 가산세가 붙어요. (영상 속 159만 원은 이해를 돕기 위한 예시 금액입니다.)\n\n출처: 국세청·기획재정부 2026년 귀속 종합부동산세 고지 보도자료\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#종합부동산세 #종부세 #종부세고지서 #공시가격 #보유세 #부동산세금 #부동산정책 #shorts",
+  "tags": "종합부동산세,종부세,종부세고지서,공시가격,보유세,부동산세금",
+  "tiktok_caption": "작년엔 안 냈는데 올해 처음 종부세 고지서 받으셨나요? 😱 서울 공시가격이 18%나 오르면서 1주택자 종부세가 2배 넘게 뛰었어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 올해 고지서 처음 받으셨어요?",
+  "instagram_caption": "서울 공시가격이 18%나 오르면서, 1주택자 종부세가 작년보다 2배 넘게 늘었어요 😱 올해 처음 고지서 받으신 분 많으실 거예요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 올해 고지서 처음 받으셨어요?",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "공시가 올랐다고 세금 2배?",
+      "caption": "공시가 올랐다고\n{세금} 2배?",
+      "image_prompt": "photorealistic Korean apartment complex building exterior under a hazy sky, tall residential towers, documentary style lighting, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "결론은, 서울 공시가격이 올라 1주택자 종부세가 두 배 넘게 늘었어요.",
+      "caption": "결론\n공시가격 상승 → {종부세 2배}",
+      "image_prompt": "photorealistic Korean apartment complex on a clear bright day, tall residential towers, blue sky, high detail, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "올해 종부세 고지 대상은 82만 명, 금액은 6조 원이에요.",
+      "caption": "올해 종부세 고지\n{82만 명} · 6조 원",
+      "big": "82만 명 · 6조 원",
+      "badge": "작년보다 +19만 명"
+    },
+    {
+      "kind": "photo",
+      "voice": "서울 아파트 공시가격이 18퍼센트 넘게 올랐기 때문이에요.",
+      "caption": "원인\n서울 공시가 {18퍼센트} 상승",
+      "image_prompt": "photorealistic Korean apartment complex at golden hour, warm sunset light on building facades, shallow depth of field, no text"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어 많이 오른 집은 평균 159만 원을 냈어요.",
+      "caption": "예를 들어\n평균 {159만 원}을 냈어요",
+      "amount": 159,
+      "unit": "만 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "timeline",
+      "voice": "집값이 올랐던 2021년보다도 평균 세액이 더 많아요.",
+      "caption": "{2021년}보다\n올해가 더 {많아요}",
+      "active": [1],
+      "cards": [
+        {"date": "2021년", "who": "집값 급등기", "color": "gold"},
+        {"date": "2026년", "who": "평균 159만 원", "color": "red"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 작년엔 안 냈는데, 올해 처음 받은 분은 왜 그럴까요?",
+      "caption": "근데 작년엔\n안 냈는데, {왜}?",
+      "image_prompt": "photorealistic stack of sealed envelopes on a wooden table, soft morning light, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "아파트 공시가격이 12억 원 기준을 처음 넘었기 때문이에요.",
+      "caption": "{공시가 12억 원}\n기준을 넘은 거예요",
+      "big": "공시가 12억 원 기준",
+      "sfx": "ding"
+    },
+    {
+      "kind": "big",
+      "voice": "300만 원 넘으면 내년 6월 15일까지 나눠 낼 수 있어요.",
+      "caption": "{300만 원} 넘으면\n분납 가능",
+      "big": "300만 원 넘으면",
+      "badge": "6개월 분납 가능"
+    },
+    {
+      "kind": "big",
+      "voice": "납부기한은 12월 15일까지, 하루 늦으면 3퍼센트 가산세가 붙어요.",
+      "caption": "납부기한\n{12월 15일}까지",
+      "big": "12월 15일까지",
+      "badge": "늦으면 +3퍼센트"
+    },
+    {
+      "kind": "photo",
+      "voice": "처음 고지서 받은 부모님께 보내주세요, 모르면 가산세까지 물어요.",
+      "caption": "처음 받은 분께\n{공유}해주세요",
+      "image_prompt": "photorealistic brass house key resting beside a small wooden model house on a table, soft warm light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분은 올해 종부세 고지서, 처음 받으셨나요?",
+      "caption": "올해 고지서\n{처음}이셨나요?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, shallow depth of field, no text"
+    }
+  ]
+}

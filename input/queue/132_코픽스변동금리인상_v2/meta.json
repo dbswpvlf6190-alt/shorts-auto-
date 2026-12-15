@@ -1,0 +1,98 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 전국은행연합회 코픽스 공시 · 국민은행 등 은행권 발표",
+  "youtube_title": "코픽스 3.74%, 2년 11개월 만에 최고... 변동금리면 내일부터 더 냅니다 #코픽스 #변동금리",
+  "youtube_description": "11월 신규취급액 기준 코픽스가 3.74%로 전월보다 0.12%포인트 올랐습니다. 2023년 12월 이후 2년 11개월 만에 가장 높은 수준이고, 9월부터 석 달 연속 상승했어요.\n\n시중은행들은 16일부터 새 코픽스를 신규 주택담보대출 변동금리에 바로 반영합니다. 국민은행은 6개월 변동금리를 연 4.85~6.25%에서 4.97~6.37%로 올린다고 밝혔어요. (영상 속 '한 달 3만 원'은 이해를 돕기 위한 가정 금액입니다.)\n\n이미 변동금리로 대출을 쓰고 있다면, 6개월마다 돌아오는 금리 재산정일에 맞춰 새 코픽스가 반영됩니다.\n\n출처: 전국은행연합회 코픽스 공시, 국민은행 등 은행권 발표\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#코픽스 #변동금리 #대출이자 #주택담보대출 #부동산정책 #부동산 #재테크 #shorts",
+  "tags": "코픽스,변동금리,대출이자,주택담보대출,부동산정책",
+  "tiktok_caption": "변동금리 대출 쓰시면 내일부터 이자가 자동으로 올라요 😱 코픽스가 2년 11개월 만에 최고치예요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분은 변동금리세요, 고정금리세요? #코픽스 #변동금리 #대출이자",
+  "instagram_caption": "변동금리 대출 쓰시면 내일부터 이자가 자동으로 올라요 😱 코픽스가 2년 11개월 만에 최고치예요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분은 변동금리세요, 고정금리세요? #코픽스 #변동금리 #대출이자",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "변동금리인데 더 낸다고요?",
+      "caption": "변동금리인데\n더 {낸다고요}?",
+      "image_prompt": "photorealistic modern bank building exterior in a Korean city, glass facade, overcast afternoon light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "결론부터 말하면, 코픽스가 올라서 이자도 같이 올라요.",
+      "caption": "결론\n{코픽스}가 오르면\n이자도 같이 올라요",
+      "image_prompt": "photorealistic Korean apartment complex exterior on an overcast winter day, tall residential towers, muted light, high detail, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "11월 코픽스가 3.74퍼센트로 올랐어요.",
+      "caption": "11월 코픽스",
+      "big": "3.74%",
+      "badge": "0.12%p ↑"
+    },
+    {
+      "kind": "big",
+      "voice": "2023년 12월 이후, 2년 11개월 만에 가장 높아요.",
+      "caption": "2년 11개월 만의\n최고치",
+      "big": "3개월 연속 상승",
+      "badge": "2023년 12월 이후 최고"
+    },
+    {
+      "kind": "photo",
+      "voice": "시중은행들은 16일부터 새 금리를 반영해요.",
+      "caption": "{12월 16일}부터\n새 금리 반영",
+      "image_prompt": "photorealistic bank teller counter interior with soft ambient lighting, blurred background, shallow depth of field, no text"
+    },
+    {
+      "kind": "timeline",
+      "voice": "국민은행 6개월 변동금리가 4.97에서 6.37퍼센트로 올라요.",
+      "caption": "국민은행 6개월\n변동금리",
+      "active": [
+        1
+      ],
+      "cards": [
+        {
+          "date": "기존",
+          "who": "4.85~6.25%",
+          "color": "green"
+        },
+        {
+          "date": "변경",
+          "who": "4.97~6.37%",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "kind": "money",
+      "voice": "대출이 3억 원이면 한 달에 이자가 3만 원 더 나가요.",
+      "caption": "대출 3억 원이면\n한 달에",
+      "amount": 3,
+      "unit": "만 원 더",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "big",
+      "voice": "근데 이미 변동금리로 대출 쓰고 있으면 지금 오를까요?",
+      "caption": "이미 대출\n있으면요?",
+      "big": "지금 바로 오를까요?"
+    },
+    {
+      "kind": "big",
+      "voice": "아니요, 6개월마다 재산정일에 반영돼요.",
+      "caption": "{6개월}마다\n재산정일에 반영",
+      "big": "6개월마다 재산정",
+      "sfx": "ding"
+    },
+    {
+      "kind": "photo",
+      "voice": "변동금리로 대출 쓰는 가족에게 보내주세요, 이자명세서 보기 전에요.",
+      "caption": "가족에게\n{공유}해주세요",
+      "image_prompt": "photorealistic brass house key next to a stack of coins on a wooden table, soft warm light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분은 변동금리세요, 고정금리세요?",
+      "caption": "여러분은\n{변동금리}세요, 고정금리세요?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

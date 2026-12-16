@@ -1,0 +1,102 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 상속세 및 증여세법 제3조의2, 국세청 상속세 안내",
+  "youtube_title": "형이 안 낸 세금인데, 동생한테 청구서가 옵니다 #상속세 #연대납부의무",
+  "youtube_description": "상속세는 상속인 한 사람만 책임지는 세금이 아니에요. 상속세 및 증여세법 제3조의2 제3항의 '연대납부의무'에 따라, 상속인들은 자기 몫의 세금을 먼저 낸 뒤에도 다른 상속인이 못 낸 세금까지 대신 책임질 수 있어요.\n\n단, 한도는 있어요. 내가 실제로 받은 재산의 가액을 넘어서까지 떠안지는 않아요. (영상 속 1억 원·3억 원은 이해를 돕기 위한 가정 금액입니다.)\n\n형제자매가 여러 명이고 상속 재산을 나눠 받을 예정이라면, 한 사람이라도 세금을 안 내면 다른 가족에게 고지서가 갈 수 있다는 점을 미리 알아두는 게 좋아요.\n\n출처: 상속세 및 증여세법 제3조의2, 국세청 상속세 안내\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#상속세 #연대납부의무 #상속세법 #상속인 #부동산세금 #부동산정책 #부동산 #재테크 #shorts",
+  "tags": "상속세,연대납부의무,상속세법,상속인,부동산세금",
+  "tiktok_caption": "형 몫 세금인데 저한테도 온다고요? 😱 형제 중 한 명이 상속세를 안 내면 다른 가족이 대신 낼 수도 있어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 형제자매가 몇 명이세요? #상속세 #연대납부의무 #부동산세금",
+  "instagram_caption": "형 몫 세금인데 저한테도 온다고요? 😱 형제 중 한 명이 상속세를 안 내면 다른 가족이 대신 낼 수도 있어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 형제자매가 몇 명이세요? #상속세 #연대납부의무 #부동산세금",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "형 몫인데, 저한테 옵니다?",
+      "caption": "형 몫인데,\n{저한테} 옵니다?",
+      "image_prompt": "photorealistic photo of a quiet Korean apartment complex exterior under a clear bright sky, tall residential towers, high detail, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "결론부터 말하면, 상속인들이 같이 책임져요.",
+      "caption": "결론",
+      "big": "상속인 전원 책임",
+      "badge": "연대납부의무"
+    },
+    {
+      "kind": "big",
+      "voice": "법적 근거는 상속세 및 증여세법의 연대납부의무 조항이에요.",
+      "caption": "법적 근거",
+      "big": "제3조의2 제3항",
+      "badge": "상속세및증여세법"
+    },
+    {
+      "kind": "big",
+      "voice": "내 몫 내고, 다른 상속인 몫까지 떠안아요.",
+      "caption": "내 몫 먼저",
+      "big": "내 몫 + 남의 몫까지",
+      "badge": "대신 책임"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어 아버지가 남긴 상속세가 1억 원이에요.",
+      "caption": "예를 들어\n상속세가 한 번에",
+      "amount": 1,
+      "unit": "억 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "big",
+      "voice": "형이 70퍼센트, 동생이 30퍼센트를 상속받았어요.",
+      "caption": "상속 비율",
+      "big": "형 70% · 동생 30%",
+      "badge": "상속 비율"
+    },
+    {
+      "kind": "photo",
+      "voice": "형 몫 세금 7천만 원을 안 내고 연락이 끊겼어요.",
+      "caption": "형 몫 {7천만 원}\n안 내고 잠적",
+      "image_prompt": "photorealistic empty quiet countryside road at dusk, soft fading warm light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "그럼 나머지 7천만 원, 누가 낼까요?",
+      "caption": "나머지 {7천만 원}\n누가 낼까요?",
+      "image_prompt": "photorealistic single lit window of an apartment building at night, soft bokeh lights, cinematic, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "동생이, 자기가 받은 재산 한도 안에서 대신 내요.",
+      "caption": "동생이 대신 냅니다",
+      "big": "동생이 대신 냅니다",
+      "badge": "한도: 받은 재산까지",
+      "sfx": "ding"
+    },
+    {
+      "kind": "money",
+      "voice": "동생 재산이 3억 원이라, 7천만 원을 다 떠안아요.",
+      "caption": "받은 재산 {3억 원}\n7천만 원 전부 부담",
+      "amount": 3,
+      "unit": "억 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "big",
+      "voice": "대신 내가 받은 재산보다 더 내지는 않아요.",
+      "caption": "한도 보장",
+      "big": "받은 재산까지만",
+      "badge": "그 이상은 안 내요"
+    },
+    {
+      "kind": "photo",
+      "voice": "상속 앞둔 형제자매께 보내주세요, 모르면 남의 세금까지 떠안아요.",
+      "caption": "상속 앞둔 가족에게\n꼭 {공유}해주세요",
+      "image_prompt": "photorealistic warm living room window glowing at dusk, quiet residential street, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분은 형제자매가 몇 명이세요?",
+      "caption": "형제자매가\n{몇 명}이세요?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

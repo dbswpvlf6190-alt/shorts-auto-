@@ -1,0 +1,103 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 지방세법 제7조 제11항 · 소득세법 제101조(부당행위계산 부인)",
+  "youtube_title": "딸에게 14억에 팔았는데 취득세가 2억 4천만 원 나왔습니다 #가족간매매 #증여간주",
+  "youtube_description": "2026년 1월 1일부터 시행된 개정 지방세법에 따라, 부모·자녀 등 가족(특수관계인) 간 부동산 거래에서 거래가격이 시가인정액보다 3억 원 이상 낮거나 30퍼센트 이상 낮으면 취득세에서 '증여'로 간주됩니다.\n\n실제로 대금을 다 치렀어도 적용돼요. 이 경우 유상거래 1~3% 세율이 아니라, 조정대상지역 기준 최대 12%의 증여 취득세율이 적용됩니다. (영상 속 20억 원·14억 원·2억 4천만 원은 이해를 돕기 위한 가정 금액입니다.)\n\n판 쪽도 안전하지 않아요. 소득세법상 부당행위계산 부인 규정으로, 과세당국이 시가대로 판 것으로 보고 양도소득세를 다시 계산할 수 있습니다.\n\n출처: 지방세법 제7조 제11항, 소득세법 제101조\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#가족간매매 #증여간주 #취득세 #저가양도 #부동산세금 #부동산정책 #부동산 #재테크 #shorts",
+  "tags": "가족간매매,증여간주,취득세,저가양도,부동산세금",
+  "tiktok_caption": "가족끼리 싸게 팔았다가 취득세 2억 넘게 나올 수 있어요 😱 시가보다 3억 또는 30% 넘게 싸면 증여로 봐요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 가족 간 거래, 세무사 상담 받으셨어요? #가족간매매 #증여간주 #취득세",
+  "instagram_caption": "가족끼리 싸게 팔았다가 취득세 2억 넘게 나올 수 있어요 😱 시가보다 3억 또는 30% 넘게 싸면 증여로 봐요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 가족 간 거래, 세무사 상담 받으셨어요? #가족간매매 #증여간주 #취득세",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "딸한테 팔았는데 세금 2억?",
+      "caption": "딸한테 팔았는데\n{세금 2억}?",
+      "image_prompt": "photorealistic Korean apartment complex exterior under a clear blue sky, tall residential towers, daytime, high detail, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "결론부터 말하면, 가족끼리 많이 싸게 팔면 증여로 봐요.",
+      "caption": "결론\n많이 싸게 팔면\n{증여}로 봐요",
+      "image_prompt": "photorealistic quiet residential street with a row of korean houses, daytime, soft natural light, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "시가보다 3억 원 이상, 또는 30퍼센트 이상 싸면 해당돼요.",
+      "caption": "증여 간주 기준",
+      "big": "3억 원 또는 30%",
+      "badge": "둘 중 하나만 넘어도"
+    },
+    {
+      "kind": "photo",
+      "voice": "자녀가 돈을 실제로 다 냈어도 똑같이 적용돼요.",
+      "caption": "돈을 {실제로} 냈어도\n똑같이 적용돼요",
+      "image_prompt": "photorealistic office desk with a calculator and a pen under warm desk lamp light, shallow depth of field, cinematic, no text"
+    },
+    {
+      "kind": "money",
+      "voice": "시가 20억 원짜리를 14억 원에 팔면 차액이 6억 원이에요.",
+      "caption": "시가 {20억 원} → {14억 원}\n차액 [6억 원]",
+      "amount": 6,
+      "unit": "억 원 차액",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "timeline",
+      "voice": "이러면 취득세가 유상거래가 아니라 증여로 계산돼요.",
+      "caption": "{증여}로 보면\n취득세 최대 12%",
+      "active": [1],
+      "cards": [
+        {"date": "유상거래로 보면", "who": "취득세 1~3%", "color": "green"},
+        {"date": "증여로 보면", "who": "취득세 최대 12%", "color": "red"}
+      ]
+    },
+    {
+      "kind": "money",
+      "voice": "취득세가 2억 4천만 원까지 나올 수 있어요.",
+      "caption": "취득세가\n{2억 4천만 원}까지",
+      "amount": 2.4,
+      "unit": "억 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 판 부모님 세금은 괜찮을까요?",
+      "caption": "근데 {판 부모님}\n세금은 괜찮을까요?",
+      "image_prompt": "photorealistic cozy living room interior at dusk with a warm lamp lit beside an armchair, quiet atmosphere, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "아니요, 양도소득세도 다시 계산돼요.",
+      "caption": "아니요\n{양도소득세}도 다시 계산",
+      "image_prompt": "photorealistic modern apartment building rooftop at sunset with city skyline in the background, warm orange light, shallow depth of field, no text",
+      "sfx": "ding"
+    },
+    {
+      "kind": "big",
+      "voice": "이 제도를 부당행위계산 부인이라고 불러요.",
+      "caption": "{부당행위계산 부인}\n시가 기준 재계산",
+      "big": "부당행위계산 부인",
+      "badge": "양도세 재계산"
+    },
+    {
+      "kind": "big",
+      "voice": "이 규정은 올해 1월 1일부터 지방세법에 생겼어요.",
+      "caption": "{2026.1.1}부터\n지방세법 개정",
+      "big": "2026.1.1 시행",
+      "badge": "지방세법 개정"
+    },
+    {
+      "kind": "photo",
+      "voice": "가족에게 싸게 팔 계획이신 분께 꼭 보내주세요, 계약 전에 보셔야 손해를 피해요.",
+      "caption": "싸게 팔 계획이신 분께\n{공유}해주세요",
+      "image_prompt": "photorealistic bundle of old brass house keys resting on a wooden table, warm side light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "가족 간 거래, 세무사 상담 받으셨어요?",
+      "caption": "{세무사 상담}\n받으셨어요?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

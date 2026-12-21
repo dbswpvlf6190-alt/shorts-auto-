@@ -120,7 +120,7 @@
       },
       {
        "title": "2월 10일",
-       "body": "임대 사업장현황신고",
+       "body": "임대 신고",
        "color": "orange"
       },
       {
@@ -130,12 +130,12 @@
       },
       {
        "title": "4월 말",
-       "body": "공시가격 결정·이의신청",
+       "body": "확정·이의신청",
        "color": "orange"
       },
       {
        "title": "5월 31일",
-       "body": "종합소득세·양도세",
+       "body": "소득세·양도세",
        "color": "red"
       }
      ],
@@ -157,7 +157,7 @@
       },
       {
        "title": "9월 16~30일",
-       "body": "재산세 2기·종부세 신청",
+       "body": "재산세·종부세 신청",
        "color": "red"
       },
       {
@@ -172,7 +172,7 @@
       },
       {
        "title": "12월 31일",
-       "body": "지금 공제로 파는 마지막 날",
+       "body": "지금 공제 마지막",
        "color": "green"
       }
      ],
@@ -199,7 +199,7 @@
    "scenes": [
     {
      "kind": "art",
-     "image_prompt": "a snowy city street at night on new year's eve with warm shop windows glowing and people walking, cinematic, no readable signs",
+     "image_prompt": "a seoul apartment complex at golden hour with warm lights in windows, wide establishing shot",
      "voice": "첫 번째 날짜는 오늘, 1월 1일이에요. 올해 내 집 공시가격은 바로 오늘 기준으로 매겨져요. 재산세, 종부세, 건강보험료까지 이 가격에서 출발해요."
     },
     {
@@ -296,7 +296,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a woman's hands writing on a blank form with a pen at a desk, a calculator beside it, soft daylight, no readable text",
+     "image_prompt": "a korean woman in her fifties holding reading glasses and looking at a smartphone at a cafe window seat, the screen facing away, daylight",
      "voice": "임대 수입이 1년에 2천만 원 이하라면, 5월에 다른 소득과 합치지 않고 따로 떼어 세금을 낼 수 있어요. 어느 쪽이 나은지는 5월에 고르지만, 그 출발점이 바로 2월 신고예요."
     }
    ]
@@ -485,7 +485,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a quiet korean neighborhood street in the early morning with shops still closed and a lone cyclist, soft blue light",
+     "image_prompt": "a glass office tower in seoul at night with warm lit windows, no signs, wide angle",
      "voice": "상가나 오피스텔을 가진 분은 7월에 건물분, 9월에 땅에 대한 몫이 따로 나와요. 그래서 두 달 모두 금액이 꽤 커요. 여름 지출 계획에 미리 넣어 두세요."
     },
     {
@@ -725,7 +725,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "an older korean man carefully reading a document with a magnifying glass at a desk, seen from the side, document blurred",
+     "image_prompt": "a quiet tax office meeting room with two empty chairs and a closed folder on the table, cold daylight",
      "voice": "오늘 날짜들은 집 한두 채 가진 보통 가정 기준이에요. 임대사업자로 등록했거나 집이 여러 채라면 챙길 날짜가 더 있으니, 연초에 세무사와 한 번 달력을 맞춰 보세요."
     }
    ]

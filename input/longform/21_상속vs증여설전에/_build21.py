@@ -136,6 +136,8 @@ chapters = [
           '두 분 다 안 계신 뒤 물려받으면 공제가 5억 원뿐이라 상속세가 생겨요. 그래도 미리 줄 때보다 훨씬 적어요. 대략 미리 줄 때의 40% 정도예요.'),
         A(R('an older korean man carefully reading a document with a magnifying glass'),
           '그러니까 재산이 공제선 근처라면, 미리 주는 게 오히려 세금을 키울 수 있어요. "미리 줘야 아낀다"는 말은 재산이 꽤 큰 집 이야기예요.'),
+        A(R('a calm korean woman in her fifties at a home desk with a laptop open'),
+          '우리 집 숫자로 직접 해 보고 싶다면, 국세청 홈택스의 세금 모의계산 메뉴를 써 보세요. 재산 금액과 가족 관계만 넣으면 증여세와 상속세를 대략 계산해 줘요.'),
     ]),
     ch('확인 3: 10년 같이 산 자녀', '확인 3', '확인 3: 같이 산 [10년]', 'Check 3: Ten Years Together', SRC_LIVE, [
         A(R('a korean adult daughter sitting beside her elderly father at a dining table'),
@@ -200,6 +202,8 @@ chapters = [
           '하지만 이건 아직 안이에요. 자녀 한 명당 5억 원을 빼 주는 내용이 담겨 있지만, 국회에서 세금이 크게 줄어든다는 이유로 멈춰 있어요. 목표 시점도 2028년이었고요.'),
         A(R('a long wooden meeting table with empty chairs and scattered blank papers after a'),
           '이번 12월 국회를 통과한 상속세법 개정은 주식 평가 방식 같은 내용이에요. 집을 물려받는 가족의 공제와 세율은 그대로예요. 그러니 지금은 지금 법으로 계산하는 게 맞아요.'),
+        A(R('a magnifying glass over two calendar pages exactly one year apart'),
+          '그리고 세금은 돌아가신 날, 또는 증여한 날의 법으로 계산해요. 나중에 법이 바뀌더라도 그 전에 일어난 상속과 증여에는 지금 법이 그대로 적용돼요.'),
     ]),
     ch('신고 기한과 가산세', '기한', '신고 [기한]', 'Filing Deadlines', SRC_FILE, [
         TL('신고 기한 (말일 기준)', [('증여', '받은 달 말일 + 3개월', 'orange', True), ('상속', '돌아가신 달 말일 + 6개월', 'green'),
@@ -213,7 +217,7 @@ chapters = [
           '배우자 공제는 기한이 하나 더 있어요. 상속세 신고 기한이 지난 뒤 9개월 안에, 배우자 몫을 실제로 나눠서 등기까지 마쳐야 큰 공제를 받을 수 있어요. 최소 공제는 그것과 상관없이 받고요.'),
     ]),
     ch('설에 확인할 질문 6가지', '설 체크', '설에 [물어볼] 것', 'Questions for the Holiday', SRC_EX, [
-        A(R('a family dinner table with grown up children visiting their parents'),
+        A(R('a warm family dinner table seen from above with dishes and hands passing food'),
           '그럼 설에 가족이 모였을 때 무엇을 물어보면 될까요? 돈 이야기라 꺼내기 어렵지만, 이 여섯 가지만 확인하면 방향이 잡혀요.'),
         CL('설에 확인할 6가지', [dict(text='집·예금·보험 합친 재산은 대략 얼마?', right='공제선', right_color='green'),
                              dict(text='두 분 중 한 분만 계신가, 두 분 다 계신가', right='10억/5억', right_color='orange'),
@@ -266,7 +270,7 @@ meta = {
         '[개편] 유산취득세: 정부 2025.3 발표·2028 시행 목표, 자녀 1인 5억·배우자 10억 공제(헤럴드경제·세정일보·NTN), 국회 기재위 조세소위 보류(세수 2조 감소, 헤럴드경제·네이트 2025.11), 2026.10 기준 미통과(policyplus). 2026.12.2 본회의 상증법 개정 = 상장주식 보충적 평가(PBR 0.8)·가업상속공제 정비(네이트 12.2, 롱폼 15 fact_check) → 주택 상속 공제·세율 변화 없음. 대본 \'안\'으로 명시. '
         '[신고·가산세] 증여 신고 증여일 속한 달 말일부터 3개월(68조), 상속 6개월(67조), 무신고 가산세 20%(국세기본법 47조의2), 납부지연 하루 0.022%, 분납 1천만 원 초과 2개월(70조), 연부연납 허가(71조). '
         '[비유] 20% = 다섯 중 하나, 10% = 열 중 하나, 50% = 절반, 약 2.5억/10억 = 4분의 1 가까이, 5천만/10억 = 20분의 1, 8,700만/2.18억 ≈ 40%. 모든 금액은 가정.'),
-    'thumbnail': {'style': 'v8', 'scene_prompt': R('a korean family of three generations sitting around a dining table at a holiday'),
+    'thumbnail': {'style': 'v8', 'scene_prompt': R('an older korean couple and their adult children laughing together at a kitchen t'),
                   'lines': ['"미리 받으면 손해?"', '부모님 집 [상속 vs 증여]'], 'tag': '설 전에'},
     'thumbnail_b': {'style': 'v8', 'scene_prompt': R('a brass balance scale on a wooden table with two identical small house models on'),
                     'lines': ['"같은 10억 집인데"', '세금 [2억] 차이?'], 'tag': '상속 vs 증여'},

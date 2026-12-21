@@ -9,7 +9,7 @@
  "fact_check": "2026-12-21 확인. [세율] 상증법 26조(상속)·56조(증여) 같은 세율표: 1억 이하 10%, 5억 이하 20%(누진공제 1천만), 10억 이하 30%(6천만), 30억 이하 40%(1.6억), 초과 50%(4.6억). 신고세액공제 3%(69조). [상속공제] 일괄공제 5억(21조, 기초2억+인적공제 합계와 큰 것), 배우자 상속공제 실제 상속분·최소 5억·최대 30억(19조, 신고기한 다음 날부터 9개월 내 분할), 배우자+자녀 최소 10억(여러 세무 안내 일치), 금융재산 순금융재산 20%·최대 2억(22조), 동거주택 상속공제 주택가액 100%·한도 6억(23조의2: 10년 이상 계속 동거, 10년 이상 1세대1주택, 상속개시일 무주택 또는 피상속인과 공동소유 직계비속 상속인). 배우자 단독상속 시 일괄공제 미적용 해석 → 예시는 배우자+자녀. [증여공제] 53조: 배우자 6억, 성인 자녀 5천만(미성년 2천만), 10년 합산. 53조의2 혼인·출산 평생 1억(롱폼 12 fact_check 동일). 사전증여 합산: 상속인 10년·그 외 5년(13조), 합산은 증여 당시 가액. [예시·가정] 시세 10억 아파트 1채·다른 재산 없음·자녀 1명. 배우자 생존 상속: 공제 10억 → 0원. 지금 성인 자녀 증여(10년 내 첫 증여): (10억-5천만)×30%-6천만=2억2,500만×0.97≈2억1,825만(약 2억 2천만). 취득세 3.5%×시가인정액 10억=3,500만(지방교육세 등 제외). 합계 약 2.5억 = 집값 4분의 1 가까이. 두 분 다 안 계신 뒤 상속: (10억-5억)×20%-1천만=9천만×0.97=8,730만(약 8,700만, 증여 대비 약 40%). 동거주택 공제 시: 10억-5억-6억<0 → 0원. 증여공제 5천만 = 상속공제 10억의 20분의 1. [취득세] 상속 주택 2.8%(지방세법 11조), 무주택 가구 상속 1가구1주택 0.8%(taxmedicenter·wikidocs), 상속 과세표준 시가표준액(10조의2 단서, taxmedicenter), 증여 3.5%·과세표준 시가인정액(2023.1.1~), 조정대상지역 공시가 3억 이상 주택 증여 12%·1세대1주택자가 배우자·직계존비속에게 증여 시 3.5%(13조의2, 롱폼 12 동일, 미래에셋·tilnote). 조정대상지역 서울 25개구+경기 12곳(2025.10.16). 12% ≈ 3.5%의 3.4배('세 배가 넘어요'). [양도] 증여받은 부동산 10년 내 양도 시 증여자 취득가액(소득세법 97조의2 이월과세, 2023.1.1 이후 증여분). 상속주택 취득가액 = 상속개시일 평가액(시행령 163조⑨), 평가기간 상속개시일 전후 6개월(상증법 시행령 49조) → 6개월 내 매매가가 시가. 상속주택 특례(시행령 155조②): 상속받은 주택과 일반주택 보유 시 일반주택 양도 비과세 판정에서 상속주택 제외 — 증여주택은 해당 없음. [개편] 유산취득세: 정부 2025.3 발표·2028 시행 목표, 자녀 1인 5억·배우자 10억 공제(헤럴드경제·세정일보·NTN), 국회 기재위 조세소위 보류(세수 2조 감소, 헤럴드경제·네이트 2025.11), 2026.10 기준 미통과(policyplus). 2026.12.2 본회의 상증법 개정 = 상장주식 보충적 평가(PBR 0.8)·가업상속공제 정비(네이트 12.2, 롱폼 15 fact_check) → 주택 상속 공제·세율 변화 없음. 대본 '안'으로 명시. [신고·가산세] 증여 신고 증여일 속한 달 말일부터 3개월(68조), 상속 6개월(67조), 무신고 가산세 20%(국세기본법 47조의2), 납부지연 하루 0.022%, 분납 1천만 원 초과 2개월(70조), 연부연납 허가(71조). [비유] 20% = 다섯 중 하나, 10% = 열 중 하나, 50% = 절반, 약 2.5억/10억 = 4분의 1 가까이, 5천만/10억 = 20분의 1, 8,700만/2.18억 ≈ 40%. 모든 금액은 가정.",
  "thumbnail": {
   "style": "v8",
-  "scene_prompt": "a korean family of three generations sitting around a dining table at a holiday dinner, seen from a distance, warm festive light",
+  "scene_prompt": "an older korean couple and their adult children laughing together at a kitchen table on a winter evening, seen from a distance, warm light",
   "lines": [
    "\"미리 받으면 손해?\"",
    "부모님 집 [상속 vs 증여]"
@@ -348,6 +348,11 @@
      "kind": "art",
      "image_prompt": "an older korean man carefully reading a document with a magnifying glass at a desk, seen from the side, document blurred",
      "voice": "그러니까 재산이 공제선 근처라면, 미리 주는 게 오히려 세금을 키울 수 있어요. \"미리 줘야 아낀다\"는 말은 재산이 꽤 큰 집 이야기예요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a calm korean woman in her fifties at a home desk with a laptop open, the screen facing away from the camera, bright daylight",
+     "voice": "우리 집 숫자로 직접 해 보고 싶다면, 국세청 홈택스의 세금 모의계산 메뉴를 써 보세요. 재산 금액과 가족 관계만 넣으면 증여세와 상속세를 대략 계산해 줘요."
     }
    ]
   },
@@ -607,6 +612,11 @@
      "kind": "art",
      "image_prompt": "a long wooden meeting table with empty chairs and scattered blank papers after a heated discussion, evening light through tall windows, no text",
      "voice": "이번 12월 국회를 통과한 상속세법 개정은 주식 평가 방식 같은 내용이에요. 집을 물려받는 가족의 공제와 세율은 그대로예요. 그러니 지금은 지금 법으로 계산하는 게 맞아요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a magnifying glass over two calendar pages exactly one year apart, warm light, no readable text",
+     "voice": "그리고 세금은 돌아가신 날, 또는 증여한 날의 법으로 계산해요. 나중에 법이 바뀌더라도 그 전에 일어난 상속과 증여에는 지금 법이 그대로 적용돼요."
     }
    ]
   },
@@ -671,7 +681,7 @@
    "scenes": [
     {
      "kind": "art",
-     "image_prompt": "a family dinner table with grown up children visiting their parents, warm home light, smiling faces, cinematic",
+     "image_prompt": "a warm family dinner table seen from above with dishes and hands passing food, faces out of frame, cozy evening light",
      "voice": "그럼 설에 가족이 모였을 때 무엇을 물어보면 될까요? 돈 이야기라 꺼내기 어렵지만, 이 여섯 가지만 확인하면 방향이 잡혀요."
     },
     {

@@ -1,0 +1,793 @@
+{
+ "format": "long",
+ "rate": "+30%",
+ "voice_style": "M1",
+ "field": "realestate",
+ "card_theme": "dark",
+ "script_version": "v8 실용형 (12/21 사장님 \"ㄱㄱ\" — 14번처럼 날짜+할 일 체크리스트, v9 이야기형 안 씀, 롱폼 20과 겹치지 않게 부동산 세금 날짜만)",
+ "privacy": "private",
+ "fact_check": "2026-12-21 확인. 공개 2027-01-01(금). 요일: 2027-05-31 월, 07-31 토, 12-15 수(파이썬 계산). [1/1] 공시가격 기준일 1월 1일(국토부 \"1월 1일 기준 조사·산정\", 2026.3.13 발표). 2027 양도 중과 +5%p/+10%p·종부세 실거주 1주택 공제 14억 2027년분부터(롱폼 15·19 fact_check, 12.2 본회의). [연말정산] 간소화 서비스 매년 1월 15일 개통 원칙, 2026.1.15 개통(국세청 nttSn 1347979), 2027 날짜는 공식 발표 전(tilnote 12.5) → 대본 \"1월 15일쯤\". 회사 제출 1~2월, 2~3월 급여 반영(회사마다 다름). 월세 세액공제·주담대 이자 상환액 소득공제·주택청약저축 소득공제(무주택 세대주 등 조건) — 금액·한도는 말하지 않음(롱폼 20과 중복 방지). 월세는 간소화 자동 제공 안 되는 경우 많음, 계약서·이체내역, 집주인 동의 불필요, 5월 종소세 신고·경정청구로 추가 가능. [2/10] 주택임대 사업장현황신고 매년 2월 10일, 2026년 귀속분 2027.2.10(수)(findsemusa·taxtimes 273387·국세청), 분리과세(2천만 이하) 선택자도 신고, 신고해야 5월 모두채움 안내(taxtimes). 1주택(기준시가 12억 초과 제외) 월세 비과세(소득세법 12조). [공시가격] 2026 공동주택: 열람·의견청취 3.18~4.6(20일), 결정 공시 4.30, 이의신청 ~5.29, 회신 6.26(국토부·KDI 경제정보센터·뉴시스). 부동산공시가격알리미·시군구 민원실·한국부동산원. [5/31] 종합소득세 확정신고 5.1~5.31(소득세법 70조), 양도세 확정신고 한 해 2건 이상 양도 시 합산(110조, 롱폼 19 동일). [6/1] 재산세·종부세 과세기준일 6월 1일(지방세법 114조·종부세법 3조), 6.1 당일 잔금 → 매수자(롱폼 19 동일). [재산세] 7.16~31 주택 1/2+건축물, 9.16~30 주택 1/2+토지, 주택분 20만 원 이하 7월 일괄(서울시 미디어허브·YTN 2026.7·wikidocs). 기한이 토요일이면 다음 날(지방세기본법 기한 특례) → 2027.7.31 토 → 8.2(월), 대본은 \"다음 평일\". [9월 종부세] 9.16~30 합산배제·1세대1주택 과세특례(일시적 2주택·상속주택·지방 저가주택)·부부 공동명의 특례 신청(국세청 nttSn 1354762, 롱폼 14). 최초 제출 다음 해부터 변동 없으면 계속 적용(국세청). 실거주 14억 거주 확인 방법은 시행령 미정(taxmedicenter·tilnote) → \"9월 안내문 확인\". [12월] 종부세 고지 11월 하순, 납부·신고 12.1~15, 9월 미신청 시 12월 신고로 특례 적용, 분납 250만 원 초과(롱폼 14 동일). [12/31] 1주택 장특공 2027 양도까지 현행(보유 4%+거주 4%), 2028 보유 2%+거주 6%, 2029~ 거주 8%(롱폼 15·19), 다주택 중과 2027 최저. [수시 마감] 취득세 유상취득 60일, 무상(증여) 취득일 속한 달 말일부터 3개월, 상속 6개월(지방세법 20조, 2023 개정), 양도세 예정신고 판 달 말일부터 2개월(소득세법 105조), 증여세 3개월·상속세 6개월(상증법 68·67조). [제외] 간주임대료 2주택 확대(단일 출처)·사업장현황신고 가산세율(출처 엇갈림)·2027 공시가격 정확한 날짜(미발표)·세컨드홈 지역 확대 시행령 날짜는 말하지 않음.",
+ "thumbnail": {
+  "style": "v8",
+  "scene_prompt": "a detective looking closely at a calendar on a wall with several dates circled in red, dim office, cinematic, no readable text",
+  "lines": [
+   "\"이 날 놓치면\"",
+   "세금 [더 냅니다]"
+  ],
+  "tag": "2027 세금 달력"
+ },
+ "thumbnail_b": {
+  "style": "v8",
+  "scene_prompt": "a wall calendar with a few dates circled in red pen and a cup of coffee on the desk below, morning light, no readable text",
+  "lines": [
+   "\"6월 1일 하루 차이로\"",
+   "1년 치 [세금]?"
+  ],
+  "tag": "날짜 12개"
+ },
+ "upload": {
+  "title": "2027 부동산 세금 달력, 놓치면 손해 보는 날짜 12개 (재산세·종부세·양도세·공시가격 이의신청·연말정산)",
+  "hook": "집을 가진 분이라면 2027년 달력에 꼭 동그라미 쳐 둘 날짜 12개.\n하루만 늦어도 가산세가 붙거나, 받을 수 있던 혜택이 사라지는 날들입니다. 1월 1일 기준일부터 12월 31일까지 날짜마다 할 일을 정리했습니다.",
+  "covers": [
+   "2027 세금 달력 — 상반기 6개·하반기 6개",
+   "1월 1일 — 공시가격 기준일",
+   "1월 중순 — 연말정산, 집 관련 공제 3가지",
+   "2월 10일 — 월세 받는 집주인 사업장현황신고",
+   "3월 중순 — 공시가격 열람·의견 제출",
+   "4월 말 — 공시가격 확정·이의신청",
+   "5월 31일 — 종합소득세·양도세 확정신고",
+   "6월 1일 — 보유세 기준일, 잔금 하루 차이",
+   "7월 16~31일 — 재산세 1기",
+   "9월 16~30일 — 재산세 2기·종부세 특례 신청",
+   "11월 말~12월 15일 — 종부세 고지·납부",
+   "12월 31일 — 지금 장기보유공제로 파는 마지막 날",
+   "사람마다 다른 마감 — 취득세 60일·예정신고 2개월",
+   "흔한 착각 4가지"
+  ],
+  "as_of": "2026년 12월 21일 기준 (2027년 날짜는 법정 기한과 2026년 일정 기준 · 공시가격·연말정산 정확한 날짜는 발표 후 확인)",
+  "sources": [
+   "국토교통부 2026년 공동주택 공시가격 일정 · 국세청 연말정산 간소화·사업장현황신고·종부세 안내",
+   "지방세법 제20조·제114조·제115조 · 종합부동산세법 제3조·제8조·제16조 · 소득세법 제70조·제105조·제110조",
+   "국회 본회의 의결 세법 개정안(2026.12.2) · 국세신문·이투데이(12.3) 보도"
+  ],
+  "comment_question": "올해 가장 먼저 챙길 날짜는? 1. 연말정산(1월) 2. 6월 1일 잔금 3. 9월 종부세 신청 — 번호로 남겨 주세요.",
+  "hashtags": [
+   "#부동산세금",
+   "#세금달력",
+   "#재산세",
+   "#종부세",
+   "#양도세",
+   "#공시가격",
+   "#이의신청",
+   "#연말정산",
+   "#보유세",
+   "#6월1일",
+   "#2027년",
+   "#5060",
+   "#재테크",
+   "#도장찍기전에"
+  ],
+  "tags": [
+   "2027 부동산 세금",
+   "부동산 세금 달력",
+   "세금 일정 2027",
+   "재산세 납부기간",
+   "재산세 7월 9월",
+   "종부세 납부기간",
+   "종부세 합산배제 신청",
+   "종부세 1주택 특례 신청",
+   "공시가격 열람",
+   "공시가격 이의신청",
+   "보유세 기준일 6월 1일",
+   "잔금일 보유세",
+   "양도세 확정신고",
+   "양도세 예정신고",
+   "주택임대 사업장현황신고",
+   "연말정산 월세",
+   "취득세 신고기한",
+   "장기보유특별공제 2028",
+   "5060 재테크",
+   "도장찍기전에"
+  ],
+  "publish_slot": "18:00 KST"
+ },
+ "chapters": [
+  {
+   "title": "인트로",
+   "tag": "세금 달력",
+   "art_title": "2027 [세금 달력]",
+   "art_en": "The 2027 Tax Calendar",
+   "source": "출처: 국세청·행정안전부·국토교통부 공지 · 2027년 날짜는 2026년 일정 기준(바뀔 수 있음)",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a detective looking closely at a calendar on a wall with several dates circled in red, dim office, cinematic, no readable text",
+     "voice": "새해 첫날이에요. 집을 가진 분이라면 올해 달력에 꼭 동그라미 쳐 둘 날짜가 있어요. 하루만 늦어도 세금이 붙거나, 받을 수 있던 혜택이 사라지는 날들이에요."
+    },
+    {
+     "kind": "cards",
+     "heading": "상반기 날짜 6개",
+     "cards": [
+      {
+       "title": "1월 1일",
+       "body": "공시가격 기준일",
+       "color": "green"
+      },
+      {
+       "title": "1월 중순",
+       "body": "연말정산",
+       "color": "green"
+      },
+      {
+       "title": "2월 10일",
+       "body": "임대 사업장현황신고",
+       "color": "orange"
+      },
+      {
+       "title": "3월 중순",
+       "body": "공시가격 열람",
+       "color": "orange"
+      },
+      {
+       "title": "4월 말",
+       "body": "공시가격 결정·이의신청",
+       "color": "orange"
+      },
+      {
+       "title": "5월 31일",
+       "body": "종합소득세·양도세",
+       "color": "red"
+      }
+     ],
+     "voice": "상반기에는 여섯 개예요. 새해 첫날, 연말정산, 집주인의 2월 신고, 공시가격을 미리 보는 날, 확정되는 날, 그리고 5월 말 신고예요."
+    },
+    {
+     "kind": "cards",
+     "heading": "하반기 날짜 6개",
+     "cards": [
+      {
+       "title": "6월 1일",
+       "body": "보유세 기준일",
+       "color": "red"
+      },
+      {
+       "title": "7월 말",
+       "body": "재산세 1기",
+       "color": "orange"
+      },
+      {
+       "title": "9월 16~30일",
+       "body": "재산세 2기·종부세 신청",
+       "color": "red"
+      },
+      {
+       "title": "11월 말",
+       "body": "종부세 고지서",
+       "color": "orange"
+      },
+      {
+       "title": "12월 1~15일",
+       "body": "종부세 납부",
+       "color": "red"
+      },
+      {
+       "title": "12월 31일",
+       "body": "지금 공제로 파는 마지막 날",
+       "color": "green"
+      }
+     ],
+     "voice": "하반기에도 여섯 개예요. 6월 1일, 7월과 9월 재산세, 9월의 종부세 신청, 12월 종부세, 그리고 올해 마지막 날이에요. 하나씩 무엇을 해야 하는지 볼게요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a wall calendar with a few dates circled in red pen and a cup of coffee on the desk below, morning light, no readable text",
+     "voice": "날짜는 작년 일정과 법에 정해진 기한을 기준으로 했어요. 해마다 며칠씩 바뀔 수 있으니, 그 달이 되면 안내문으로 정확한 날을 한 번 더 확인하세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a stack of unpaid bills growing taller on a desk under a single lamp, tense mood, no readable text",
+     "voice": "날짜를 놓치면 얼마나 손해일까요? 내가 먼저 신고해야 하는 세금을 아예 안 하면, 세금의 다섯 중 하나만큼 가산세가 붙어요. 거기에 하루하루 이자처럼 쌓이는 가산세도 더해지고요."
+    }
+   ]
+  },
+  {
+   "title": "1월 1일: 공시가격 기준일",
+   "tag": "1월 1일",
+   "art_title": "1월 1일: [기준일]",
+   "art_en": "January 1",
+   "source": "출처: 부동산 가격공시에 관한 법률(1월 1일 기준) · 국회 본회의 의결 세법 개정안(2026.12.2)",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a snowy city street at night on new year's eve with warm shop windows glowing and people walking, cinematic, no readable signs",
+     "voice": "첫 번째 날짜는 오늘, 1월 1일이에요. 올해 내 집 공시가격은 바로 오늘 기준으로 매겨져요. 재산세, 종부세, 건강보험료까지 이 가격에서 출발해요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a tall measuring stick standing beside a row of small house models of different heights on a table, side light",
+     "voice": "그러니까 올해 보유세가 오를지 내릴지는 오늘 시세에 달려 있는 셈이에요. 공시가격이 실제로 공개되는 건 3월이니, 그때 오늘 날짜의 가격이 맞는지 확인하면 돼요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an older korean couple looking at a retirement account statement together on a tablet at a dining table, calm warm light, no readable text",
+     "voice": "은퇴해서 건강보험 지역가입자인 분은 더 중요해요. 집 공시가격이 재산 점수로 들어가서 건강보험료에도 영향을 주거든요. 매년 11월에 새 가격이 보험료에 반영돼요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a magnifying glass over two calendar pages exactly one year apart, warm light, no readable text",
+     "voice": "오늘부터 바뀌는 것도 있어요. 다주택자가 파는 집의 중과가 올해 가장 낮아지고, 실거주 한 채의 종부세 공제가 올해분부터 커져요. 자세한 건 지난 영상에서 정리했어요."
+    }
+   ]
+  },
+  {
+   "title": "1월 중순: 연말정산",
+   "tag": "1월 중순",
+   "art_title": "1월 중순: [연말정산]",
+   "art_en": "Mid-January: Year-End Tax",
+   "source": "출처: 국세청 연말정산 간소화 서비스 안내(2026.1) · 소득세법 제95조의2·제52조·조특법 제87조",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a korean office worker in his early fifties at his desk in the evening checking an app on his phone with a relieved expression, screen blurred, warm office light",
+     "voice": "두 번째는 1월 중순, 연말정산이에요. 국세청 간소화 서비스가 해마다 1월 15일쯤 열려요. 직장인이라면 집과 관련된 공제 세 가지를 꼭 챙기세요."
+    },
+    {
+     "kind": "cards",
+     "heading": "연말정산, 집 관련 공제 3가지",
+     "cards": [
+      {
+       "title": "월세",
+       "body": "집 없는 세대주 · 세액공제",
+       "color": "green"
+      },
+      {
+       "title": "주택담보대출 이자",
+       "body": "조건 맞는 집 한 채 · 소득공제",
+       "color": "green"
+      },
+      {
+       "title": "주택청약저축",
+       "body": "집 없는 세대주 · 소득공제",
+       "color": "green"
+      }
+     ],
+     "voice": "월세를 내는 분, 조건에 맞는 집을 대출로 산 분, 그리고 청약저축을 붓는 집 없는 세대주예요. 각각 소득이나 집값 조건이 있으니 해당되는지 확인하세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a young korean woman in her mid twenties sitting in a small studio apartment in seoul at night looking at her laptop, the screen facing away, warm lamp light, no text",
+     "voice": "특히 월세는 간소화 서비스에 자동으로 안 뜨는 경우가 많아요. 임대차계약서와 이체 내역으로 직접 넣어야 해요. 집주인 동의는 필요 없어요. 놓쳤다면 5월에 따로 신청해도 돼요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a young korean woman in her thirties at a bank window receiving a printed account statement, seen from behind, bright clean interior",
+     "voice": "청약저축 공제는 하나 더 챙길 게 있어요. 가입한 은행에 무주택 확인서를 내야 공제가 돼요. 한 번도 안 냈다면 은행 앱에서 먼저 확인해 보세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an empty office desk at dawn on a cold january morning, frost on the window, quiet mood, no text",
+     "voice": "회사마다 서류 마감일이 달라요. 보통 1월 말에서 2월 초예요. 결과는 2월이나 3월 월급에 반영되니, 회사 공지를 놓치지 마세요."
+    }
+   ]
+  },
+  {
+   "title": "2월 10일: 월세 받는 집주인",
+   "tag": "2월 10일",
+   "art_title": "2월 10일: [집주인] 신고",
+   "art_en": "February 10",
+   "source": "출처: 부가가치세법 시행령 제91조·소득세법 제78조(사업장현황신고) · 국세청·세무신문(2026) 안내",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a quiet korean apartment hallway with a row of identical doors, soft evening light",
+     "voice": "세 번째는 2월 10일이에요. 이번엔 반대로 월세를 받는 집주인 이야기예요. 주택 임대로 돈을 번 분은 지난해 임대 수입을 이날까지 신고해야 해요."
+    },
+    {
+     "kind": "quote",
+     "heading": "2월 10일까지",
+     "text": "지난해 주택 임대 수입 · 임대 주택 현황\n= [사업장현황신고]",
+     "cite": "임대 수입이 적어서 5월에 분리과세를 고를 분도 해야 함",
+     "voice": "이름은 사업장현황신고예요. 임대 수입이 적어서 5월에 따로 떼어 세금을 낼 분도 해야 해요. 이걸 해 둬야 5월 신고 때 미리 채워진 안내를 받을 수 있어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a woman's hands writing on a blank form with a pen at a desk, a calculator beside it, soft daylight, no readable text",
+     "voice": "다만 집이 한 채뿐이고 아주 비싼 집이 아니라면, 월세를 받아도 세금이 없어서 보통 대상이 아니에요. 두 채 이상이거나 비싼 집을 세 준 분이 홈택스에서 신고하면 돼요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a woman's hands writing on a blank form with a pen at a desk, a calculator beside it, soft daylight, no readable text",
+     "voice": "임대 수입이 1년에 2천만 원 이하라면, 5월에 다른 소득과 합치지 않고 따로 떼어 세금을 낼 수 있어요. 어느 쪽이 나은지는 5월에 고르지만, 그 출발점이 바로 2월 신고예요."
+    }
+   ]
+  },
+  {
+   "title": "3월 중순: 공시가격 미리 보기",
+   "tag": "3월 중순",
+   "art_title": "3월 중순: [공시가격] 열람",
+   "art_en": "Mid-March: Price Preview",
+   "source": "출처: 국토교통부 2026년 공동주택 공시가격 열람(3.18~4.6)·결정 공시(4.30)·이의신청(~5.29)",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "an older korean woman comparing two papers side by side at a kitchen table, papers blurred, warm light",
+     "voice": "네 번째는 3월 중순이에요. 정부가 매긴 내 집 공시가격 초안을 미리 보여 주는 기간이에요. 작년엔 3월 18일부터 20일 동안이었어요."
+    },
+    {
+     "kind": "timeline",
+     "heading": "공시가격 일정 (2026년 기준)",
+     "points": [
+      {
+       "date": "3월 중순",
+       "label": "초안 열람·의견 제출",
+       "color": "orange",
+       "active": true
+      },
+      {
+       "date": "4월 30일",
+       "label": "결정 공시",
+       "color": "red"
+      },
+      {
+       "date": "5월 말까지",
+       "label": "이의신청",
+       "color": "orange"
+      },
+      {
+       "date": "6월 말",
+       "label": "결과 회신",
+       "color": "green"
+      }
+     ],
+     "voice": "이때 가격이 너무 높다고 생각되면 의견을 낼 수 있어요. 부동산 공시가격 알리미 사이트나 구청 민원실에서요. 근처 비슷한 집 거래 가격을 같이 내면 설득력이 있어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a calm korean woman in her fifties at a home desk with a laptop open, the screen facing away from the camera, bright daylight",
+     "voice": "왜 중요하냐면, 공시가격이 기준선을 넘느냐에 따라 종부세를 낼지 말지가 갈리는 집이 있거든요. 기준선 바로 위에 걸친 집이라면 이 기간에 꼭 확인하세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a quiet korean residential street in winter with a single older person walking away, soft overcast light",
+     "voice": "단독주택은 조금 달라요. 구청이 가격을 정하는데, 일정은 아파트와 비슷하게 봄에 열람하고 4월 말에 정해져요. 구청 소식지나 홈페이지 공고를 확인하세요."
+    }
+   ]
+  },
+  {
+   "title": "4월 말: 공시가격 확정",
+   "tag": "4월 말",
+   "art_title": "4월 말: [확정]과 이의신청",
+   "art_en": "End of April: Final Prices",
+   "source": "출처: 국토교통부 2026년 공동주택 공시가격 열람(3.18~4.6)·결정 공시(4.30)·이의신청(~5.29)",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a mailbox in a korean apartment lobby with a few white envelopes inside, soft morning light, no readable text",
+     "voice": "다섯 번째는 4월 말이에요. 의견을 반영해서 공시가격이 확정돼요. 작년엔 4월 30일이었어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean woman in her sixties at a government office counter submitting papers, seen from behind, bright interior",
+     "voice": "확정된 가격도 이의신청을 할 수 있어요. 공시 뒤 한 달 안쪽, 작년엔 5월 29일까지였어요. 3월에 놓쳤다면 이번이 마지막 기회예요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a long row of korean apartment buildings at night with many lit windows, wide view, cool blue tones",
+     "voice": "반대로, 공시가격이 낮게 잡히는 게 늘 좋은 건 아니에요. 대출 한도나 보상 가격 기준이 되기도 하거든요. 내 상황에 맞춰 판단하세요."
+    }
+   ]
+  },
+  {
+   "title": "5월 31일: 종합소득세·양도세",
+   "tag": "5월 31일",
+   "art_title": "5월 31일: [신고] 마감",
+   "art_en": "May 31",
+   "source": "출처: 소득세법 제70조(종합소득세 확정신고)·제110조(양도소득세 확정신고)·제64조의2(분리과세)",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a korean man in his fifties at a kitchen table early in the morning writing on a small notepad, the writing not visible, a coffee mug, soft light",
+     "voice": "여섯 번째는 5월 31일이에요. 올해는 월요일이에요. 지난해 소득을 신고하는 종합소득세 마감일인데, 집과 관련해서 꼭 챙길 사람이 세 부류예요."
+    },
+    {
+     "kind": "cards",
+     "heading": "5월 31일까지 신고할 사람",
+     "cards": [
+      {
+       "title": "월세 받는 집주인",
+       "body": "임대 수입 · 적으면 분리과세 선택",
+       "color": "orange"
+      },
+      {
+       "title": "지난해 집을 두 번 이상 판 사람",
+       "body": "양도세 확정신고 (합쳐서)",
+       "color": "red"
+      },
+      {
+       "title": "연말정산 공제를 놓친 직장인",
+       "body": "월세·대출이자 등 추가",
+       "color": "green"
+      }
+     ],
+     "voice": "월세를 받은 집주인, 지난해 집을 두 번 이상 판 사람, 그리고 연말정산 때 월세나 대출 이자 공제를 놓친 직장인이에요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a calm korean tax office lobby with a row of empty waiting chairs and a number ticket machine, morning light, no readable signs",
+     "voice": "집을 두 번 판 분은 판 때마다 예정신고를 했더라도, 5월에 한 번 더 합쳐서 신고해야 해요. 합치면 세율 칸이 올라가서 세금이 더 나올 수 있거든요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean tax office service counter seen from the waiting area, a staff member helping an older visitor, both seen from behind, soft light, no readable signs",
+     "voice": "반대로 지난해 집을 한 채만 팔고 예정신고를 제때 했다면, 5월에 다시 할 필요는 없어요. 그리고 예정신고를 놓쳤다면 5월 전에 서둘러 기한 후 신고를 하는 게 가산세를 줄이는 길이에요."
+    }
+   ]
+  },
+  {
+   "title": "6월 1일: 보유세 기준일",
+   "tag": "6월 1일",
+   "art_title": "6월 1일: [보유세] 기준일",
+   "art_en": "June 1",
+   "source": "출처: 지방세법 제114조·종합부동산세법 제3조(과세기준일 6월 1일)",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a calendar page for june on a kitchen wall with a single day circled in pen, blurred numbers, soft morning light",
+     "voice": "일곱 번째, 올해 가장 중요한 날 중 하나예요. 6월 1일. 재산세와 종부세는 이날 집을 가진 사람에게 1년 치가 통째로 나와요."
+    },
+    {
+     "kind": "compare",
+     "heading": "잔금 날짜와 올해 보유세",
+     "left": {
+      "title": "6월 1일까지 잔금",
+      "lines": [
+       "올해 보유세 {산 사람}이"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "6월 2일부터 잔금",
+      "lines": [
+       "올해 보유세 [판 사람]이"
+      ],
+      "color": "red"
+     },
+     "voice": "그래서 집을 사고팔 때 잔금이 6월 1일 당일까지면 산 사람이, 6월 2일부터면 판 사람이 올해 보유세를 내요. 하루 차이로 1년 치가 갈려요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a young korean couple signing a home purchase contract at a real estate office, the papers facing away from camera, bright daylight",
+     "voice": "올봄에 집을 사고팔 계획이라면, 계약서 쓸 때 잔금일을 이 기준으로 맞춰 보세요. 파는 쪽은 5월 말까지, 사는 쪽은 6월 2일 이후가 유리해요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean couple in their thirties carrying moving boxes into a new apartment, bright daylight, seen from behind",
+     "voice": "이사하느라 6월 1일에 잠깐 집이 두 채가 되는 분도 있죠. 그럴 땐 종부세가 두 채로 계산될 수 있어요. 이 경우는 9월에 신청하면 한 채로 봐 줘요. 9월 날짜와 짝으로 기억하세요."
+    }
+   ]
+  },
+  {
+   "title": "7월 16~31일: 재산세 1기",
+   "tag": "7월",
+   "art_title": "7월: 재산세 [1기]",
+   "art_en": "July: Property Tax I",
+   "source": "출처: 지방세법 제115조(재산세 납기) · 서울시·행정안전부 재산세 안내(2026)",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a stack of envelopes on a doormat inside an apartment entrance, soft morning light, no text",
+     "voice": "여덟 번째는 7월이에요. 16일부터 말일까지 재산세 첫 번째 몫을 내요. 주택은 1년 치의 절반, 그리고 상가 같은 건물분이 이때 나와요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an older korean man in his sixties standing at an apartment mailbox area holding an opened envelope, worried expression, seen from the side, soft hallway light",
+     "voice": "집 재산세가 1년에 20만 원 이하면 7월에 한 번에 다 나와요. 9월엔 고지서가 안 오는 거죠. 그래서 9월에 아무것도 안 왔다고 놓친 게 아니에요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a quiet korean neighborhood street in the early morning with shops still closed and a lone cyclist, soft blue light",
+     "voice": "상가나 오피스텔을 가진 분은 7월에 건물분, 9월에 땅에 대한 몫이 따로 나와요. 그래서 두 달 모두 금액이 꽤 커요. 여름 지출 계획에 미리 넣어 두세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a large old wall clock in a dark living room with its hands almost at midnight, moonlight through the window, cinematic close up",
+     "voice": "올해 7월 31일은 토요일이라, 마감이 다음 평일로 넘어가요. 그래도 미리 내는 게 편해요. 기한을 넘기면 바로 가산세가 붙거든요. 자동이체를 해 두면 잊을 일이 없어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "close-up of a hand holding a smartphone in a cozy living room, the screen dark, warm lamp light",
+     "voice": "재산세는 위택스나 은행 앱, 신용카드로도 낼 수 있어요. 고지서를 잃어버려도 앱에서 조회되니 걱정 안 하셔도 돼요."
+    }
+   ]
+  },
+  {
+   "title": "9월 16~30일: 재산세 2기·종부세 신청",
+   "tag": "9월",
+   "art_title": "9월: 재산세 2기·[종부세 신청]",
+   "art_en": "September: Two Deadlines",
+   "source": "출처: 종합부동산세법 제8조·제10조의2 · 국세청 합산배제·과세특례 신고 안내(2026)",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a calm korean couple in their sixties sitting at a tax consultant's desk, the consultant's face out of frame, documents facing away, soft office light",
+     "voice": "아홉 번째는 9월 16일부터 30일까지예요. 이 보름 동안 두 가지가 겹쳐요. 하나는 재산세 두 번째 몫이에요. 주택 나머지 절반과 땅에 대한 재산세예요."
+    },
+    {
+     "kind": "cards",
+     "heading": "9월 16~30일, 종부세 신청할 사람",
+     "cards": [
+      {
+       "title": "일시적 2주택",
+       "body": "새 집 산 뒤 기간 안에 옛 집 처분",
+       "color": "green"
+      },
+      {
+       "title": "상속받은 집",
+       "body": "요건 맞으면 주택 수에서 빼기",
+       "color": "green"
+      },
+      {
+       "title": "지방 저가 주택",
+       "body": "수도권·광역시 밖 공시가격 낮은 집",
+       "color": "green"
+      },
+      {
+       "title": "부부 공동명의 한 채",
+       "body": "한 채 특례 선택",
+       "color": "orange"
+      }
+     ],
+     "voice": "또 하나는 종부세 신청이에요. 두 채인데 한 채로 봐 달라는 신청이요. 이사하느라 잠깐 두 채가 된 분, 물려받은 집, 지방의 싼 집, 부부 공동명의 한 채라면 이 기간에 신청하세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean couple in their sixties sitting at a kitchen table at night, the wife holding a closed white envelope and looking at her husband with concern, warm lamp light, realistic",
+     "voice": "이걸 놓치면 12월 고지서에 일반 계산으로 나와요. 한 번 신청해 두면 다음 해부터는 바뀐 게 없으면 다시 안 해도 되고요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a quiet korean apartment living room at night, an envelope and reading glasses on a low wooden table, warm lamp light, no people",
+     "voice": "올해부터 실거주 한 채는 종부세 공제가 커지는데, 거주를 어떻게 확인할지는 시행령에서 정해져요. 9월 안내문에 신청이 필요한지 나오면 꼭 챙기세요."
+    }
+   ]
+  },
+  {
+   "title": "11월 말 ~ 12월 15일: 종부세",
+   "tag": "12월 15일",
+   "art_title": "12월 15일: [종부세]",
+   "art_en": "December 15",
+   "source": "출처: 종합부동산세법 제16조·제20조(분납) · 국세청 종부세 안내(2026)",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a young korean man in his thirties opening a tax notice envelope at a small apartment table, surprised expression, cold morning light",
+     "voice": "열 번째와 열한 번째는 묶어서 볼게요. 11월 말쯤 종부세 고지서가 오고, 12월 1일부터 15일까지 내요. 올해 12월 15일은 수요일이에요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an older korean man carefully reading a document with a magnifying glass at a desk, seen from the side, document blurred",
+     "voice": "고지서가 오면 한 채로 계산됐는지, 나이와 보유 공제가 들어갔는지 꼭 보세요. 9월 신청을 놓쳤다면 12월 15일 전에 직접 신고하면서 바로잡을 수 있어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a calculator, reading glasses and a cup of barley tea on a wooden table under a warm lamp, close up, shallow depth of field",
+     "voice": "세금이 많으면 나눠 낼 수 있어요. 일정 금액을 넘으면 일부를 6개월 뒤에 내는 분납이 돼요. 고지서 확인법은 지난 영상에 자세히 정리해 뒀어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an elderly korean couple sitting side by side on a sofa with a notepad and a pen, the woman counting on her fingers, warm living room light, the notepad seen from the side",
+     "voice": "나이가 많고 소득이 적은 한 채 집주인이라면, 집을 팔거나 물려줄 때까지 종부세 내는 걸 미루는 납부유예도 있어요. 이것도 12월 15일 전에 신청해야 해요."
+    }
+   ]
+  },
+  {
+   "title": "12월 31일: 지금 공제로 파는 마지막 날",
+   "tag": "12월 31일",
+   "art_title": "12월 31일: [마지막] 날",
+   "art_en": "December 31",
+   "source": "출처: 국회 본회의 의결 소득세법 개정안(2026.12.2) · 국세신문·이투데이(12.3) 보도",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a wall calendar for december on a kitchen wall with the last week circled in red pen, blurred numbers, soft morning light",
+     "voice": "마지막 열두 번째는 12월 31일이에요. 팔 계획이 있는 분에게 올해 마지막 날은 특별해요. 지금 규칙의 장기보유공제로 팔 수 있는 마지막 해거든요."
+    },
+    {
+     "kind": "timeline",
+     "heading": "1주택 장기보유특별공제 (12억 넘는 집)",
+     "points": [
+      {
+       "date": "2027년 양도",
+       "label": "보유 4% + 거주 4% (지금 그대로)",
+       "color": "green",
+       "active": true
+      },
+      {
+       "date": "2028년 양도",
+       "label": "보유 2% + 거주 6%",
+       "color": "orange"
+      },
+      {
+       "date": "2029년~",
+       "label": "거주 8%만",
+       "color": "red"
+      }
+     ],
+     "voice": "12억 원이 넘는 집 한 채를 오래 갖고 있었지만 덜 산 분이라면, 내년부터 공제가 줄어요. 2029년부터는 직접 산 기간만 쳐 줘요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "two paths in an autumn forest, one longer winding road and one shorter steep path, viewed from above, golden light",
+     "voice": "다주택자의 중과도 올해가 가장 낮아요. 그래서 팔 계획이 있던 분이라면 잔금일이 올해 안인지 내년인지가 큰 차이예요. 다만 세금 때문에 안 팔 집을 서둘러 팔 필요는 없어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a calendar with a two-day gap highlighted between two dates, a clock beside it, dim light, no readable text",
+     "voice": "하나 조심할 건, 중과가 낮아지는 건 2년 이상 가진 집이에요. 그리고 판 날은 계약일이 아니라 잔금일이에요. 12월에 계약해도 잔금이 1월이면 내년에 판 집이 돼요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a bank counter seen from behind the customer, two hands passing a pen across the counter, soft focus, warm light",
+     "voice": "연말 마지막 주는 은행도, 등기를 맡는 법무사도 가장 바쁜 때예요. 올해 안에 잔금을 치를 계획이라면 크리스마스 전으로 여유 있게 잡는 게 안전해요."
+    }
+   ]
+  },
+  {
+   "title": "사람마다 다른 마감",
+   "tag": "내 마감",
+   "art_title": "사람마다 [다른] 마감",
+   "art_en": "Your Own Deadlines",
+   "source": "출처: 지방세법 제20조(취득세 신고) · 소득세법 제105조 · 상속세 및 증여세법 제67조·제68조",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "an hourglass with gold sand running out on a dark wooden desk next to a stack of papers, cinematic close up",
+     "voice": "달력에 없는 마감도 있어요. 내가 집을 사고팔거나 물려받은 날부터 시계가 돌아가는 마감이에요."
+    },
+    {
+     "kind": "cards",
+     "heading": "그날부터 세는 마감",
+     "cards": [
+      {
+       "title": "집을 샀을 때",
+       "body": "취득세 60일 안에",
+       "color": "orange"
+      },
+      {
+       "title": "집을 팔았을 때",
+       "body": "판 달 말일 + 2개월 · 예정신고",
+       "color": "red"
+      },
+      {
+       "title": "증여받았을 때",
+       "body": "받은 달 말일 + 3개월",
+       "color": "orange"
+      },
+      {
+       "title": "상속받았을 때",
+       "body": "돌아가신 달 말일 + 6개월",
+       "color": "green"
+      }
+     ],
+     "voice": "집을 사면 60일 안에 취득세, 팔면 판 달 말일부터 두 달 안에 양도세 예정신고, 증여받으면 석 달, 상속받으면 여섯 달 안에 신고해요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a red string tied around a finger as a reminder, close up, warm light, shallow depth of field",
+     "voice": "이 마감들은 안내문이 늦게 오거나 안 오기도 해요. 그래서 계약하는 날, 그 자리에서 휴대폰 달력에 마감일을 바로 적어 두는 게 제일 확실해요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a person handing a smartphone to another person at a kitchen table, the screen facing away, warm light, hands only",
+     "voice": "부모님 댁이라면 이번에 휴대폰 달력에 열두 날짜를 반복 일정으로 넣어 드리세요. 7월과 9월 재산세, 6월 1일, 12월 15일만 넣어 둬도 놓칠 일이 확 줄어요."
+    }
+   ]
+  },
+  {
+   "title": "흔한 착각 4가지",
+   "tag": "착각",
+   "art_title": "흔한 [착각] 4가지",
+   "art_en": "Four Common Myths",
+   "source": "출처: 국세청·행정안전부·국토교통부 공지 · 2027년 날짜는 2026년 일정 기준(바뀔 수 있음)",
+   "scenes": [
+    {
+     "kind": "checklist",
+     "heading": "세금 날짜, 흔한 착각",
+     "items": [
+      {
+       "text": "고지서가 안 오면 낼 세금도 없다",
+       "mark": "x"
+      },
+      {
+       "text": "6월 1일 전 잔금이면 보유세는 판 사람이 낸다",
+       "mark": "x"
+      },
+      {
+       "text": "비과세면 신고할 필요 없다",
+       "mark": "x"
+      },
+      {
+       "text": "종부세 특례는 고지서 보고 신청해도 된다",
+       "mark": "x"
+      }
+     ],
+     "voice": "흔한 착각 네 가지예요. 고지서가 안 오면 세금도 없다, 6월 1일 전 잔금이면 판 사람이 낸다, 비과세면 신고 안 해도 된다, 종부세 특례는 고지서 보고 신청해도 된다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean couple in their fifties sitting at a kitchen table at night looking worried at a smartphone, the screen facing away from camera, warm lamp light",
+     "voice": "특히 첫 번째요. 취득세나 양도세처럼 내가 먼저 신고해야 하는 세금은 고지서가 안 와요. 몰랐다고 해도 가산세는 그대로 붙어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a pair of reading glasses resting on top of a closed notebook next to a cup of tea, early morning light through a window",
+     "voice": "그리고 네 번째요. 9월에 신청을 놓쳐도 12월에 신고로 바로잡을 수는 있지만, 그때는 직접 계산해서 신고해야 해서 훨씬 번거로워요. 9월이 편한 길이에요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an older korean man carefully reading a document with a magnifying glass at a desk, seen from the side, document blurred",
+     "voice": "오늘 날짜들은 집 한두 채 가진 보통 가정 기준이에요. 임대사업자로 등록했거나 집이 여러 채라면 챙길 날짜가 더 있으니, 연초에 세무사와 한 번 달력을 맞춰 보세요."
+    }
+   ]
+  },
+  {
+   "title": "마무리",
+   "tag": "마무리",
+   "art_title": "도장은 [천천히]",
+   "art_en": "Facts First",
+   "source": "출처: 국세청·행정안전부·국토교통부 공지 · 2027년 날짜는 2026년 일정 기준(바뀔 수 있음)",
+   "scenes": [
+    {
+     "kind": "checklist",
+     "heading": "2027 부동산 세금 달력",
+     "items": [
+      {
+       "text": "1월 1일 기준일 · 1월 중순 연말정산 · 2월 10일 임대 신고",
+       "right": "1~2월",
+       "right_color": "green"
+      },
+      {
+       "text": "3월 중순 열람 · 4월 말 확정 · 5월 말 이의신청",
+       "right": "공시가격",
+       "right_color": "orange"
+      },
+      {
+       "text": "5월 31일 종합소득세·양도세 확정신고",
+       "right": "5월",
+       "right_color": "orange"
+      },
+      {
+       "text": "6월 1일 보유세 기준일",
+       "right": "6월",
+       "right_color": "red"
+      },
+      {
+       "text": "7월·9월 재산세 · 9월 종부세 신청",
+       "right": "7·9월",
+       "right_color": "orange"
+      },
+      {
+       "text": "12월 15일 종부세 · 12월 31일 마지막 날",
+       "right": "12월",
+       "right_color": "red"
+      }
+     ],
+     "voice": "정리할게요. 1월과 2월엔 기준일과 연말정산, 집주인 신고. 봄엔 공시가격 확인. 5월 31일 신고, 6월 1일 기준일, 7월과 9월 재산세와 종부세 신청, 그리고 12월이에요."
+    },
+    {
+     "kind": "quote",
+     "heading": "여러분의 달력",
+     "text": "올해 가장 먼저 챙길 날짜는?\n1. 연말정산 (1월)\n2. 6월 1일 잔금\n3. 9월 종부세 신청",
+     "cite": "번호로 남겨 주세요",
+     "voice": "여러분은 올해 어느 날짜를 가장 먼저 챙기실 건가요? 1번 1월 연말정산, 2번 6월 1일 잔금, 3번 9월 종부세 신청. 번호로 댓글 남겨 주세요. 새해 복 많이 받으세요."
+    },
+    {
+     "kind": "title",
+     "title": "다음 영상\n{매주 화·금 저녁 6시}",
+     "sub": "구독하고 놓치지 마세요 · 도장찍기전에",
+     "voice": "도장찍기전에는 매주 화요일과 금요일 저녁 6시에 새 영상으로 찾아옵니다. 도장은 천천히, 팩트는 먼저."
+    }
+   ]
+  }
+ ]
+}

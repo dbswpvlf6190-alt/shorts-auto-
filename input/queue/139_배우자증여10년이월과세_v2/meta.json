@@ -1,0 +1,105 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 소득세법 제97조의2 (양도소득의 필요경비 계산 특례)",
+  "youtube_title": "증여받고 10년 안에 팔면 세금이 더 커집니다 #이월과세 #양도소득세",
+  "youtube_description": "배우자나 부모님에게 증여받은 부동산을 10년 안에 팔면, 양도소득세는 받은 사람이 아니라 증여해 준 사람이 원래 샀던 가격을 기준으로 계산돼요. 2023년 1월 1일 이후 증여분부터는 10년, 그 전 증여분은 5년이 적용됩니다.\n\n증여받을 당시 가격이 아니라 원래 취득가 기준으로 계산되다 보니, 양도차익이 커 보이는 만큼 세금 부담도 커질 수 있어요. (영상 속 4억 원은 이해를 돕기 위한 가정 금액입니다.)\n\n다만 2026년 1월 1일 이후 양도분부터는, 직계존비속에게 증여받은 뒤 팔 때 그 증여자가 이미 사망했다면 이월과세가 적용되지 않습니다.\n\n출처: 소득세법 제97조의2\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#이월과세 #양도소득세 #증여 #부동산세금 #부동산정책 #부동산 #재테크 #shorts",
+  "tags": "이월과세,양도소득세,증여,부동산세금,소득세법",
+  "tiktok_caption": "증여받은 집, 10년 안에 팔면 세금이 더 커져요 😱 증여자가 원래 산 가격 기준으로 계산되거든요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 증여받은 지 몇 년 되셨어요? #이월과세 #양도소득세 #증여세",
+  "instagram_caption": "증여받은 집, 10년 안에 팔면 세금이 더 커져요 😱 증여자가 원래 산 가격 기준으로 계산되거든요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 증여받은 지 몇 년 되셨어요? #이월과세 #양도소득세 #증여세",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "증여받았는데 세금 폭탄?",
+      "caption": "증여받았는데\n{세금 폭탄}?",
+      "image_prompt": "photorealistic photo of a Korean apartment complex at sunrise, residential towers, soft warm light, high detail, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "결론부터 말하면, 10년 안에 팔면 세금이 더 커져요.",
+      "caption": "결론\n{10년 안}에 팔면\n세금이 더 커져요",
+      "image_prompt": "photorealistic photo of a row of modern townhouses on a quiet street at dusk, warm lights glowing, high detail, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "2023년 이후 증여라면 10년, 그 전 증여라면 5년이 기준이에요.",
+      "caption": "이월과세 기준",
+      "big": "10년",
+      "badge": "2023년 이전 증여는 5년"
+    },
+    {
+      "kind": "big",
+      "voice": "그 안에 팔면 증여자가 원래 산 가격으로 양도세를 계산해요.",
+      "caption": "증여자 취득가\n기준으로 계산",
+      "big": "증여자 취득가",
+      "badge": "소득세법 97조의2"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어 계산 기준 차이가 4억 원 가까이 날 수 있어요.",
+      "caption": "계산 기준 차이가\n최대",
+      "amount": 4,
+      "unit": "억 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "timeline",
+      "voice": "증여받고 9년 만에 팔면 증여자 취득가 기준으로 세금이 커져요.",
+      "caption": "{9년째} 매도\n세금이 커져요",
+      "active": [0],
+      "cards": [
+        {"date": "9년째", "who": "증여자 취득가 기준 · 세금 커짐", "color": "red"},
+        {"date": "10년째", "who": "경계선", "color": "gold"},
+        {"date": "11년째", "who": "증여받은 가격 기준 · 세금 줄어듦", "color": "green"}
+      ]
+    },
+    {
+      "kind": "timeline",
+      "voice": "10년째 되는 날이 바로 그 경계선이에요.",
+      "caption": "{10년째}가\n경계선이에요",
+      "active": [1],
+      "cards": [
+        {"date": "9년째", "who": "증여자 취득가 기준 · 세금 커짐", "color": "red"},
+        {"date": "10년째", "who": "경계선", "color": "gold"},
+        {"date": "11년째", "who": "증여받은 가격 기준 · 세금 줄어듦", "color": "green"}
+      ]
+    },
+    {
+      "kind": "timeline",
+      "voice": "11년이 지나고 팔면 증여받은 가격 기준이라 세금이 줄어요.",
+      "caption": "{11년} 지나면\n세금이 줄어요",
+      "active": [2],
+      "cards": [
+        {"date": "9년째", "who": "증여자 취득가 기준 · 세금 커짐", "color": "red"},
+        {"date": "10년째", "who": "경계선", "color": "gold"},
+        {"date": "11년째", "who": "증여받은 가격 기준 · 세금 줄어듦", "color": "green"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 증여해 준 부모님이 먼저 돌아가시면 어떻게 될까요?",
+      "caption": "근데 {부모님}이\n먼저 돌아가시면?",
+      "image_prompt": "photorealistic empty wooden bench in a quiet garden at golden hour, warm soft light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "그 경우에는 이월과세가 적용되지 않아요.",
+      "caption": "{이월과세}\n적용 안 돼요",
+      "sfx": "ding",
+      "image_prompt": "photorealistic open window with soft morning light pouring into a quiet empty room, warm atmosphere, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "증여받은 집 가진 지인께 보내주세요, 10년 안에 팔면 손해예요.",
+      "caption": "증여받은 지인께\n{공유}해주세요",
+      "image_prompt": "photorealistic brass house key resting on a wooden table next to a small potted plant, soft natural light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "증여받은 지 몇 년 되셨어요?",
+      "caption": "증여받은 지\n{몇 년} 되셨어요?",
+      "image_prompt": "photorealistic city skyline at night with many warm lit apartment windows, soft bokeh lights, cinematic wide shot, no text"
+    }
+  ]
+}

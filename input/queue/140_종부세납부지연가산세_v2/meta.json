@@ -1,0 +1,153 @@
+{
+  "format": "v2",
+  "rate": "+15%",
+  "source_label": "출처: 국세기본법 제47조의4·제47조의5 · 국세청 종합부동산세 납부 안내",
+  "youtube_title": "종부세 납부기한(12/15) 넘기면 바로 3% 가산됩니다 #종합부동산세 #가산세",
+  "youtube_description": "종합부동산세 납부기한은 12월 15일이었어요. 이 날짜를 넘기면 국세기본법에 따라 밀린 세액의 3%가 가산세로 바로 붙습니다.\n\n여기서 한 달을 더 넘기면 매달 0.67%가 추가로 쌓여요(2026년 7월 1일 이후 지정납부기한이 지난 경우 기준). (영상 속 500만 원은 이해를 돕기 위한 가정 금액입니다.)\n\n하루만 늦어도 3%는 똑같이 적용되니, 아직 못 내셨다면 하루라도 빨리 납부하는 게 손해를 줄이는 방법이에요.\n\n출처: 국세기본법 제47조의4·제47조의5, 국세청 종합부동산세 납부 안내\n\n매일 부동산·재테크·정책 정보 정리해드립니다. 구독하고 놓치지 마세요.\n\n#종합부동산세 #종부세 #가산세 #부동산세금 #보유세 #부동산정책 #부동산 #재테크 #shorts",
+  "tags": "종합부동산세,종부세,가산세,부동산세금,보유세",
+  "tiktok_caption": "종부세 납부기한을 넘겼다고요 😱 하루만 늦어도 3%가 바로 붙어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분은 종부세 벌써 내셨나요? #종합부동산세 #종부세 #가산세",
+  "instagram_caption": "종부세 납부기한을 넘겼다고요 😱 하루만 늦어도 3%가 바로 붙어요. 팔로우하면 매일 새로운 부동산·세금 정보 받아보실 수 있어요 🔔 댓글👇 여러분은 종부세 벌써 내셨나요? #종합부동산세 #종부세 #가산세",
+  "privacy": "public",
+  "scenes": [
+    {
+      "kind": "photo",
+      "voice": "종부세 못 냈더니 가산세?",
+      "caption": "종부세 못 냈더니\n[가산세]?",
+      "image_prompt": "photorealistic Korean high-rise apartment complex exterior under an overcast winter sky, many windows, high detail, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "결론부터 말하면, 납부기한인 12월 15일을 넘기면 바로 3퍼센트가 가산돼요.",
+      "caption": "결론\n{12월 15일} 넘기면 [3%]",
+      "image_prompt": "photorealistic aerial view of Korean apartment rooftops under a grey winter sky, high detail, wide shot, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "이번 종부세 납부기한은 12월 15일까지였고, 지나면 3퍼센트가 한 번에 붙어요.",
+      "caption": "종부세 납부기한",
+      "big": "~ 12/15",
+      "badge": "넘기면 +3%"
+    },
+    {
+      "kind": "photo",
+      "voice": "그리고 한 달을 더 넘기면 매달 영점육칠 퍼센트씩 더 쌓여요.",
+      "caption": "한 달 더 늦으면\n[0.67%] 추가",
+      "image_prompt": "photorealistic stack of coins growing taller from left to right on a dark wooden table, warm dramatic side light, shallow depth of field, no text"
+    },
+    {
+      "kind": "money",
+      "voice": "예를 들어 종부세가 500만 원인 집이 있어요.",
+      "caption": "예를 들어\n종부세가 한 해",
+      "amount": 500,
+      "unit": "만 원",
+      "note": "(예시 금액)"
+    },
+    {
+      "kind": "money",
+      "voice": "3퍼센트만 해도 15만 원이 바로 붙는 거예요.",
+      "caption": "3%만 해도\n바로",
+      "amount": 15,
+      "unit": "만 원",
+      "note": "(3% 가산, 예시 금액)"
+    },
+    {
+      "kind": "timeline",
+      "voice": "기한을 넘기자마자 3퍼센트가 붙어요.",
+      "caption": "기한을 넘기면\n[3%] 가산",
+      "active": [
+        0
+      ],
+      "cards": [
+        {
+          "date": "기한(12/15)",
+          "who": "3% 가산",
+          "color": "gold"
+        },
+        {
+          "date": "+1개월",
+          "who": "0.67% 추가",
+          "color": "red"
+        },
+        {
+          "date": "+2개월",
+          "who": "1.34% 추가",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "kind": "timeline",
+      "voice": "한 달이 지나면 영점육칠 퍼센트가 더해져요.",
+      "caption": "한 달 더 늦으면\n[0.67%] 추가",
+      "active": [
+        1
+      ],
+      "cards": [
+        {
+          "date": "기한(12/15)",
+          "who": "3% 가산",
+          "color": "gold"
+        },
+        {
+          "date": "+1개월",
+          "who": "0.67% 추가",
+          "color": "red"
+        },
+        {
+          "date": "+2개월",
+          "who": "1.34% 추가",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "kind": "timeline",
+      "voice": "늦을수록 매달 쌓이는 거예요.",
+      "caption": "늦을수록\n계속 불어나요",
+      "active": "all",
+      "cards": [
+        {
+          "date": "기한(12/15)",
+          "who": "3% 가산",
+          "color": "gold"
+        },
+        {
+          "date": "+1개월",
+          "who": "0.67% 추가",
+          "color": "red"
+        },
+        {
+          "date": "+2개월",
+          "who": "1.34% 추가",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "kind": "photo",
+      "voice": "근데 하루만 늦어도 3퍼센트가 다 붙을까요?",
+      "caption": "근데 {하루}만 늦어도\n[3%] 다 붙을까요?",
+      "image_prompt": "photorealistic hourglass with golden sand on a dark wooden desk, dramatic side light, blurred background, shallow depth of field, no text"
+    },
+    {
+      "kind": "big",
+      "voice": "네, 하루만 늦어도 3퍼센트가 전부 붙어요.",
+      "caption": "하루 = [3%]\n바로 적용",
+      "big": "D+1 = 3%",
+      "badge": "바로 적용",
+      "sfx": "ding"
+    },
+    {
+      "kind": "photo",
+      "voice": "아직 못 내신 부모님께 꼭 보내주세요, 12월 15일이 지났다면 가산세가 계속 커져요.",
+      "caption": "못 내신 부모님께\n{공유}해주세요\n{12월 15일} 지났다면",
+      "image_prompt": "photorealistic small wooden model house next to a stack of coins on a dark table, soft warm side light, shallow depth of field, no text"
+    },
+    {
+      "kind": "photo",
+      "voice": "여러분은 종부세 벌써 내셨나요?",
+      "caption": "여러분은\n종부세 {벌써} 내셨나요?",
+      "image_prompt": "photorealistic city skyline at night with many lit apartment windows, soft bokeh lights, cinematic, no text"
+    }
+  ]
+}

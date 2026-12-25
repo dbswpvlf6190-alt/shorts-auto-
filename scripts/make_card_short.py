@@ -1,0 +1,103 @@
+"""카드형 쇼츠(2026-12-25 사장님 확정 구조): 한 화면이 8초 내내 그대로, 목소리 없이 음악만.
+사용: python scripts/make_card_short.py --meta input/queue/NN_*/meta.json --out-dir <폴더>
+meta["card"] = {"title": ["1줄","2줄 {빨강}"], "rows": [["첫째가 낸 세금","485만 원",false], ["둘째가 낸 세금","0원",true]],
+                "bar": "둘이 달랐던 건 딱 하나", "cta": "그 하나는? 답은 연결된 영상에", "notes": ["가정: ...","법 기준"], "photo": "선택(정사각형 사진 경로)"}
+글자가 안전 영역을 넘으면 저장하지 않고 멈춘다. 규칙은 docs/script_template_card.md."""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+sys.stdout.reconfigure(encoding="utf-8")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W, H = 1080, 1920
+BG, INK, SUB, RED, LINE, WHITE = (250, 247, 240), (27, 27, 32), (110, 106, 100), (214, 48, 42), (222, 216, 204), (255, 255, 255)
+X, R, BOTTOM = 76, 912, 1560  # 오른쪽은 좋아요 버튼, 아래는 제목·채널 이름이 덮는 자리
+
+
+def font(size, weight=900):
+    f = ImageFont.truetype("C:/Windows/Fonts/NotoSansKR-VF.ttf", size)
+    f.set_variation_by_axes([weight])
+    return f
+
+
+def draw_card(c, base_dir="."):
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+
+    def text(x, y, s, size, color, weight=900, anchor="ls", right=R):
+        f = font(size, weight)
+        d.text((x, y), s, font=f, fill=color, anchor=anchor)
+        b = d.textbbox((x, y), s, font=f, anchor=anchor)
+        if b[0] < 60 or b[2] > right + 8 or b[3] > BOTTOM:
+            raise ValueError(f"글자가 안전 영역을 넘침: '{s}' {b}")
+        return b
+
+    def title(y, line, size):
+        x = X
+        for part in re.split(r"(\{.*?\})", line):
+            if part:
+                s = part.strip("{}")
+                text(x, y, s, size, RED if part[0] == "{" else INK, right=1010)
+                x += d.textlength(s, font=font(size))
+
+    rows = c["rows"]
+    if not 1 <= len(rows) <= 3:
+        raise ValueError("줄은 1~3개까지만(숫자가 많으면 이해가 안 된다)")
+    if c.get("photo"):
+        ph = Image.open(os.path.join(base_dir, c["photo"])).convert("RGB").resize((W, W), Image.LANCZOS).crop((0, 170, W, 790))
+        m = np.full((620, W), 255, np.uint8)
+        m[520:] = np.linspace(255, 0, 100)[:, None].astype("uint8")
+        im.paste(ph, (0, 0), Image.fromarray(m))
+        ys, ts, y, step, ls, vs, up = (748, 876), 104, 1010, 140, 46, 64, 88
+    else:
+        d.rectangle((X, 166, X + 90, 178), fill=RED)
+        ys, ts, y, step, ls, vs, up = (330, 482), 122, 720, 250 if len(rows) < 3 else 180, 50, 118 if len(rows) < 3 else 90, 140 if len(rows) < 3 else 116
+    for yy, ln in zip(ys, c["title"]):
+        title(yy, ln, ts)
+    for label, value, *red in rows:
+        d.line((X, y - up, R, y - up), fill=LINE, width=3)
+        lb = text(X, y - (0 if c.get("photo") else 20), label, ls, INK, 600)
+        vb = text(R, y, value, vs, RED if red and red[0] else INK, anchor="rs")
+        if lb[2] + 24 > vb[0]:
+            raise ValueError(f"글자가 겹침: {label} / {value}")
+        y += step
+    top = y - step + (64 if c.get("photo") else 120)
+    d.rounded_rectangle((X - 22, top, R + 22, top + 160), 22, fill=RED)
+    if isinstance(c["bar"], str):
+        text((X + R) // 2, top + 80, c["bar"], 66, WHITE, anchor="mm")
+    else:
+        text(X + 8, top + 102, c["bar"][0], 56, WHITE, 800)
+        text(R - 8, top + 108, c["bar"][1], 88, WHITE, anchor="rs")
+    y = top + 160 + (80 if c.get("photo") else 106)
+    text(X, y, c["cta"], 43 if c.get("photo") else 54, INK, 800)
+    y += 0 if c.get("photo") else 24
+    for n in [*c.get("notes", []), "도장찍기전에"]:
+        y += 40 if c.get("photo") else 48
+        text(X, y, n, 25, SUB, 500)
+    return im
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--meta", required=True)
+    ap.add_argument("--out-dir", required=True)
+    a = ap.parse_args()
+    with open(a.meta, encoding="utf-8") as f:
+        card = json.load(f)["card"]
+    os.makedirs(a.out_dir, exist_ok=True)
+    png, mp4 = os.path.join(a.out_dir, "screen.png"), os.path.join(a.out_dir, "youtube.mp4")
+    draw_card(card, os.path.dirname(os.path.abspath(a.meta))).save(png)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", "30", "-i", png, "-i", os.path.join(BASE, "assets", "card_music.wav"),
+                    "-t", "8", "-af", "loudnorm=I=-14:TP=-1.5,afade=t=in:d=0.03,afade=t=out:st=7.9:d=0.1", "-ar", "48000", "-c:v", "libx264",
+                    "-preset", "slow", "-tune", "stillimage", "-crf", "12", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", mp4], check=True)
+    print(f"완료(미리보기, 업로드 안 함): {mp4}")
+
+
+if __name__ == "__main__":
+    main()

@@ -21,7 +21,7 @@ X, R, BOTTOM = 76, 912, 1560  # 오른쪽은 좋아요 버튼, 아래는 제목�
 
 
 def font(size, weight=900):
-    f = ImageFont.truetype("C:/Windows/Fonts/NotoSansKR-VF.ttf", size)
+    f = ImageFont.truetype(os.path.join(BASE, "assets", "fonts", "NotoSansKR-VF.ttf"), size)
     f.set_variation_by_axes([weight])
     return f
 

@@ -542,10 +542,11 @@ def main():
     except Exception as e:
         log(f"틱톡 정리 건너뜀: {e}")
     try:
-        import card_drafts  # 카드형 초안: 검사·확인용 영상·폰 알림만(업로드 안 함)
-        card_drafts.preview_pending(QUEUE_DIR, get_desktop_path(), log)
+        import card_drafts  # 카드형: 11시까지 Claude 예약 작업이 안 올렸으면 대신 올린다
+        card_drafts.fallback(QUEUE_DIR, log)
     except Exception as e:
-        log(f"카드 초안 준비 건너뜀: {e}")
+        log(f"카드형 업로드 실패: {e}")
+        notify.notify("❌ 쇼츠 업로드 실패", notify.summarize_error(e), priority=4)
     names = sorted(os.listdir(QUEUE_DIR))
     # 일반 항목(매일 밤 클라우드가 넣는 뉴스 쇼츠)을 먼저, '추가분'(롱폼 재가공 등)은 그 뒤에 본다
     items = [n for n in names if not is_extra(os.path.join(QUEUE_DIR, n))] + [n for n in names if is_extra(os.path.join(QUEUE_DIR, n))]
@@ -557,7 +558,7 @@ def main():
         if os.path.exists(os.path.join(item_dir, "done.txt")):
             continue
         if name.endswith("_card"):
-            continue  # 카드형은 여기서 올리지 않는다(사장님 허락 뒤 card_drafts.py upload)
+            continue  # 카드형은 위 card_drafts가 따로 올린다
         if not is_approved(item_dir):
             log(f"사장님 확인 대기: {name}")
             continue

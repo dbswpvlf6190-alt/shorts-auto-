@@ -487,6 +487,15 @@ def is_extra(item_dir):
         return False
 
 
+def is_approved(item_dir):
+    """meta.json의 "approved"(사장님이 확인한 날짜). 없으면 올리지 않는다(2026-12-25 사장님: 쇼츠는 내용·화면·사진을 다 확인받고 올린다)."""
+    try:
+        with open(os.path.join(item_dir, "meta.json"), "r", encoding="utf-8") as f:
+            return bool(json.load(f).get("approved"))
+    except (OSError, ValueError):
+        return False
+
+
 def not_before(item_dir):
     """meta.json의 "not_before"(YYYY-MM-DD). 그날 전에는 처리하지 않는다(2026-11-06, 06 예고 쇼츠를 공개일에 맞추려고)."""
     try:
@@ -541,6 +550,9 @@ def main():
         if not os.path.isdir(item_dir):
             continue
         if os.path.exists(os.path.join(item_dir, "done.txt")):
+            continue
+        if not is_approved(item_dir):
+            log(f"사장님 확인 대기: {name}")
             continue
         if is_extra(item_dir) and not extra_slot_open(names):
             continue

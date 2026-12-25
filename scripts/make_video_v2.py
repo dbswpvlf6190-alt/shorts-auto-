@@ -50,7 +50,26 @@ def fit_font(draw, lines, max_w, start=96, min_size=52):
         if all(draw.textlength(strip_marks(ln), font=f) <= max_w for ln in lines):
             return f
         size -= 4
-    return gfx.font(min_size)
+    f = gfx.font(min_size)
+    for ln in lines:
+        if draw.textlength(strip_marks(ln), font=f) > SAFE_W:
+            raise ValueError(f"자막이 화면을 넘침: '{strip_marks(ln)}' (줄을 나눌 것)")
+    return f
+
+
+SAFE_W = 960  # 글자가 이 폭(좌우 60px 여백)을 넘으면 안 된다
+
+
+def fit1(draw, text, size, max_w, bold=True, min_size=28):
+    """한 줄 글자를 max_w 안에 들어올 때까지 줄인다. 최소 크기로도 넘치면 렌더를 멈춘다(2026-12-25: 폭을 안 재고 그려
+    출처·버튼·금액 글자가 화면 밖으로 잘린 채 올라간 사고)."""
+    while True:
+        f = gfx.font(size, bold=bold)
+        if draw.textlength(text, font=f) <= max_w:
+            return f
+        if size <= min_size:
+            raise ValueError(f"글자가 화면을 넘침: '{text}' (줄이거나 나눠 쓸 것)")
+        size = max(size - 2, min_size)
 
 
 def caption_layer(text, cy, max_w=940):
@@ -103,7 +122,7 @@ def add_source(img, source):
         return img
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    f = gfx.font(34, bold=False)
+    f = fit1(d, source, 34, SAFE_W, bold=False, min_size=22)
     tw = d.textlength(source, font=f)
     d.text((W / 2 - tw / 2, 1810), source, font=f, fill=(235, 236, 240, 200), stroke_width=4, stroke_fill=(0, 0, 0, 200))
     return Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
@@ -125,9 +144,9 @@ def make_base(scene, image_path, source):
             col = COLORS.get(card.get("color", "white"), WHITE)
             d.rounded_rectangle([90, y0, W - 90, y0 + ch], radius=36, fill=(40, 54, 84) if on else (30, 40, 60),
                                 outline=col if on else (70, 80, 100), width=8 if on else 3)
-            d.text((150, y0 + 22), card["date"], font=gfx.font(84), fill=WHITE if on else (120, 130, 150))
+            d.text((150, y0 + 22), card["date"], font=fit1(d, card["date"], 84, W - 300), fill=WHITE if on else (120, 130, 150))
             who = card.get("who", "")
-            d.text((150, y0 + 128), who, font=gfx.font(48 if len(who) > 6 else 64), fill=col if on else (110, 120, 140))
+            d.text((150, y0 + 128), who, font=fit1(d, who, 48 if len(who) > 6 else 64, W - 300), fill=col if on else (110, 120, 140))
     if kind == "big":
         # 클라우드 대본이 "조합설립 후\n매매 금지"처럼 줄바꿈을 넣기도 한다(11/9 92번). textlength는 여러 줄을 못 재서
         # 렌더가 멈추고 대기열 전체가 이틀 막혔다 → 줄마다 재고 가운데 정렬로 그린다.
@@ -150,21 +169,21 @@ def extras(scene, base_img, t):
     kind = scene["kind"]
     if kind == "money":
         n = int(round(scene["amount"] * ease(t / 0.9)))
-        f = gfx.font(230)
         txt = f"{n}{scene.get('unit', '만 원')}"
+        f = fit1(d, f"{int(round(scene['amount']))}{scene.get('unit', '만 원')}", 230, SAFE_W)
         tw = d.textlength(txt, font=f)
         d.text((W / 2 - tw / 2, H * 0.44), txt, font=f, fill=GOLD, stroke_width=10, stroke_fill=(0, 0, 0))
         note = scene.get("note", "(예시 금액)")
         if note:
-            f2 = gfx.font(46, bold=False)
+            f2 = fit1(d, note, 46, SAFE_W, bold=False)
             d.text((W / 2 - d.textlength(note, font=f2) / 2, H * 0.44 + 290), note, font=f2, fill=(190, 198, 212))
     if kind == "big" and scene.get("badge") and t > 0.45:
         s = 0.7 + 0.3 * ease((t - 0.45) / 0.25)
         pill = Image.new("RGBA", (int(620 * s), int(150 * s)), (0, 0, 0, 0))
         pd = ImageDraw.Draw(pill)
         pd.rounded_rectangle([0, 0, pill.width - 1, pill.height - 1], radius=int(75 * s), fill=(220, 60, 60, 255))
-        pf = gfx.font(int(74 * s))
         label = scene["badge"]
+        pf = gfx.font(max(int(fit1(pd, label, 74, 540).size * s), 1))
         pd.text((pill.width / 2 - pd.textlength(label, font=pf) / 2, pill.height / 2 - pf.size / 2 - 6), label, font=pf, fill=(255, 255, 255, 255))
         im.paste(pill, (int(W / 2 - pill.width / 2), int(H * 0.64)), pill)
     return im
@@ -306,10 +325,13 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--work", default=None)
     ap.add_argument("--rate", default=None)
+    ap.add_argument("--preview", action="store_true", help="사장님 확인용 미리보기 렌더(approved 없이도 허용)")
     args = ap.parse_args()
 
     with open(args.meta, "r", encoding="utf-8") as f:
         meta = json.load(f)
+    if not (args.preview or meta.get("approved")):
+        sys.exit("사장님 확인 전 쇼츠 — meta에 approved가 없어 렌더하지 않음(미리보기는 --preview)")
     scenes = meta["scenes"]
     validate(scenes)
     source = meta.get("source_label", "")

@@ -33,7 +33,7 @@ def check(m):
     for ln in t:
         if units(ln) > 8.4:
             e.append(f"제목 줄이 김({units(ln):.1f}/8.4): {ln}")
-    big = 112 if len(rows) < 3 else 86
+    big = 70  # 렌더러가 긴 금액을 이 크기 근처까지 줄인다
     for r in rows:
         if len(r) < 2 or 46 * units(r[0]) + big * units(r[1]) > 800:
             e.append(f"비교 줄이 김: {r}")

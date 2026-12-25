@@ -60,6 +60,8 @@ def draw_card(c, base_dir="."):
         ys, ts, y, step, ls, vs, up = (330, 482), 122, 720, 250 if len(rows) < 3 else 180, 50, 118 if len(rows) < 3 else 90, 140 if len(rows) < 3 else 116
     for yy, ln in zip(ys, c["title"]):
         title(yy, ln, ts)
+    while vs > 64 and any(d.textlength(r[0], font=font(ls, 600)) + d.textlength(r[1], font=font(vs)) + 40 > R - X for r in rows):
+        vs -= 2  # 긴 금액은 모든 줄을 같은 크기로 줄인다
     for label, value, *red in rows:
         d.line((X, y - up, R, y - up), fill=LINE, width=3)
         lb = text(X, y - (0 if c.get("photo") else 20), label, ls, INK, 600)

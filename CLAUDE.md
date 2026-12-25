@@ -14,7 +14,8 @@ Claude Code의 대화 세션·auto-memory는 각 컴퓨터의 로컬 사용자 �
 - 잠금: meta.json에 `"approved": "YYYY-MM-DD"`가 없으면 `run_queue.py`가 건너뛰고 `make_video_v2.py`도 렌더하지 않는다(미리보기는 `--preview`). **approved는 사장님이 완성 영상을 허락한 뒤에만 넣는다**(클라우드 루틴·Claude가 임의로 넣지 말 것).
 - 글자 넘침: 올린 v2 105편 중 70편에서 출처·버튼·금액 글자가 넘쳤다(폭을 안 재고 그림). 이제 자동으로 줄이고, 그래도 넘치면 렌더가 멈춘다. 업로드 전 모든 장면을 눈으로도 확인할 것.
 - **기본 형식 확정(12/25 사장님 "앞으로 이런 구조로"): `docs/script_template_card.md` + `scripts/make_card_short.py`.** v2 형식은 더 만들지 않는다.
-- **매일 아침 자동 작업도 카드형 초안으로 전환(12/25)**: 지시문 `docs/routine_prompt_card.md`, 검사 `scripts/validate_card_meta.py`, 연결할 롱폼은 `docs/longform_list.md`에서만 고른다(**새 롱폼을 예약하면 여기에 한 줄 추가**). 확인 대기 초안이 3개면 쉰다. 카드형은 `run_queue.py`가 올리지 않는다 — 사장님 확인 뒤 Claude가 `make_card_short.py`로 만들어 올리고 Studio에서 관련 동영상을 연결한다.
+- **매일 아침 자동 작업도 카드형 초안으로 전환(12/25)**: 지시문 `docs/routine_prompt_card.md`, 검사 `scripts/validate_card_meta.py`, 연결할 롱폼은 `docs/longform_list.md`에서만 고른다(**새 롱폼을 예약하면 여기에 한 줄 추가**). 확인 대기 초안이 3개면 쉰다. `run_queue.py`가 매일 아침 새 초안을 검사하고 확인용 영상을 바탕 화면(`쇼츠확인_*.mp4`)에 둔 뒤 폰으로 알린다(`scripts/card_drafts.py`, 올리지는 않음).
+- **사장님이 완성 영상을 허락하면**: meta.json에 `approved` 날짜 → `python scripts/card_drafts.py upload input/queue/NN_*_card` → 커밋·푸시 → Studio에서 관련 동영상을 `linked_longform`으로 지정하고 저장 확인 → meta `related_video_set: true`. 데스크톱 앱 예약 작업 `card-shorts-daily`(매일 08:40)가 초안 사실 확인·연결 안 된 쇼츠 연결·성적 보고를 한다.
 - 새 구조: 한 화면·8초·큰 제목 2줄·음악, 질문 하나·숫자 3개까지, 핵심 답 한 칸은 가리고 롱폼으로 연결(참고: 퇴근10분 경제 103만 회 `scxQw9yOPGA`). 구조만 참고하고 문구·내용은 우리 것으로. 사실적인 AI 사진은 AI 표시 유지.
 
 ## 📌 2026-12-06(일) 주말 데스크톱 → 평일 노트북 인수인계 (유튜브)

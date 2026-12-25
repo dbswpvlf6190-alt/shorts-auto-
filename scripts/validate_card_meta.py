@@ -46,7 +46,8 @@ def check(m):
     if not 1 <= len(notes) <= 2 or any(units(n) > 33 for n in notes):
         e.append("card.notes는 1~2줄, 한 줄 33자 안팎(가정·기준)")
     shown = " ".join([*t, *(" ".join(map(str, r[:2])) for r in rows), str(bar)])
-    if len(re.findall(r"\d[\d,]*", shown)) > 3 or "%" in shown:
+    nums = {re.sub(r"\s", "", x) for x in re.findall(r"\d[\d,.]*[조억천백만]*(?:\s?\d[\d,.]*[억천백만]+)*", shown)} - {"0"}  # "2억 2천만"은 하나로 센다
+    if len(nums) > 3 or "%" in shown:
         e.append("큰 글자에 숫자가 너무 많거나 %가 있음")
     ans = str(m.get("answer") or "").strip()
     if ans and ans in shown + cta + str(m.get("youtube_title")) + str(m.get("youtube_description")):

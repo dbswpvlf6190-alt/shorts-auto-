@@ -1,7 +1,7 @@
 """카드형 쇼츠(2026-12-25 사장님 확정 구조): 한 화면이 8초 내내 그대로, 목소리 없이 음악만.
 사용: python scripts/make_card_short.py --meta input/queue/NN_*/meta.json --out-dir <폴더>
 meta["card"] = {"title": ["1줄","2줄 {빨강}"], "rows": [["첫째가 낸 세금","485만 원",false], ["둘째가 낸 세금","0원",true]],
-                "bar": "둘이 달랐던 건 딱 하나", "cta": "그 하나는? 답은 연결된 영상에", "notes": ["가정: ...","법 기준"], "photo": "선택(정사각형 사진 경로)"}
+                "bar": "둘이 달랐던 건 딱 하나", "cta": "그 하나는? 답은 연결된 영상에", "share": "선택: 형제에게 보내 주세요", "notes": ["가정: ...","법 기준"], "photo": "선택(정사각형 사진 경로)"}
 글자가 안전 영역을 넘으면 저장하지 않고 멈춘다. 규칙은 docs/script_template_card.md."""
 import argparse
 import json
@@ -79,7 +79,10 @@ def draw_card(c, base_dir="."):
     y = top + 160 + (80 if c.get("photo") else 106)
     text(X, y, c["cta"], 43 if c.get("photo") else 54, INK, 800)
     y += 0 if c.get("photo") else 24
-    for n in [*c.get("notes", []), "도장찍기전에"]:
+    if c.get("share"):  # 보내기 부탁 한 줄(12/27~ 시험). 자리를 만들려고 맨 아래 채널 이름은 뺀다(유튜브 화면에 이미 나온다)
+        y += 46 if c.get("photo") else 50
+        text(X, y, c["share"], 38, RED, 800)
+    for n in [*c.get("notes", []), *([] if c.get("share") else ["도장찍기전에"])]:
         y += 40 if c.get("photo") else 48
         text(X, y, n, 25, SUB, 500)
     return im

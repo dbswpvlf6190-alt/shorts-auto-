@@ -42,6 +42,9 @@ def check(m):
         e.append("card.bar는 짧은 한 문장(13자 안팎)")
     if not cta or units(cta) > 16.5 or "연결된 영상" not in cta:
         e.append("card.cta는 '연결된 영상'을 넣은 짧은 한 문장")
+    share = c.get("share")
+    if not isinstance(share, str) or "보내" not in share or units(share) > 20:
+        e.append("card.share 필요: 누구에게 보낼지 짧은 한 문장(예: '형제에게 보내 주세요', 20자 안)")
     notes = c.get("notes") or []
     if not 1 <= len(notes) <= 2 or any(units(n) > 33 for n in notes):
         e.append("card.notes는 1~2줄, 한 줄 33자 안팎(가정·기준)")
@@ -50,7 +53,7 @@ def check(m):
     if len(nums) > 3 or "%" in shown:
         e.append("큰 글자에 숫자가 너무 많거나 %가 있음")
     ans = str(m.get("answer") or "").strip()
-    if ans and ans in shown + cta + str(m.get("youtube_title")) + str(m.get("youtube_description")):
+    if ans and ans in shown + cta + str(share) + str(m.get("youtube_title")) + str(m.get("youtube_description")):
         e.append("가려야 할 답(answer)이 화면·제목·설명에 나옴")
     d = str(m.get("youtube_description") or "")
     vid = str(m.get("linked_longform") or "")

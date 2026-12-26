@@ -22,7 +22,7 @@ def SPLIT(mark, *scs): return ('split', mark, scs)  # 한 줄을 mark 뒤에서 
 CH = [
  dict(title='질문 7개로 우리 집 찾기', tag='집, 지금 팔까 기다릴까', art_title='지금 팔까, [기다릴까]', art_en='Sell Now or Wait?', source='출처: 소득세법(2026.12.22 공포) · 사례 금액은 가정', v=[
   A('a middle-aged korean couple seen from behind standing on a small hill at dusk, looking at a large korean apartment complex with warm lit windows'),
-  A('a large three-lamp traffic light standing exactly in the center of the frame at dusk, a korean apartment tower on the left side bathed in deep red light, another korean apartment tower on the right side bathed in green light, symmetrical split composition'),
+  A('a large three-lamp traffic light standing exactly in the center of the frame at dusk, a korean apartment tower on the left side bathed in deep red light, another korean apartment tower on the right side bathed in green light, symmetrical split composition', clip='1_손가락'),
   SPLIT('판 두 집이 있어요.|팔린 두 집이 있어요.',
         CMP('똑같이 20억에 팔린 두 집', ('이 집', ['세금 {?}'], 'navy'), ('저 집', ['세금 {?}'], 'navy')),
         CMP('똑같이 20억에 팔린 두 집', ('이 집', ['세금 약', '{800만 원}'], 'green'), ('저 집', ['세금 약', '[6,400만 원]'], 'red'))),
@@ -59,12 +59,12 @@ CH = [
   A('an elderly korean woman calmly drinking tea in a sunny apartment living room, peaceful mood'),
   SG('실제로 팔리는 값이 얼마인가?', ('green', '12억 이하', '질문 4의 조건만 확인'), ('red', '12억을 넘는다', '손가락 하나 접으세요'))]),
  dict(title='질문 4: 2년을 채웠나?', tag='질문 4 / 7', art_title='질문 4 · [2년]', art_en='Two Years', source='출처: 소득세법 제104조, 시행령 제154조', v=[
-  A('close-up of a hand pointing at a blank wall calendar grid without any writing, warm desk lamp light'),
+  A('close-up of a hand pointing at a blank wall calendar grid without any writing, warm desk lamp light', clip='2_달력'),
   A('an almost empty korean apartment room with a single folded blanket on the floor and moonlight through the window'),
   CMP('기준은 지금이 아니라 "살 때"', ('살 때 규제지역', ['2년 보유', '[+ 2년 거주]'], 'red'), ('살 때 규제 없음', ['{2년 보유만}'], 'green')),
   QZ('산 지 1년 11개월, 살 사람이 나타났다', ['지금 판다', '한 달 기다린다'], pause=3),
   N('2년이 안 된 집을 팔면', 60, '%', '남긴 돈에 매기는 세율', '1년 미만은 70% · 지방소득세 별도', 'red'),
-  A('close-up of a hand holding a small wooden name stamp paused in midair above a blank desk, tense mood, red ink pad beside it'),
+  A('close-up of a hand holding a small wooden name stamp paused in midair above a blank desk, tense mood, red ink pad beside it', clip='3_도장'),
   A('moving boxes stacked in front of the entrance door of a brand new korean apartment, bright morning light'),
   A('a korean family with travel bags standing in front of a large hospital building at dusk, caring mood, no signage'),
   SG('2년 조건을 채웠나?', ('green', '채웠다', '다음 질문으로'), ('red', '아직이다', '팔지 말고 기다리라는 신호'))]),
@@ -102,7 +102,7 @@ CH = [
   A('a korean man seen from behind sitting at a bank consultation desk facing a clerk, soft office light, no signage'),
   SG('갈 곳과 비용이 정해졌나?', ('green', '정해졌다', '이제 결과를 볼까요'), ('red', '아직이다', '손가락 하나 접으세요'))]),
  dict(title='결과: 우리 집은 어느 쪽?', tag='결과 발표', art_title='[우리 집]은 어느 쪽', art_en='Which One Is Your Home?', source='출처: 소득세법 · 세금만 본 구분이며 집값 전망이 아님', v=[
-  A('close-up of a middle-aged korean person counting with folded fingers of one hand, warm living room background'),
+  A('close-up of a middle-aged korean person counting with folded fingers of one hand, warm living room background', clip='1_손가락', clip_start=10),
   QT('시계형 — 2번 · 5번', '해가 바뀔수록 [세금이 늘어나는 집]\n{2027년 안에} 방향 정하기', '팔거나, 다시 들어가 살거나'),
   QT('기다림형 — 4번', '[지금 팔면 손해]인 집\n{2년 채우는 날}을 달력에 적기', '그 전에는 도장 찍지 않기'),
   QT('여유형 — 12억 이하 · 10년 이상 거주', '{세금은 급하지 않은 집}\n주변 말에 서두르지 않기', '한 채이고 2년 조건을 채운 경우'),

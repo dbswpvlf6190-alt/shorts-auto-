@@ -102,6 +102,7 @@
     {
      "kind": "art",
      "image_prompt": "a large three-lamp traffic light standing exactly in the center of the frame at dusk, a korean apartment tower on the left side bathed in deep red light, another korean apartment tower on the right side bathed in green light, symmetrical split composition",
+     "clip": "1_손가락",
      "voice": "방법은 간단해요. 질문마다 빨간불이 켜지면 손가락을 하나씩 접으세요. 계산기도 서류도 필요 없습니다."
     },
     {
@@ -482,6 +483,7 @@
     {
      "kind": "art",
      "image_prompt": "close-up of a hand pointing at a blank wall calendar grid without any writing, warm desk lamp light",
+     "clip": "2_달력",
      "voice": "네 번째 질문. 2년을 채우셨나요? 집이 한 채라도, 2년 이상 가지고 있어야 세금이 없습니다."
     },
     {
@@ -532,6 +534,7 @@
     {
      "kind": "art",
      "image_prompt": "close-up of a hand holding a small wooden name stamp paused in midair above a blank desk, tense mood, red ink pad beside it",
+     "clip": "3_도장",
      "voice": "한 달만 참으면 0원이 될 수 있는 집인데요. 그래서 이런 집은 잔금 날짜를 2년이 지난 뒤로 잡는 것만으로 결과가 완전히 달라집니다."
     },
     {
@@ -940,6 +943,8 @@
     {
      "kind": "art",
      "image_prompt": "close-up of a middle-aged korean person counting with folded fingers of one hand, warm living room background",
+     "clip": "1_손가락",
+     "clip_start": 10,
      "voice": "자, 손가락 몇 개 접으셨어요? 그런데 중요한 건 개수가 아니에요. 어느 질문에서 접었느냐입니다. 네 가지로 나눠 드릴게요."
     },
     {

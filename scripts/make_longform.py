@@ -695,6 +695,38 @@ def art_overlay(sc, title, en):
     return lay
 
 
+CLIP_DIR = os.path.join(os.path.expanduser("~"), "Desktop", "롱폼촬영")
+
+
+def find_clip(name):
+    """12/26 사장님 '진행하자': 직접 찍은 화면. art 장면에 "clip": "1_손가락"이 있고 바탕 화면 롱폼촬영 폴더에 그 이름의 영상이 있으면
+    그림 대신 쓴다. 없으면 그림 그대로. 저장소가 공개라 촬영본은 절대 커밋하지 않는다."""
+    if name and os.path.isdir(CLIP_DIR):
+        for f in sorted(os.listdir(CLIP_DIR)):
+            if os.path.splitext(f)[0] == name and f.lower().endswith((".mp4", ".mov", ".m4v")):
+                return os.path.join(CLIP_DIR, f)
+    return None
+
+
+def render_clip(work, idx, sc, clip, dur, title, en):
+    """직접 찍은 영상: 소리는 버리고 화면을 꽉 채워 자르고, 짧으면 되풀이한다. "clip_start"(초)부터 쓴다."""
+    sdir = os.path.join(work, f"s{idx:03d}")
+    os.makedirs(sdir, exist_ok=True)
+    ov = os.path.join(sdir, "ov.png")
+    art_overlay(sc, title, en).save(ov)
+    n = max(int(dur * FPS), 2)
+    out = os.path.join(work, f"scene_{idx:03d}.mp4")
+    st = float(sc.get("clip_start", 0))
+    st = st if st < base.get_duration(clip) - 1 else 0
+    flt = (f"[0:v]fps={FPS},trim=start={st},setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[bg];"
+           f"[1:v]format=rgba,fade=t=in:st=0:d=0.4:alpha=1[ov];[bg][ov]overlay=0:0,format=yuv420p[v]")
+    run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", clip, "-loop", "1", "-framerate", str(FPS), "-i", ov,
+         "-filter_complex", flt, "-map", "[v]", "-an", "-frames:v", str(n), *ENC, out])
+    fr = os.path.join(sdir, "last.png")
+    run(["ffmpeg", "-y", "-ss", f"{max(n / FPS / 2, 0):.2f}", "-i", out, "-frames:v", "1", fr])
+    return out, Image.open(fr).convert("RGB")
+
+
 def render_art(work, idx, sc, img_path, dur, title, en):
     """배경 그림은 ffmpeg zoompan으로 천천히 확대(짝수)·축소(홀수), 글자층은 0.4초 페이드인으로 위에 얹는다."""
     sdir = os.path.join(work, f"s{idx:03d}")
@@ -1332,7 +1364,12 @@ def main():
     jobs, report, k, used_imgs = [], [], 0, []
 
     def do_art(k, ci, sc, img, s, e, title, en):
-        clip, final = render_art(work, k, sc, img, max(e - s, 0.4), title, en)
+        mine = find_clip(sc.get("clip"))
+        if mine:
+            print(f"  직접 찍은 화면 사용: {os.path.basename(mine)}", flush=True)
+            clip, final = render_clip(work, k, sc, mine, max(e - s, 0.4), title, en)
+        else:
+            clip, final = render_art(work, k, sc, img, max(e - s, 0.4), title, en)
         final.save(os.path.join(frames_dir, f"{k:03d}_art.png"))
         print(f"scene {k:>3} ch{ci} art       {s:6.1f}-{e:6.1f}s", flush=True)
         return clip

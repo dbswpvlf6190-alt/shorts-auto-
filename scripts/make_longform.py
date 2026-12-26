@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -48,7 +49,7 @@ RED = (214, 48, 49)      # 밝은 배경용 경고 […]
 GOLD = gfx.ACCENT
 GREEN = (34, 150, 90)
 COLORS = {"orange": ORANGE, "red": RED, "green": GREEN, "navy": NAVY, "gold": GOLD}
-KINDS = ("art", "title", "cards", "number", "checklist", "compare", "timeline", "photo", "quote", "signal", "quiz")
+KINDS = ("art", "title", "cards", "number", "checklist", "compare", "timeline", "photo", "quote", "signal", "quiz", "blocks")
 ART_W, ART_H = 1280, 720
 KLEIN = "@cf/black-forest-labs/flux-2-klein-4b"
 ART_STYLE = ("dark cinematic digital illustration, dramatic moody lighting, rich detail, epic composition, "
@@ -520,8 +521,35 @@ def draw_quiz(sc, ctx, t, reveal):
     return im
 
 
+def draw_blocks(sc, ctx, t, reveal):
+    """12/26: "열 덩어리 중 네 덩어리" — total개 중 on개만 켜서 비율을 보여 준다. 처음엔 전부 회색, 그다음 on개가 켜진다."""
+    im = frame_base(ctx)
+    d = ImageDraw.Draw(im)
+    top = heading(d, sc["heading"]) if sc.get("heading") else 200
+    n, on, gap = sc["total"], sc["on"], 22
+    bw = min((W - 240 - gap * (n - 1)) / n, 150)
+    x0, y0, lit = (W - (bw * n + gap * (n - 1))) / 2, top + 90, reveal >= 2
+    for i in range(n):
+        x, hot = x0 + i * (bw + gap), lit and i >= n - on
+        shadow_card(im, (x, y0, x + bw, y0 + bw * 1.5), radius=20, fill=LAMP["red"] if hot else (52, 62, 90) if DARK else (205, 211, 222))
+    d = ImageDraw.Draw(im)
+    if lit:
+        xs, yb = x0 + (n - on) * (bw + gap), y0 + bw * 1.5 + 34
+        d.line([(x0, yb), (xs - gap, yb)], fill=LAMP["green"], width=8)
+        d.line([(xs, yb), (x0 + n * (bw + gap) - gap, yb)], fill=LAMP["red"], width=8)
+        f = gfx.font(50)
+        draw_rich(d, ((x0 + xs - gap) / 2, yb + 24), sc["off_label"], f, INK, anchor="c")
+        draw_rich(d, ((xs + x0 + n * (bw + gap) - gap) / 2, yb + 24), sc["on_label"], f, INK, anchor="c")
+    if sc.get("note"):
+        nf = gfx.font(36, bold=False)
+        d.text((W / 2 - d.textlength(sc["note"], font=nf) / 2, SUB_TOP - 80), sc["note"], font=nf, fill=P(MUTED, D_MUTED))
+    return im
+
+
 def n_steps(sc):
     k = sc["kind"]
+    if k == "blocks":
+        return 2
     if k == "signal":
         return len(sc["lamps"])
     if k == "quiz":
@@ -557,6 +585,8 @@ def draw(sc, ctx, t, reveal, img_path):
         return draw_signal(sc, ctx, t, reveal)
     if k == "quiz":
         return draw_quiz(sc, ctx, t, reveal)
+    if k == "blocks":
+        return draw_blocks(sc, ctx, t, reveal)
     return draw_quote(sc, ctx, t)
 
 
@@ -584,6 +614,7 @@ def render_scene(work, idx, sc, ctx, img_path, dur):
     events = reveal_times(sc, dur)
     if sc.get("reveal") == "all":
         events = [0.0]
+    events = [round(e * FPS) / FPS for e in events]  # 12/26: 조각마다 1프레임씩 잘려 14분 영상에서 화면이 0.6초 앞섰다
     parts = []
     prev = Image.new("RGB", (W, H), P(BG, (8, 12, 20)) if sc["kind"] not in ("title", "photo") else (8, 12, 20))
     sdir = os.path.join(work, f"s{idx:03d}")
@@ -592,7 +623,7 @@ def render_scene(work, idx, sc, ctx, img_path, dur):
         nxt = events[e_i + 1] if e_i + 1 < len(events) else dur
         reveal = e_i + 1 if len(events) > 1 else n_steps(sc)
         anim = min(0.9 if sc["kind"] == "number" and e_i == 0 else 0.35, max(nxt - e, 1 / FPS))
-        n_anim = max(int(anim * FPS), 1)
+        n_anim = max(min(round(anim * FPS), round((nxt - e) * FPS)), 1)
         target = draw(sc, ctx, 5.0, reveal, img_path)
         fdir = os.path.join(sdir, f"e{e_i}")
         os.makedirs(fdir, exist_ok=True)
@@ -608,12 +639,12 @@ def render_scene(work, idx, sc, ctx, img_path, dur):
         a_mp4 = os.path.join(sdir, f"a{e_i}.mp4")
         run(["ffmpeg", "-y", "-framerate", str(FPS), "-i", os.path.join(fdir, "%04d.png"), *ENC, a_mp4])
         parts.append(a_mp4)
-        hold = nxt - e - n_anim / FPS
-        if hold > 0.5 / FPS:
+        hold = round((nxt - e) * FPS) - n_anim
+        if hold > 0:
             png = os.path.join(sdir, f"h{e_i}.png")
             target.save(png)
             h_mp4 = os.path.join(sdir, f"h{e_i}.mp4")
-            run(["ffmpeg", "-y", "-loop", "1", "-i", png, "-t", f"{hold:.3f}", *ENC, h_mp4])
+            run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", png, "-frames:v", str(hold), *ENC, h_mp4])
             parts.append(h_mp4)
         prev = target
         shutil.rmtree(fdir, ignore_errors=True)
@@ -714,7 +745,7 @@ def render_clip(work, idx, sc, clip, dur, title, en):
     os.makedirs(sdir, exist_ok=True)
     ov = os.path.join(sdir, "ov.png")
     art_overlay(sc, title, en).save(ov)
-    n = max(int(dur * FPS), 2)
+    n = max(round(dur * FPS), 2)
     out = os.path.join(work, f"scene_{idx:03d}.mp4")
     st = float(sc.get("clip_start", 0))
     st = st if st < base.get_duration(clip) - 1 else 0
@@ -741,7 +772,7 @@ def render_art(work, idx, sc, img_path, dur, title, en):
     ov = os.path.join(sdir, "ov.png")
     lay = art_overlay(sc, title, en)
     lay.save(ov)
-    n = max(int(dur * FPS), 2)
+    n = max(round(dur * FPS), 2)
     zoom = f"1+0.07*on/{n}" if idx % 2 == 0 else f"1.07-0.07*on/{n}"
     out = os.path.join(work, f"scene_{idx:03d}.mp4")
     flt = (f"[0:v]scale=3840:2160,zoompan=z='{zoom}':d={n}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}[bg];"
@@ -811,6 +842,14 @@ def sentence_groups(words, max_chars=34, max_dur=4.5):
             sent = []
     if sent:
         groups += base.group_words(sent, max_chars, max_dur)
+    ln = lambda g: len(" ".join(w for _, _, w in g))
+    for i in range(1, len(groups)):  # 12/26: "볼게요."처럼 짧게 남는 꼬리는 앞줄과 비슷한 길이로 다시 나눈다
+        a, b = list(groups[i - 1]), list(groups[i])
+        if ln(b) >= 9 or a[-1][2].rstrip().endswith((".", "?", "!")):
+            continue
+        while len(a) > 1 and ln(b) + len(a[-1][2]) + 1 <= ln(a):
+            b.insert(0, a.pop())
+        groups[i - 1], groups[i] = a, b
     return groups
 
 
@@ -818,8 +857,11 @@ def write_subs(words, path):
     groups = sentence_groups(words)
     with open(path, "w", encoding="utf-8") as f:
         f.write(ASS_HEADER)
-        for g in groups:
-            f.write(f"Dialogue: 0,{base.fmt_ts(g[0][0])},{base.fmt_ts(g[-1][1] + 0.05)},Sub,,0,0,0,,{' '.join(w for _, _, w in g)}\n")
+        for n, g in enumerate(groups):
+            end = g[-1][1] + 0.05
+            if n + 1 < len(groups):
+                end = min(end, groups[n + 1][0][0])
+            f.write(f"Dialogue: 0,{base.fmt_ts(g[0][0])},{base.fmt_ts(end)},Sub,,0,0,0,,{' '.join(w for _, _, w in g)}\n")
     return len(groups)
 
 
@@ -858,6 +900,21 @@ def mix(voice, sr, scene_starts, chapter_starts, out, ticks=()):
     if peak > 0.95:
         track *= 0.95 / peak
     sf.write(out, track[:len(voice)], sr)
+
+
+TARGET_LUFS = -15.0
+
+
+def loudness(path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-vn", "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
+
+
+def level_filter(path):
+    """12/26: 우리 롱폼은 모두 약 -25.7 LUFS로 유튜브 기준(-14)보다 훨씬 작았다. 부드럽게 누르고 키운 뒤 최고점만 막는다."""
+    gain = TARGET_LUFS - loudness(path)
+    return f"acompressor=threshold=-22dB:ratio=2:attack=8:release=120,volume={gain + 1.5:.2f}dB,alimiter=limit=0.84:attack=4:release=60:level=false"
 
 
 THUMB_FONT = os.path.join(base.BASE_DIR, "assets", "fonts", "BlackHanSans-Regular.ttf")  # 경제해적단식 굵은 제목 글꼴(OFL, 10/29)
@@ -1126,6 +1183,25 @@ def make_thumb_v8(meta, img_dir, out):
             sz -= 2
         return tfont(sz)
 
+    if th.get("layout") == "split":  # 12/26 롱폼 23: 왼쪽 글자 | 가운데 그림(신호등) | 오른쪽 글자, 아래 한 줄
+        col, f = 500, None
+        f = fitf(max((plain(l1), plain(l2)), key=lambda s: d.textlength(s, font=tfont(100))), col, 190)
+        y = th.get("text_y", 300)
+        for line, cx, default in ((l1, 20 + col / 2, WHITE_), (l2, tw - 20 - col / 2, YELLOW)):
+            x0 = cx - d.textlength(plain(line), font=f) / 2
+            for fill, sw in ((BLK, 14), (None, 10)):
+                x = x0
+                for t, c in segs(line, default):
+                    d.text((x, y), t, font=f, fill=fill or c, stroke_width=sw, stroke_fill=BLK)
+                    x += d.textlength(t, font=f)
+        if th.get("tag"):
+            lf = fitf(th["tag"], tw - 260, 92)
+            w = d.textlength(th["tag"], font=lf)
+            d.rounded_rectangle([(tw - w) / 2 - 40, thh - 150, (tw + w) / 2 + 40, thh - 28], radius=16, fill=(235, 40, 40))
+            d.text((tw / 2, thh - 89), th["tag"], font=lf, fill=WHITE_, anchor="mm")
+        im.convert("RGB").save(out)
+        return
+
     f2 = fitf(plain(l2), tw - 70, 190)
     f1 = fitf(plain(l1), tw - 160, int(f2.size * 0.8))
     y2 = thh - 34 - f2.size
@@ -1199,7 +1275,7 @@ def validate(meta):
                 raise ValueError(f"{where}: voice 누락")
             need = {"art": ["image_prompt"], "title": ["title"], "cards": ["cards"], "number": ["amount"], "checklist": ["items"],
                     "compare": ["left", "right"], "timeline": ["points"], "photo": ["caption"], "quote": ["text"], "signal": ["lamps"],
-                    "quiz": ["question", "options"]}[sc["kind"]]
+                    "quiz": ["question", "options"], "blocks": ["total", "on", "on_label", "off_label"]}[sc["kind"]]
             for k in need:
                 if k not in sc:
                     raise ValueError(f"{where}: {k} 누락")
@@ -1353,6 +1429,7 @@ def main():
         cursor += dur
     voice = np.concatenate(voices)
     total = len(voice) / sr
+    scene_spans = [(round(s * FPS) / FPS, round(e * FPS) / FPS) for s, e in scene_spans]
     print(f"voice {total:.1f}s ({time.time() - t0:.0f}s)", flush=True)
     n_srt = write_srt(all_words, os.path.join(out_dir, "captions.srt"))
     if args.only_srt:
@@ -1422,7 +1499,7 @@ def main():
     n_subs = write_subs(all_words, ass)
     ass_esc = ass.replace("\\", "/").replace(":", "\\:")
     out = os.path.join(out_dir, "long.mp4")
-    run(["ffmpeg", "-y", "-i", video, "-i", mixed, "-vf", f"ass='{ass_esc}'", "-map", "0:v", "-map", "1:a",
+    run(["ffmpeg", "-y", "-i", video, "-i", mixed, "-vf", f"ass='{ass_esc}'", "-map", "0:v", "-map", "1:a", "-af", level_filter(mixed), "-ar", "48000",
          *ENC, "-c:a", "aac", "-b:a", "192k", "-shortest", out])
 
     chapters = "\n".join(f"{fmt_chapter(s)} {ch['title']}" for s, ch in zip(chapter_starts, meta["chapters"]))

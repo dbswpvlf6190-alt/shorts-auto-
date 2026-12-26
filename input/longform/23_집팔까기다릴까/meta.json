@@ -9,10 +9,11 @@
  "fact_check": "2026-12-26 확인. ## 사실 확인 (12/26, 국가법령정보센터 원문) - 소득세법 법률 제22151호(2026.12.22 공포): 104조 7·8항 중과 2027 +5/+10%p, 2028 +10/+15%p, 이후 +20/+30%p, 대상 주택은 \"보유기간 등을 고려하여 대통령령\"(**시행령 미정**). 95조: 104조 7항 각 호 주택은 공제 제외. 2028 양도 보유 2%+거주 6%, 2029~ 거주 8%(표 2), 한도 20억/10억. 95조 6항 부득이한 사유 4년(1년 이상 거주 집). 103조 1항 단서 10년 거주·30억 이하 기본공제 2,500만 원(부칙 13조: 2027년 양도분부터). - 시행령 154조(2년 보유, 취득 당시 조정대상지역이면 2년 거주), 155조 1항 1호(조정→조정 일시적 2주택 2년) + 대통령령 제36737호 부칙 2조(2026.8.3까지 취득·계약금 → 3년). - 단기 세율 60%/70%(104조 1항), 취득세 9억 초과 3%(지방세법 11조), 재산세 기준일 6/1(114조). - 종부세법 제22153호(2026.12.22 공포, 2027.1.1 시행) 8조 원문 확인: 1세대 1주택 거주 14억·비거주 12억, 부부 공동명의 1주택은 각자 거주 9억·비거주 6억, 부득이한 사유 거주 인정 총 4회, 공정시장가액비율 70~100%. 실거주 판정·사유는 대통령령. - 기사·2차 자료만 확인: 규제지역 유지(12/18 보도), 토허구역 실거주 유예 2027.12.31까지(9/17 국토부 발표 보도), 중개보수 0.7%, 샷시·보일러 필요경비. - 계산(지방소득세 포함, 필요경비 0 가정): 10억→20억·10년 보유, 2년 거주 6,397/9,072/11,821만(2027/28/29), 5년 거주 4,390→7,734만, 10년 거주 818만, 4년 거주 2029년 9,072만. 2주택 차익 5억 21,773/24,509/29,982만, 차익 1억 2,592만. 7억→13억 2년 거주 216만. 20억 취득세 3.3% 6,600만, 중개보수 왕복 2,800만.  ",
  "thumbnail": {
   "style": "v8",
-  "scene_prompt": "a large three-lamp traffic light standing exactly in the center of the frame at dusk, a korean apartment tower on the left side bathed in deep red light, another korean apartment tower on the right side bathed in green light, symmetrical split composition",
+  "scene_prompt": "a classic traffic light with exactly three round lamps, red on top glowing brightly, yellow in the middle dark, green at the bottom glowing brightly, standing in the center of the frame at dusk, a korean apartment tower on the left lit in deep red light, another korean apartment tower on the right lit in green light, symmetrical split composition",
+  "layout": "split",
   "lines": [
    "지금 팔까?",
-   "{기다릴까?}"
+   "기다릴까?"
   ],
   "tag": "질문 7개로 확인"
  },
@@ -41,12 +42,13 @@
    "O·X 흔한 착각 4가지",
    "오늘 할 일 3가지"
   ],
-  "as_of": "2026년 12월 26일 기준 (소득세법 제22151호·종합부동산세법 제22153호, 2026.12.22 공포) · 다주택 중과 완화 대상의 세부 조건은 시행령에서 정함",
+  "as_of": "2026년 12월 26일, 소득세법 제22151호·종합부동산세법 제22153호(2026.12.22 공포)",
   "sources": [
    "소득세법 제88조·제89조·제95조·제103조·제104조·제105조, 부칙 제1조·제11조·제13조·제14조",
    "소득세법 시행령 제154조·제155조·제160조·제162조·제163조",
    "종합부동산세법 제8조 · 지방세법 제11조·제114조 · 공인중개사법 시행규칙 제20조",
-   "국토교통부 토지거래허가구역 실거주 유예 연장(2026.9.17 발표, 10.1 시행)"
+   "국토교통부 토지거래허가구역 실거주 유예 연장(2026.9.17 발표, 10.1 시행)",
+   "※ 다주택 중과 완화를 받는 집의 세부 조건은 시행령에서 정합니다. 계약 전에 꼭 확인하세요."
   ],
   "comment_question": "우리 집은 어느 쪽인가요? 시계형 · 기다림형 · 여유형 · 순서형 중에 하나를 댓글로 남겨 주세요.",
   "hashtags": [
@@ -101,7 +103,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a large three-lamp traffic light standing exactly in the center of the frame at dusk, a korean apartment tower on the left side bathed in deep red light, another korean apartment tower on the right side bathed in green light, symmetrical split composition",
+     "image_prompt": "a classic traffic light with exactly three round lamps, red on top glowing brightly, yellow in the middle dark, green at the bottom glowing brightly, standing in the center of the frame at dusk, a korean apartment tower on the left lit in deep red light, another korean apartment tower on the right lit in green light, symmetrical split composition",
      "clip": "1_손가락",
      "voice": "방법은 간단해요. 질문마다 빨간불이 켜지면 손가락을 하나씩 접으세요. 계산기도 서류도 필요 없습니다."
     },
@@ -173,7 +175,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "two different house keys lying on a wooden shelf by the entrance of a korean home, close-up, warm side light",
+     "image_prompt": "close-up of an open palm holding two modern silver house keys, bright modern korean apartment entrance blurred behind, warm light",
      "voice": "여기서부터 많이 틀리세요. 나는 한 채뿐인데 배우자 이름으로 한 채가 더 있다면, 세법에서는 두 채예요. 부부는 주소를 따로 둬도 한 식구로 봅니다."
     },
     {
@@ -183,7 +185,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a korean middle-aged couple helping elderly korean parents carry moving boxes into a home, gentle smiles, soft daylight",
+     "image_prompt": "a strong middle-aged korean son carrying a large moving box into a bright home while his elderly korean parents walk beside him smiling with empty hands, soft daylight",
      "voice": "다만 결혼해서 두 채가 됐거나, 나이 드신 부모님을 모시려고 살림을 합친 경우는 따로 봐주는 규정이 있어요. 해당되면 세무서에 꼭 물어보세요."
     },
     {
@@ -425,8 +427,13 @@
      "voice": "집이 한 채이고 조건을 채웠다면, 12억까지는 세금이 없습니다. 3억에 사서 12억에 팔아도 0원이에요. 9억을 벌었는데도요."
     },
     {
-     "kind": "art",
-     "image_prompt": "a round cake on a dark table cut into ten equal slices with four slices pulled slightly apart, dramatic top light",
+     "kind": "blocks",
+     "heading": "한 채를 20억에 팔았다면, 남긴 돈 중에",
+     "total": 10,
+     "on": 4,
+     "off_label": "{여섯 덩어리}는 세금 없음",
+     "on_label": "[네 덩어리]만 계산",
+     "note": "12억을 넘은 8억이 20억에서 차지하는 비율 = 10분의 4",
      "voice": "12억을 넘으면 전부 세금을 내는 게 아니라, 넘은 만큼만 따집니다. 20억에 팔았다면, 남긴 돈 열 덩어리 중에 네 덩어리만 계산에 들어가요."
     },
     {
@@ -451,7 +458,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "an elderly korean woman calmly drinking tea in a sunny apartment living room, peaceful mood",
+     "image_prompt": "an elderly korean couple smiling and drinking tea together on a sofa in a bright sunny apartment living room, relaxed mood",
      "voice": "그래서 12억이 안 되는 한 채라면 초록불이에요. 옆집에서 세금 오르기 전에 빨리 팔라고 해도, 급할 게 없습니다."
     },
     {
@@ -544,7 +551,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a korean family with travel bags standing in front of a large hospital building at dusk, caring mood, no signage",
+     "image_prompt": "a korean father carrying a travel bag and a mother holding hands with a small child, walking toward a bright hospital entrance at dusk, plain building without any letters, caring mood",
      "voice": "예외도 있어요. 직장을 옮기거나 병 치료, 학교 때문에 온 가족이 다른 지역으로 이사한다면, 1년 이상 산 집은 2년을 안 채워도 봐줍니다."
     },
     {
@@ -655,7 +662,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "pencil height marks of a growing child on a wooden door frame in a cozy korean home, warm sunlight, no writing",
+     "image_prompt": "a korean mother marking the height of her smiling little son who stands straight against a white door frame at home, a few short horizontal pencil lines on the frame, warm sunlight",
      "voice": "그럼 10년 산 윗집은요? 2027년에 팔든 2029년에 팔든, 깎아 주는 비율이 80%로 똑같아요. 서둘러 팔 세금 이유가 없습니다."
     },
     {
@@ -794,7 +801,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "korean citizens seen from behind waiting in line at a clean public service counter, soft daylight, no signage",
+     "image_prompt": "a few ordinary korean people of different ages in casual winter coats sitting on waiting chairs in a bright public service office, seen from behind, a clerk at the counter, no signage",
      "voice": "날짜를 잡을 때 하나 더. 서울 전체와 경기 일부 지역의 아파트는 사고팔기 전에 구청 허가를 받아야 해요. 사는 분은 2년을 직접 살겠다고 약속해야 하고요. 허가 나오는 시간까지 넣고 잔금 날짜를 잡으셔야 합니다."
     },
     {
@@ -942,7 +949,7 @@
    "scenes": [
     {
      "kind": "art",
-     "image_prompt": "close-up of a middle-aged korean person counting with folded fingers of one hand, warm living room background",
+     "image_prompt": "close-up of one raised hand with the thumb and index finger folded down and the other three fingers extended, counting gesture, warm living room background",
      "clip": "1_손가락",
      "clip_start": 10,
      "voice": "자, 손가락 몇 개 접으셨어요? 그런데 중요한 건 개수가 아니에요. 어느 질문에서 접었느냐입니다. 네 가지로 나눠 드릴게요."

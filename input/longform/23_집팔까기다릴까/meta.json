@@ -1,0 +1,1158 @@
+{
+ "format": "long",
+ "rate": "+30%",
+ "voice_style": "M1",
+ "field": "realestate",
+ "card_theme": "dark",
+ "script_version": "v10 참여형(질문 7개·신호등·3초 퀴즈) — 12/26 사장님 \"시작하자\"",
+ "privacy": "private",
+ "fact_check": "2026-12-26 확인. ## 사실 확인 (12/26, 국가법령정보센터 원문) - 소득세법 법률 제22151호(2026.12.22 공포): 104조 7·8항 중과 2027 +5/+10%p, 2028 +10/+15%p, 이후 +20/+30%p, 대상 주택은 \"보유기간 등을 고려하여 대통령령\"(**시행령 미정**). 95조: 104조 7항 각 호 주택은 공제 제외. 2028 양도 보유 2%+거주 6%, 2029~ 거주 8%(표 2), 한도 20억/10억. 95조 6항 부득이한 사유 4년(1년 이상 거주 집). 103조 1항 단서 10년 거주·30억 이하 기본공제 2,500만 원(부칙 13조: 2027년 양도분부터). - 시행령 154조(2년 보유, 취득 당시 조정대상지역이면 2년 거주), 155조 1항 1호(조정→조정 일시적 2주택 2년) + 대통령령 제36737호 부칙 2조(2026.8.3까지 취득·계약금 → 3년). - 단기 세율 60%/70%(104조 1항), 취득세 9억 초과 3%(지방세법 11조), 재산세 기준일 6/1(114조). - 종부세법 제22153호(2026.12.22 공포, 2027.1.1 시행) 8조 원문 확인: 1세대 1주택 거주 14억·비거주 12억, 부부 공동명의 1주택은 각자 거주 9억·비거주 6억, 부득이한 사유 거주 인정 총 4회, 공정시장가액비율 70~100%. 실거주 판정·사유는 대통령령. - 기사·2차 자료만 확인: 규제지역 유지(12/18 보도), 토허구역 실거주 유예 2027.12.31까지(9/17 국토부 발표 보도), 중개보수 0.7%, 샷시·보일러 필요경비. - 계산(지방소득세 포함, 필요경비 0 가정): 10억→20억·10년 보유, 2년 거주 6,397/9,072/11,821만(2027/28/29), 5년 거주 4,390→7,734만, 10년 거주 818만, 4년 거주 2029년 9,072만. 2주택 차익 5억 21,773/24,509/29,982만, 차익 1억 2,592만. 7억→13억 2년 거주 216만. 20억 취득세 3.3% 6,600만, 중개보수 왕복 2,800만.  ",
+ "thumbnail": {
+  "style": "v8",
+  "scene_prompt": "a large three-lamp traffic light standing exactly in the center of the frame at dusk, a korean apartment tower on the left side bathed in deep red light, another korean apartment tower on the right side bathed in green light, symmetrical split composition",
+  "lines": [
+   "지금 팔까?",
+   "{기다릴까?}"
+  ],
+  "tag": "질문 7개로 확인"
+ },
+ "thumbnail_b": {
+  "style": "v8",
+  "scene_prompt": "two identical dark apartment front doors side by side in a clean modern korean corridor, a soft green glow leaking under the left door and a soft red glow leaking under the right door, symmetrical",
+  "lines": [
+   "같은 20억 집인데",
+   "세금 [약 8배] 차이?"
+  ],
+  "tag": "지금 팔까 기다릴까"
+ },
+ "upload": {
+  "title": "1주택 양도세 2027, 지금 팔까 기다릴까? 질문 7개면 우리 집 답 나옵니다",
+  "hook": "똑같이 20억에 팔린 두 집, 한 집은 세금이 약 800만 원, 한 집은 약 6,400만 원입니다. 차이는 \"그 집에 산 기간\"이었습니다.\n질문 7개에 답하면서 우리 집이 세금으로 볼 때 급한 집인지, 기다릴 집인지 직접 확인해 보세요(예시 금액은 가정).",
+  "covers": [
+   "질문 7개로 우리 집 찾기 — 같은 20억 집, 세금 약 8배 차이",
+   "질문 1: 우리 식구를 다 합쳐 몇 채?",
+   "질문 2: 다주택 중과 2027·2028·2029, 어느 집부터 팔까",
+   "질문 3: 12억 비과세 — 넘은 만큼만 계산",
+   "질문 4: 2년 보유·2년 거주, \"살 때\" 규제지역 기준",
+   "질문 5: 산 기간 — 장기보유공제가 2029년엔 거주만",
+   "질문 6: 잔금 날짜 — 6월 1일·연말·토지거래허가",
+   "질문 7: 옮기는 비용 — 취득세와 중개보수",
+   "결과: 시계형·기다림형·여유형·순서형",
+   "O·X 흔한 착각 4가지",
+   "오늘 할 일 3가지"
+  ],
+  "as_of": "2026년 12월 26일 기준 (소득세법 제22151호·종합부동산세법 제22153호, 2026.12.22 공포) · 다주택 중과 완화 대상의 세부 조건은 시행령에서 정함",
+  "sources": [
+   "소득세법 제88조·제89조·제95조·제103조·제104조·제105조, 부칙 제1조·제11조·제13조·제14조",
+   "소득세법 시행령 제154조·제155조·제160조·제162조·제163조",
+   "종합부동산세법 제8조 · 지방세법 제11조·제114조 · 공인중개사법 시행규칙 제20조",
+   "국토교통부 토지거래허가구역 실거주 유예 연장(2026.9.17 발표, 10.1 시행)"
+  ],
+  "comment_question": "우리 집은 어느 쪽인가요? 시계형 · 기다림형 · 여유형 · 순서형 중에 하나를 댓글로 남겨 주세요.",
+  "hashtags": [
+   "#양도세",
+   "#1주택양도세",
+   "#장기보유특별공제",
+   "#다주택자",
+   "#양도세중과",
+   "#비과세",
+   "#일시적2주택",
+   "#종부세",
+   "#부동산세금",
+   "#집팔때",
+   "#5060",
+   "#재테크",
+   "#도장찍기전에"
+  ],
+  "tags": [
+   "1주택 양도세",
+   "1주택 양도세 비과세 요건",
+   "양도세 2027",
+   "장기보유특별공제",
+   "장기보유특별공제 거주",
+   "다주택자 양도세 중과",
+   "양도세 중과 2027",
+   "12억 비과세",
+   "일시적 2주택",
+   "집 팔 때 세금",
+   "양도세 계산",
+   "6월 1일 재산세",
+   "종부세 14억",
+   "토지거래허가구역",
+   "2주택 먼저 팔 집",
+   "부동산 세금",
+   "5060 재테크",
+   "도장찍기전에"
+  ],
+  "publish_slot": "18:00 KST"
+ },
+ "chapters": [
+  {
+   "title": "질문 7개로 우리 집 찾기",
+   "tag": "집, 지금 팔까 기다릴까",
+   "art_title": "지금 팔까, [기다릴까]",
+   "art_en": "Sell Now or Wait?",
+   "source": "출처: 소득세법(2026.12.22 공포) · 사례 금액은 가정",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a middle-aged korean couple seen from behind standing on a small hill at dusk, looking at a large korean apartment complex with warm lit windows",
+     "voice": "집, 지금 팔까요? 조금 더 기다릴까요? 질문 일곱 개에 답하시면, 세금으로 볼 때 우리 집이 급한 집인지 아닌지 나옵니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a large three-lamp traffic light standing exactly in the center of the frame at dusk, a korean apartment tower on the left side bathed in deep red light, another korean apartment tower on the right side bathed in green light, symmetrical split composition",
+     "voice": "방법은 간단해요. 질문마다 빨간불이 켜지면 손가락을 하나씩 접으세요. 계산기도 서류도 필요 없습니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "똑같이 20억에 팔린 두 집",
+     "left": {
+      "title": "이 집",
+      "lines": [
+       "세금 {?}"
+      ],
+      "color": "navy"
+     },
+     "right": {
+      "title": "저 집",
+      "lines": [
+       "세금 {?}"
+      ],
+      "color": "navy"
+     },
+     "voice": "그 전에 문제 하나 드릴게요. 같은 단지, 같은 크기, 똑같이 20억에 팔린 두 집이 있어요."
+    },
+    {
+     "kind": "compare",
+     "heading": "똑같이 20억에 팔린 두 집",
+     "left": {
+      "title": "이 집",
+      "lines": [
+       "세금 약",
+       "{800만 원}"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "저 집",
+      "lines": [
+       "세금 약",
+       "[6,400만 원]"
+      ],
+      "color": "red"
+     },
+     "voice": "한 집은 세금이 800만 원, 한 집은 6,400만 원입니다. 뭐가 달랐을까요?"
+    },
+    {
+     "kind": "art",
+     "image_prompt": "two identical dark apartment front doors side by side in a clean modern korean corridor, a soft green glow leaking under the left door and a soft red glow leaking under the right door, symmetrical",
+     "voice": "층수도 아니고, 판 날짜도 아니에요. 답은 다섯 번째 질문에서 나옵니다. 혹시 우리 집이 6,400만 원 쪽은 아닌지, 하나씩 확인해 볼게요."
+    },
+    {
+     "kind": "quote",
+     "heading": "오늘 내용의 기준",
+     "text": "2026년 12월 22일 공포된\n{소득세법} 기준이에요.\n집값 전망은 말하지 않습니다.",
+     "cite": "사례 금액은 모두 이해를 돕기 위한 가정",
+     "voice": "오늘 내용은 2026년 12월 22일 공포된 소득세법 기준이에요. 집값이 오를지 내릴지는 말하지 않습니다. 사례 금액은 이해를 돕기 위한 가정이에요."
+    }
+   ]
+  },
+  {
+   "title": "질문 1: 우리 집은 몇 채?",
+   "tag": "질문 1 / 7",
+   "art_title": "질문 1 · [몇 채]인가",
+   "art_en": "How Many Homes?",
+   "source": "출처: 소득세법 제88조·제89조, 시행령 제155조",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a korean three-generation family sitting around a wooden dining table at home counting on their fingers together, warm lamp light",
+     "voice": "첫 번째 질문입니다. 우리 집은 모두 몇 채인가요? 내 이름으로 된 집만 말고, 우리 식구를 다 합쳐서 세어 보세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "two different house keys lying on a wooden shelf by the entrance of a korean home, close-up, warm side light",
+     "voice": "여기서부터 많이 틀리세요. 나는 한 채뿐인데 배우자 이름으로 한 채가 더 있다면, 세법에서는 두 채예요. 부부는 주소를 따로 둬도 한 식구로 봅니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a young korean man looking out of the window of a small brick low-rise villa apartment in a korean neighborhood, evening light",
+     "voice": "같이 사는 자녀 이름으로 사 둔 작은 빌라도 들어가고요. 2021년부터 산 분양권도 한 채로 셉니다. 아직 짓지도 않은 집인데요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean middle-aged couple helping elderly korean parents carry moving boxes into a home, gentle smiles, soft daylight",
+     "voice": "다만 결혼해서 두 채가 됐거나, 나이 드신 부모님을 모시려고 살림을 합친 경우는 따로 봐주는 규정이 있어요. 해당되면 세무서에 꼭 물어보세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean middle-aged man standing alone in the yard of an old countryside korean house with a tiled roof, autumn afternoon light",
+     "voice": "부모님이 돌아가시면서 집을 물려받은 분도 많으시죠. 이때는 파는 순서가 중요해요. 원래 살던 내 집을 먼저 팔면, 물려받은 집은 없는 것처럼 보고 한 채로 계산해 줍니다. 물려받은 집을 먼저 팔면 그 혜택이 없어요."
+    },
+    {
+     "kind": "signal",
+     "heading": "우리 식구를 다 합쳐 몇 채?",
+     "lamps": [
+      {
+       "color": "green",
+       "text": "한 채",
+       "note": "질문 2는 듣기만 하셔도 돼요"
+      },
+      {
+       "color": "red",
+       "text": "두 채 이상",
+       "note": "손가락 하나 접으세요"
+      }
+     ],
+     "voice": "한 채면 초록불, 두 채 이상이면 빨간불. 손가락 하나 접으세요. 한 채인 분도 다음 질문은 들어 두시면 좋아요. 부모님 집을 물려받는 순간, 내 이야기가 되거든요."
+    }
+   ]
+  },
+  {
+   "title": "질문 2: 두 채라면 어디, 언제, 어느 집부터?",
+   "tag": "질문 2 / 7",
+   "art_title": "질문 2 · [시계가 도는 집]",
+   "art_en": "The Clock Is Ticking",
+   "source": "출처: 소득세법 제95조·제104조, 시행령 제155조",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "high aerial view over the dense apartment complexes of seoul with the han river, early evening, city lights turning on",
+     "voice": "두 번째 질문. 두 채 이상이라면, 팔려는 집이 조정대상지역에 있나요? 서울은 지금 전부 해당되고, 경기도는 일부 지역이 들어갑니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a large round wall clock without numerals in a dim korean living room, an apartment skyline visible through the window",
+     "voice": "해당되면 세율이 더 붙어요. 그런데 이 더 붙는 몫이 해마다 달라집니다. 그래서 저는 이런 집을 시계가 도는 집이라고 불러요."
+    },
+    {
+     "kind": "quiz",
+     "question": "두 채 중 한 채를 팔아 5억을 남겼다면\n세금이 {가장 적은 해}는?",
+     "options": [
+      "2027년",
+      "2028년",
+      "2029년"
+     ],
+     "pause": 3,
+     "voice": "퀴즈 하나. 두 채 가진 분이 한 채를 팔아서 5억을 남겼어요. 2027년, 2028년, 2029년. 세금이 제일 적은 해는 언제일까요? 3초 드릴게요."
+    },
+    {
+     "kind": "quiz",
+     "question": "두 채 중 한 채를 팔아 5억을 남겼다면\n세금이 {가장 적은 해}는?",
+     "options": [
+      "2027년",
+      "2028년",
+      "2029년"
+     ],
+     "answer": 0,
+     "text": "약 {2억 1,800만 원} (지방소득세 포함)",
+     "voice": "정답은 2027년. 약 2억 1,800만 원입니다. 이것도 적은 돈은 아니죠."
+    },
+    {
+     "kind": "timeline",
+     "heading": "5억을 남기고 팔 때 내는 세금",
+     "points": [
+      {
+       "date": "2027년",
+       "label": "약 {2억 1,800만}",
+       "active": false,
+       "color": "green"
+      },
+      {
+       "date": "2028년",
+       "label": "약 {2억 4,500만}",
+       "active": false,
+       "color": "gold"
+      },
+      {
+       "date": "2029년",
+       "label": "약 [3억]",
+       "active": true,
+       "color": "red"
+      }
+     ],
+     "voice": "그런데 한 해씩 미룰수록 올라갑니다. 2029년에 팔면 3억 원 가까이 돼요. 5억을 벌어서 3억을 내는 겁니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "만 원을 남기면 세금은",
+     "left": {
+      "title": "2027년에 팔면",
+      "lines": [
+       "약 {4,400원}"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "2029년에 팔면",
+      "lines": [
+       "약 [6,000원]"
+      ],
+      "color": "red"
+     },
+     "voice": "만 원 단위로 줄여 볼까요? 만 원을 남기면 2027년에는 4,400원쯤 내고, 2029년에는 6천 원쯤 내요. 내 몫이 절반 밑으로 내려갑니다."
+    },
+    {
+     "kind": "quote",
+     "heading": "계약 전에 확인하세요",
+     "text": "낮은 세율을 받는 집의 조건은\n{시행령}에서 정해요.\n[산 지 얼마 안 된 집]은 빠질 수 있어요.",
+     "cite": "소득세법 제104조 제8항 \"보유기간 등을 고려하여 대통령령으로 정하는 주택\"",
+     "voice": "조건이 하나 있어요. 낮은 세율을 받는 집은 보유 기간 등을 따져서 시행령으로 정하게 되어 있습니다. 산 지 얼마 안 된 집은 빠질 수 있으니, 계약 전에 꼭 확인하세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean man in his sixties standing at the end of a long old apartment corridor, thoughtful, back light from the window",
+     "voice": "놓치기 쉬운 게 하나 더. 이런 집은 20년을 가지고 있었어도 오래 가진 공제를 못 받습니다. 2027년에 세율이 내려간다고 공제까지 돌아오는 건 아니에요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "two small wooden house models of different sizes standing side by side on a dark table, a hand hesitating above them",
+     "voice": "그래서 두 채라면 언제 파느냐만큼, 어느 집을 먼저 파느냐가 중요해요. 이번에는 이 문제를 풀어 볼게요."
+    },
+    {
+     "kind": "quiz",
+     "question": "둘 다 팔 거라면\n{어느 집}을 먼저?",
+     "options": [
+      "1억 남는 집",
+      "5억 남는 집"
+     ],
+     "pause": 3,
+     "voice": "하나는 팔면 1억이 남고, 하나는 5억이 남아요. 둘 다 12억이 안 되는 집입니다. 여러분이라면 어느 집부터 파시겠어요?"
+    },
+    {
+     "kind": "compare",
+     "heading": "첫 집을 팔 때 내는 세금 (2027년)",
+     "left": {
+      "title": "1억 남는 집 먼저",
+      "lines": [
+       "약 {2,600만 원}"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "5억 남는 집 먼저",
+      "lines": [
+       "약 [2억 1,800만 원]"
+      ],
+      "color": "red"
+     },
+     "voice": "많이 남는 집부터 팔면 세금이 2억 1,800만 원. 적게 남는 집부터 팔면 2,600만 원이에요. 두 채를 다 파는 건 똑같은데요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a hand lifting away one small wooden house model from a table, leaving one larger house model alone under a warm spotlight",
+     "voice": "비밀은 마지막 집에 있어요. 한 채를 정리하고 나면 남은 집은 한 채짜리가 됩니다. 조건을 채웠다면 12억까지 세금이 없으니까, 많이 남는 집을 마지막까지 들고 있는 거예요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a small moving truck parked on a korean street between two apartment buildings, a korean family of three standing beside it, morning light",
+     "voice": "이사하다가 잠깐 두 채가 된 분은 어떨까요? 원래 살던 집을 정해진 기간 안에 팔면 한 채로 봐줍니다. 그런데 그 기간이 얼마 전에 줄었어요."
+    },
+    {
+     "kind": "compare",
+     "heading": "둘 다 조정대상지역일 때, 옛집을 파는 기한",
+     "left": {
+      "title": "8월 3일까지 계약",
+      "lines": [
+       "2026년 8월 3일까지",
+       "계약금 냄",
+       "{3년}"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "8월 4일부터 취득",
+      "lines": [
+       "2026년 8월 4일 이후",
+       "새 집을 삼",
+       "[2년]"
+      ],
+      "color": "red"
+     },
+     "voice": "두 집 다 조정대상지역이고, 새 집을 2026년 8월 4일 이후에 사셨다면 3년이 아니라 2년입니다. 8월 3일까지 계약하고 계약금을 냈다면 3년 그대로고요. 3년으로 알고 계신 분, 지금 날짜부터 세어 보세요."
+    },
+    {
+     "kind": "signal",
+     "heading": "시계가 도는 집인가?",
+     "lamps": [
+      {
+       "color": "green",
+       "text": "해당 없음",
+       "note": "다음 질문으로"
+      },
+      {
+       "color": "red",
+       "text": "규제지역의 여러 채\n이사 기한이 도는 중",
+       "note": "손가락 하나 접으세요"
+      }
+     ],
+     "voice": "조정대상지역에 여러 채가 있거나, 이사 기한이 돌고 있다면 빨간불. 손가락 하나 접으세요."
+    }
+   ]
+  },
+  {
+   "title": "질문 3: 팔면 12억이 넘을까?",
+   "tag": "질문 3 / 7",
+   "art_title": "질문 3 · [12억]",
+   "art_en": "Over 1.2 Billion Won?",
+   "source": "출처: 소득세법 제89조·제95조, 시행령 제160조",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a korean couple in their fifties sitting inside a small real estate office looking out of the window at apartment towers, side view",
+     "voice": "세 번째 질문. 지금 팔면 12억을 넘을까요? 공시가격 말고, 실제로 팔리는 값이에요."
+    },
+    {
+     "kind": "compare",
+     "heading": "한 채이고 조건을 채웠다면",
+     "left": {
+      "title": "산 값 → 판 값",
+      "lines": [
+       "3억 → 12억",
+       "9억을 남김"
+      ],
+      "color": "navy"
+     },
+     "right": {
+      "title": "세금",
+      "lines": [
+       "{0원}"
+      ],
+      "color": "green"
+     },
+     "voice": "집이 한 채이고 조건을 채웠다면, 12억까지는 세금이 없습니다. 3억에 사서 12억에 팔아도 0원이에요. 9억을 벌었는데도요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a round cake on a dark table cut into ten equal slices with four slices pulled slightly apart, dramatic top light",
+     "voice": "12억을 넘으면 전부 세금을 내는 게 아니라, 넘은 만큼만 따집니다. 20억에 팔았다면, 남긴 돈 열 덩어리 중에 네 덩어리만 계산에 들어가요."
+    },
+    {
+     "kind": "compare",
+     "heading": "7억에 사서 13억에 판 한 채",
+     "left": {
+      "title": "남긴 돈",
+      "lines": [
+       "{6억}",
+       "10년 보유 · 2년 거주"
+      ],
+      "color": "navy"
+     },
+     "right": {
+      "title": "2027년 세금",
+      "lines": [
+       "약 {200만 원}"
+      ],
+      "color": "green"
+     },
+     "voice": "그래서 12억을 조금 넘는다고 겁먹을 필요는 없어요. 7억에 산 집을 13억에 팔아 6억을 남겼다면, 10년 가지고 2년 산 경우 세금은 200만 원 정도입니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an elderly korean woman calmly drinking tea in a sunny apartment living room, peaceful mood",
+     "voice": "그래서 12억이 안 되는 한 채라면 초록불이에요. 옆집에서 세금 오르기 전에 빨리 팔라고 해도, 급할 게 없습니다."
+    },
+    {
+     "kind": "signal",
+     "heading": "실제로 팔리는 값이 얼마인가?",
+     "lamps": [
+      {
+       "color": "green",
+       "text": "12억 이하",
+       "note": "질문 4의 조건만 확인"
+      },
+      {
+       "color": "red",
+       "text": "12억을 넘는다",
+       "note": "손가락 하나 접으세요"
+      }
+     ],
+     "voice": "넘을 것 같으면 빨간불. 손가락 접으시고요. 그런데 초록불인 분도 안심하기는 일러요. 세금이 0원이 되려면 조건이 있거든요. 그게 다음 질문입니다."
+    }
+   ]
+  },
+  {
+   "title": "질문 4: 2년을 채웠나?",
+   "tag": "질문 4 / 7",
+   "art_title": "질문 4 · [2년]",
+   "art_en": "Two Years",
+   "source": "출처: 소득세법 제104조, 시행령 제154조",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "close-up of a hand pointing at a blank wall calendar grid without any writing, warm desk lamp light",
+     "voice": "네 번째 질문. 2년을 채우셨나요? 집이 한 채라도, 2년 이상 가지고 있어야 세금이 없습니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an almost empty korean apartment room with a single folded blanket on the floor and moonlight through the window",
+     "voice": "여기에 함정이 있어요. 그 집을 살 때 조정대상지역이었다면, 가지고만 있으면 안 되고 2년을 직접 살아야 합니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "기준은 지금이 아니라 \"살 때\"",
+     "left": {
+      "title": "살 때 규제지역",
+      "lines": [
+       "2년 보유",
+       "[+ 2년 거주]"
+      ],
+      "color": "red"
+     },
+     "right": {
+      "title": "살 때 규제 없음",
+      "lines": [
+       "{2년 보유만}"
+      ],
+      "color": "green"
+     },
+     "voice": "지금이 아니라 살 때가 기준이에요. 지금은 규제가 풀린 동네라도 살 때 묶여 있었다면 살아야 하고, 반대로 살 때 안 묶여 있었다면 안 살아도 됩니다."
+    },
+    {
+     "kind": "quiz",
+     "question": "산 지 1년 11개월, 살 사람이 나타났다",
+     "options": [
+      "지금 판다",
+      "한 달 기다린다"
+     ],
+     "pause": 3,
+     "voice": "그럼 이 집은 어떨까요? 산 지 1년 11개월. 마침 사겠다는 사람이 나타났어요. 지금 팔까요, 한 달을 더 기다릴까요?"
+    },
+    {
+     "kind": "number",
+     "heading": "2년이 안 된 집을 팔면",
+     "amount": 60,
+     "unit": "%",
+     "label": "남긴 돈에 매기는 세율",
+     "note": "1년 미만은 70% · 지방소득세 별도",
+     "color": "red",
+     "voice": "지금 팔면 남긴 돈의 60%가 세금이에요. 1년도 안 됐다면 70%고요. 여기에 지방세가 또 붙습니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "close-up of a hand holding a small wooden name stamp paused in midair above a blank desk, tense mood, red ink pad beside it",
+     "voice": "한 달만 참으면 0원이 될 수 있는 집인데요. 그래서 이런 집은 잔금 날짜를 2년이 지난 뒤로 잡는 것만으로 결과가 완전히 달라집니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "moving boxes stacked in front of the entrance door of a brand new korean apartment, bright morning light",
+     "voice": "2년은 계약서에 도장 찍은 날부터가 아니라, 잔금을 치른 날부터 셉니다. 계약하고 석 달 뒤에 잔금을 냈다면 그 석 달은 빼고 세셔야 해요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean family with travel bags standing in front of a large hospital building at dusk, caring mood, no signage",
+     "voice": "예외도 있어요. 직장을 옮기거나 병 치료, 학교 때문에 온 가족이 다른 지역으로 이사한다면, 1년 이상 산 집은 2년을 안 채워도 봐줍니다."
+    },
+    {
+     "kind": "signal",
+     "heading": "2년 조건을 채웠나?",
+     "lamps": [
+      {
+       "color": "green",
+       "text": "채웠다",
+       "note": "다음 질문으로"
+      },
+      {
+       "color": "red",
+       "text": "아직이다",
+       "note": "팔지 말고 기다리라는 신호"
+      }
+     ],
+     "voice": "못 채웠으면 빨간불. 다만 이 빨간불은 뜻이 달라요. 빨리 팔라는 게 아니라, 아직 팔지 말라는 신호입니다."
+    }
+   ]
+  },
+  {
+   "title": "질문 5: 그 집에서 몇 년 살았나?",
+   "tag": "질문 5 / 7 · 가장 중요",
+   "art_title": "질문 5 · [산 기간]",
+   "art_en": "How Long Did You Live There?",
+   "source": "출처: 소득세법 제95조·제103조 · 세액은 지방소득세 포함 가정 계산",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "two identical dark apartment front doors in a korean corridor, only the left one open with warm golden light and family shoes at the entrance, the right one closed and dark",
+     "voice": "다섯 번째 질문. 처음에 드린 문제의 답이 여기 있어요. 그 집에서 실제로 몇 년을 사셨나요?"
+    },
+    {
+     "kind": "compare",
+     "heading": "둘 다 10억에 사서 10년 뒤 20억에",
+     "left": {
+      "title": "윗집",
+      "lines": [
+       "{10년} 내내 거주"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "아랫집",
+      "lines": [
+       "[2년] 거주",
+       "8년은 세를 줌"
+      ],
+      "color": "red"
+     },
+     "voice": "두 집 다 10억에 사서, 10년 뒤 20억에 팔았어요. 윗집은 10년을 내내 살았고, 아랫집은 2년만 살고 8년은 세를 줬습니다. 다른 건 그거 하나예요."
+    },
+    {
+     "kind": "number",
+     "heading": "윗집: 10년 거주",
+     "amount": 800,
+     "unit": "만 원",
+     "label": "20억에 팔 때 내는 세금 (약)",
+     "note": "2027년 양도 · 한 채 · 가정 계산",
+     "color": "green",
+     "voice": "10년을 산 윗집은 세금이 약 800만 원."
+    },
+    {
+     "kind": "number",
+     "heading": "아랫집: 2년 거주",
+     "amount": 6400,
+     "unit": "만 원",
+     "label": "20억에 팔 때 내는 세금 (약)",
+     "note": "2027년 양도 · 한 채 · 가정 계산",
+     "color": "red",
+     "voice": "2년을 산 아랫집은 약 6,400만 원. 여덟 배 가까이 됩니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean man seen from behind slowly climbing a long concrete outdoor staircase at dusk, each step glowing slightly brighter red toward the top",
+     "voice": "그런데 아랫집은 여기서 끝이 아니에요. 가만히 있어도 세금이 계단처럼 올라갑니다."
+    },
+    {
+     "kind": "timeline",
+     "heading": "아랫집, 언제 파느냐에 따라",
+     "points": [
+      {
+       "date": "2027년",
+       "label": "약 {6,400만}",
+       "active": false,
+       "color": "green"
+      },
+      {
+       "date": "2028년",
+       "label": "약 {9,100만}",
+       "active": false,
+       "color": "gold"
+      },
+      {
+       "date": "2029년",
+       "label": "약 [1억 1,800만]",
+       "active": true,
+       "color": "red"
+      }
+     ],
+     "voice": "같은 값에 2029년에 팔면 1억 1,800만 원이 돼요. 집을 고친 것도 아니고 값이 오른 것도 아닌데, 2년 사이에 5천만 원 넘게 늘어난 겁니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an empty unlived apartment room with dust floating in a beam of sunlight by the window, quiet lonely mood",
+     "voice": "이유는 이거예요. 지금은 오래 가지고만 있어도 세금을 깎아 줍니다. 그런데 이 몫이 2028년에 절반이 되고, 2029년에는 아예 사라져요. 그때부터는 살았던 햇수만 봅니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "pencil height marks of a growing child on a wooden door frame in a cozy korean home, warm sunlight, no writing",
+     "voice": "그럼 10년 산 윗집은요? 2027년에 팔든 2029년에 팔든, 깎아 주는 비율이 80%로 똑같아요. 서둘러 팔 세금 이유가 없습니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "10년 이상 산 한 채 · 30억 이하",
+     "left": {
+      "title": "2026년까지",
+      "lines": [
+       "250만 원 빼 줌"
+      ],
+      "color": "navy"
+     },
+     "right": {
+      "title": "2027년부터",
+      "lines": [
+       "{2,500만 원} 빼 줌"
+      ],
+      "color": "green"
+     },
+     "voice": "게다가 새 혜택까지 생겼어요. 10년 이상 산 한 채를 30억 이하에 팔면, 추가로 빼 주는 금액이 250만 원에서 2,500만 원으로 늘었습니다. 2027년에 파는 집부터예요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a happy korean couple unpacking moving boxes in a bright living room of their old apartment, afternoon sun",
+     "voice": "세를 준 집이라면 길이 하나 더 있어요. 다시 들어가 사는 겁니다. 2029년부터는 1년을 더 살 때마다 깎아 주는 비율이 8%포인트씩 늘어나요."
+    },
+    {
+     "kind": "compare",
+     "heading": "아랫집을 2029년에 판다면",
+     "left": {
+      "title": "계속 세를 주면",
+      "lines": [
+       "약 [1억 1,800만]"
+      ],
+      "color": "red"
+     },
+     "right": {
+      "title": "2년 들어가 살면",
+      "lines": [
+       "약 {9,100만}"
+      ],
+      "color": "green"
+     },
+     "voice": "아랫집이 2027년 초에 다시 들어가 2년을 더 살고 판다면 어떨까요? 1억 1,800만 원이 9,100만 원으로 내려가요. 2,700만 원을 줄이는 셈입니다. 물론 세입자 계약과 보증금부터 따져 봐야 하고요."
+    },
+    {
+     "kind": "compare",
+     "heading": "10년 보유 · 5년 거주한 집",
+     "left": {
+      "title": "2027년에 팔면",
+      "lines": [
+       "약 {4,400만 원}"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "2029년에 팔면",
+      "lines": [
+       "약 [7,700만 원]"
+      ],
+      "color": "red"
+     },
+     "voice": "딱 중간인 분들도 계시죠. 10년 가지고 5년을 산 집이라면, 2027년에 4,400만 원, 2029년에는 7,700만 원이에요. 절반을 살았어도 시계는 돌아갑니다."
+    },
+    {
+     "kind": "quote",
+     "heading": "집을 비운 기간도 인정돼요",
+     "text": "직장·학교·치료 때문이라면\n{최대 4년}까지 산 것으로 인정\n(1년 이상 살던 집)",
+     "cite": "2028년에 파는 집부터 · 자세한 사유는 시행령",
+     "voice": "직장이나 학교, 병 치료 때문에 집을 비운 분도 계시죠. 1년 이상 살던 집이면, 그 기간을 4년까지 산 것으로 쳐줍니다. 2028년에 파는 집부터니까 서류를 버리지 마세요."
+    },
+    {
+     "kind": "signal",
+     "heading": "그 집에서 얼마나 살았나?",
+     "lamps": [
+      {
+       "color": "green",
+       "text": "10년 이상",
+       "note": "세금 때문에 서두를 이유 없음"
+      },
+      {
+       "color": "red",
+       "text": "12억이 넘는데\n산 기간이 짧다",
+       "note": "오늘 가장 큰 빨간불"
+      }
+     ],
+     "voice": "10년 넘게 사셨다면 초록불. 12억이 넘는데 산 기간이 짧다면 빨간불입니다. 오늘 일곱 개 중에 가장 큰 빨간불이에요."
+    }
+   ]
+  },
+  {
+   "title": "질문 6: 잔금을 언제 받나?",
+   "tag": "질문 6 / 7",
+   "art_title": "질문 6 · [잔금 날짜]",
+   "art_en": "The Closing Date",
+   "source": "출처: 지방세법 제114조, 소득세법 시행령 제162조, 종합부동산세법 제8조",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a fountain pen and a small wooden name stamp resting on a dark desk beside a blank calendar grid, soft lamp light, no writing",
+     "voice": "여섯 번째 질문. 팔기로 하셨다면, 잔금은 언제 받으시나요? 6월 1일 전인가요, 후인가요?"
+    },
+    {
+     "kind": "compare",
+     "heading": "그해 재산세·종부세는 누가?",
+     "left": {
+      "title": "5월 31일 잔금",
+      "lines": [
+       "{사는 사람}이 냄"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "6월 2일 잔금",
+      "lines": [
+       "[내가] 1년 치 냄"
+      ],
+      "color": "red"
+     },
+     "voice": "6월 1일에 집을 가지고 있는 사람이 그해 재산세와 종부세를 냅니다. 5월 31일에 넘기면 사는 분이 내고, 6월 2일에 넘기면 내가 1년 치를 내요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "two korean people sitting across a table in a small office negotiating politely, side view silhouettes, warm light",
+     "voice": "이틀 차이로 1년 치 세금이 왔다 갔다 하는 거예요. 사는 분도 이걸 압니다. 그래서 잔금 날짜는 값을 깎는 것만큼 중요한 협상이에요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a quiet korean city street at night with year-end string lights on bare trees, light snow",
+     "voice": "연말도 똑같습니다. 12월에 계약하고 1월에 잔금을 받으면, 세법에서는 1월에 판 집이에요. 계약한 날이 아니라 잔금 받은 날이 기준이거든요. 잔금보다 등기를 먼저 넘겼다면 등기 접수한 날이고요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean woman in her fifties looking out of an apartment window at the first snow of the year, soft blue light",
+     "voice": "앞에서 본 아랫집이라면, 2027년 12월 31일에 받느냐 이듬해 1월 2일에 받느냐로 2,700만 원 가까이 달라집니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "korean citizens seen from behind waiting in line at a clean public service counter, soft daylight, no signage",
+     "voice": "날짜를 잡을 때 하나 더. 서울 전체와 경기 일부 지역의 아파트는 사고팔기 전에 구청 허가를 받아야 해요. 사는 분은 2년을 직접 살겠다고 약속해야 하고요. 허가 나오는 시간까지 넣고 잔금 날짜를 잡으셔야 합니다."
+    },
+    {
+     "kind": "quote",
+     "heading": "세입자가 살고 있는 집은",
+     "text": "사는 분이 {무주택자}면\n세입자 계약이 끝날 때까지\n입주를 미룰 수 있어요.\n신청은 [2027년 12월 31일]까지",
+     "cite": "2026.10.1 기준 임대 중인 집 · 사는 분은 2026.5.12부터 계속 무주택 (국토교통부)",
+     "voice": "그럼 세입자가 살고 있는 집은 못 팔까요? 팔 수 있습니다. 집 없는 분이 사는 경우에는 세입자 계약이 끝날 때까지 입주를 미뤄 줘요. 다만 이 신청도 2027년 12월 31일까지입니다. 세를 준 집이라면 여기에도 시계가 하나 더 있는 거예요."
+    },
+    {
+     "kind": "compare",
+     "heading": "2027년 종부세에서 빼 주는 금액 (공시가격)",
+     "left": {
+      "title": "직접 살 때",
+      "lines": [
+       "한 사람 명의 {14억}",
+       "부부 공동 합쳐 {18억}"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "안 살 때",
+      "lines": [
+       "한 사람 명의 [12억]",
+       "부부 공동 합쳐 [12억]"
+      ],
+      "color": "red"
+     },
+     "voice": "안 팔고 가지고 있을 때 드는 돈도 봐야죠. 2027년부터 종부세는 한 사람 이름으로 된 한 채에 직접 살면 공시가격 14억까지, 부부 공동명의면 둘이 합쳐 18억까지 빼 줍니다. 안 살면 둘 다 12억이에요. 여기서도 사느냐 안 사느냐입니다."
+    },
+    {
+     "kind": "signal",
+     "heading": "잔금 날짜가 언제인가?",
+     "lamps": [
+      {
+       "color": "green",
+       "text": "여유 있다",
+       "note": "다음 질문으로"
+      },
+      {
+       "color": "red",
+       "text": "6월 초 · 1월 초",
+       "note": "며칠만 당기면 꺼지는 빨간불"
+      }
+     ],
+     "voice": "잔금 날짜가 6월 초나 1월 초에 걸려 있다면 빨간불. 대신 가장 끄기 쉬운 빨간불이에요. 며칠만 당기면 되거든요."
+    }
+   ]
+  },
+  {
+   "title": "질문 7: 팔고 어디로 가나?",
+   "tag": "질문 7 / 7",
+   "art_title": "질문 7 · [다음 집]",
+   "art_en": "Where Next?",
+   "source": "출처: 지방세법 제11조, 공인중개사법 시행규칙 제20조",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a korean couple sitting on the floor of a living room full of moving boxes, looking at each other with uncertain faces, evening light",
+     "voice": "마지막 일곱 번째 질문. 팔고 나서 어디로 가시나요? 이걸 빼고 계산하는 분이 정말 많습니다."
+    },
+    {
+     "kind": "number",
+     "heading": "20억 집을 새로 살 때 취득세",
+     "amount": 6600,
+     "unit": "만 원",
+     "label": "약 3.3% (지방교육세 포함)",
+     "note": "전용면적 85㎡ 이하 · 한 채 기준",
+     "color": "red",
+     "voice": "20억에 팔고, 비슷한 20억짜리 집으로 옮긴다고 해 볼게요. 새 집 취득세가 약 6,600만 원입니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "20억 집 중개보수 (최대 0.7%)",
+     "left": {
+      "title": "팔 때",
+      "lines": [
+       "최대 1,400만 원"
+      ],
+      "color": "navy"
+     },
+     "right": {
+      "title": "살 때",
+      "lines": [
+       "최대 1,400만 원"
+      ],
+      "color": "navy"
+     },
+     "voice": "중개보수도 두 번 내죠. 팔 때 한 번, 살 때 한 번. 20억이면 합쳐서 최대 2,800만 원까지 나올 수 있어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a lone moving truck driving on a wet korean road in heavy rain at night, headlights reflecting on the asphalt",
+     "voice": "더하면 9,400만 원입니다. 집 크기는 그대로인데 1억 가까운 돈이 길에서 사라지는 거예요. 이사비와 수리비는 아직 넣지도 않았습니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "서둘러 팔고 옮기면",
+     "left": {
+      "title": "아끼는 세금",
+      "lines": [
+       "약 {5,000만 원}"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "옮기는 비용",
+      "lines": [
+       "약 [9,400만 원]"
+      ],
+      "color": "red"
+     },
+     "voice": "아까 아랫집이 서둘러서 아끼는 세금이 5천만 원쯤이었죠? 세금 5천만 원 아끼려고 옮기는 데 9,400만 원을 쓰면, 거꾸로 손해예요. 원래 이사할 생각이 있던 분과 세금 때문에 파는 분은 답이 다릅니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean man seen from behind sitting at a bank consultation desk facing a clerk, soft office light, no signage",
+     "voice": "대출도 먼저 보셔야 해요. 지금 대출을 갚고 새로 받으면 예전만큼 안 나올 수 있습니다. 집을 파는 계약보다, 은행에 새 집 한도를 묻는 게 먼저예요."
+    },
+    {
+     "kind": "signal",
+     "heading": "갈 곳과 비용이 정해졌나?",
+     "lamps": [
+      {
+       "color": "green",
+       "text": "정해졌다",
+       "note": "이제 결과를 볼까요"
+      },
+      {
+       "color": "red",
+       "text": "아직이다",
+       "note": "손가락 하나 접으세요"
+      }
+     ],
+     "voice": "갈 곳과 비용이 정해졌으면 초록불, 아직이면 빨간불입니다."
+    }
+   ]
+  },
+  {
+   "title": "결과: 우리 집은 어느 쪽?",
+   "tag": "결과 발표",
+   "art_title": "[우리 집]은 어느 쪽",
+   "art_en": "Which One Is Your Home?",
+   "source": "출처: 소득세법 · 세금만 본 구분이며 집값 전망이 아님",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "close-up of a middle-aged korean person counting with folded fingers of one hand, warm living room background",
+     "voice": "자, 손가락 몇 개 접으셨어요? 그런데 중요한 건 개수가 아니에요. 어느 질문에서 접었느냐입니다. 네 가지로 나눠 드릴게요."
+    },
+    {
+     "kind": "quote",
+     "heading": "시계형 — 2번 · 5번",
+     "text": "해가 바뀔수록 [세금이 늘어나는 집]\n{2027년 안에} 방향 정하기",
+     "cite": "팔거나, 다시 들어가 살거나",
+     "voice": "2번이나 5번에서 접으셨다면 시계형, 시계가 도는 집이에요. 해가 바뀔수록 세금이 늘어납니다. 팔든, 다시 들어가 살든, 2027년 안에 방향을 정하시는 게 좋아요."
+    },
+    {
+     "kind": "quote",
+     "heading": "기다림형 — 4번",
+     "text": "[지금 팔면 손해]인 집\n{2년 채우는 날}을 달력에 적기",
+     "cite": "그 전에는 도장 찍지 않기",
+     "voice": "4번에서 접으셨다면 기다림형, 기다릴수록 좋은 집이에요. 2년을 채우는 날을 달력에 적어 두시고, 그 전에는 도장 찍지 마세요."
+    },
+    {
+     "kind": "quote",
+     "heading": "여유형 — 12억 이하 · 10년 이상 거주",
+     "text": "{세금은 급하지 않은 집}\n주변 말에 서두르지 않기",
+     "cite": "한 채이고 2년 조건을 채운 경우",
+     "voice": "12억이 안 되거나 10년 넘게 산 한 채라면 여유형, 급하지 않은 집입니다. 빨리 팔라는 말을 들어도, 적어도 세금은 그 이유가 아니에요."
+    },
+    {
+     "kind": "quote",
+     "heading": "순서형 — 6번 · 7번",
+     "text": "{순서만 바꾸면} 되는 집\n잔금 날짜와 옮기는 비용부터",
+     "cite": "",
+     "voice": "6번이나 7번에서만 접으셨다면 순서형, 순서만 바꾸면 되는 집이에요. 잔금 날짜와 옮기는 비용부터 다시 맞춰 보세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean woman in her forties standing on the street looking up at a tall apartment building where she used to live, autumn evening",
+     "voice": "연습 삼아 두 집만 같이 볼게요. 먼저 서울에 15억짜리 한 채, 3년을 살다가 세를 주고 이사한 분. 12억이 넘고 산 기간이 짧으니 3번과 5번에서 접으셨겠죠. 시계가 도는 집이에요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a young korean newlywed couple standing on the balcony of a small apartment, the wife holding a tiny baby sock, hopeful morning light",
+     "voice": "이번에는 9억짜리 한 채를 사서 1년 8개월째 살고 있는 신혼부부. 아이가 생겨서 넓은 집으로 가고 싶어요. 4번에서 접으셨으니 넉 달만 기다리면 됩니다. 넉 달 뒤에 잔금을 받는 조건으로 계약하는 방법도 있고요."
+    },
+    {
+     "kind": "checklist",
+     "heading": "여러 개가 겹쳤다면 이 순서로",
+     "items": [
+      {
+       "text": "4번 · 2년 조건",
+       "right": "가장 먼저"
+      },
+      {
+       "text": "2번 · 5번 시계",
+       "right": "그다음"
+      },
+      {
+       "text": "6번 · 7번 날짜와 비용",
+       "right": "마지막"
+      }
+     ],
+     "voice": "여러 개가 겹쳤다면 4번부터 보세요. 2년 조건을 못 채우면 나머지 계산이 다 소용없거든요. 그다음이 2번과 5번, 날짜는 마지막입니다."
+    }
+   ]
+  },
+  {
+   "title": "O·X로 푸는 흔한 착각 4가지",
+   "tag": "O · X 퀴즈",
+   "art_title": "O · X",
+   "art_en": "True or False",
+   "source": "출처: 소득세법 제89조·제105조, 시행령 제163조",
+   "scenes": [
+    {
+     "kind": "quiz",
+     "question": "부부 공동명의면\n24억까지 세금이 없다?",
+     "options": [
+      "O",
+      "X"
+     ],
+     "label": "첫째",
+     "pause": 1.5,
+     "voice": "헷갈리는 네 가지만 오엑스로 풀어 볼게요. 첫째, 부부 공동명의면 12억씩 24억까지 세금이 없다?"
+    },
+    {
+     "kind": "quiz",
+     "question": "부부 공동명의면\n24억까지 세금이 없다?",
+     "options": [
+      "O",
+      "X"
+     ],
+     "answer": 1,
+     "text": "12억은 사람이 아니라 {집 한 채} 기준",
+     "voice": "엑스. 12억은 사람이 아니라 집 한 채 기준이에요."
+    },
+    {
+     "kind": "quiz",
+     "question": "주소만 옮겨 두면\n산 것으로 인정된다?",
+     "options": [
+      "O",
+      "X"
+     ],
+     "label": "둘째",
+     "pause": 1.5,
+     "voice": "둘째, 주소만 옮겨 두면 산 걸로 인정된다?"
+    },
+    {
+     "kind": "quiz",
+     "question": "주소만 옮겨 두면\n산 것으로 인정된다?",
+     "options": [
+      "O",
+      "X"
+     ],
+     "answer": 1,
+     "text": "{실제로 살았는지}를 봅니다",
+     "voice": "엑스. 실제로 살았는지를 봅니다. 나중에 확인되면 덜 낸 세금에 가산세까지 붙어요."
+    },
+    {
+     "kind": "quiz",
+     "question": "집 한 채를 팔았으면\n신고는 안 해도 된다?",
+     "options": [
+      "O",
+      "X"
+     ],
+     "label": "셋째",
+     "pause": 1.5,
+     "voice": "셋째, 집 한 채를 팔았으면 신고는 안 해도 된다?"
+    },
+    {
+     "kind": "quiz",
+     "question": "집 한 채를 팔았으면\n신고는 안 해도 된다?",
+     "options": [
+      "0원이면 O",
+      "12억 넘으면 X"
+     ],
+     "answer": 1,
+     "label": "반만 정답",
+     "text": "판 달의 마지막 날부터 {두 달 안에} 신고",
+     "voice": "반만 맞아요. 세금이 0원인 집은 괜찮지만, 12억을 넘겨 팔았다면 판 달의 마지막 날부터 두 달 안에 신고해야 합니다."
+    },
+    {
+     "kind": "quiz",
+     "question": "집 고친 돈은\n전부 빼 준다?",
+     "options": [
+      "O",
+      "X"
+     ],
+     "label": "마지막",
+     "pause": 1.5,
+     "voice": "마지막, 집 고친 돈은 전부 빼 준다?"
+    },
+    {
+     "kind": "compare",
+     "heading": "집 고친 돈, 빼 줄까?",
+     "left": {
+      "title": "빼 준다",
+      "lines": [
+       "샷시 교체",
+       "베란다 확장",
+       "보일러 교체"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "안 빼 준다",
+      "lines": [
+       "도배",
+       "장판"
+      ],
+      "color": "red"
+     },
+     "voice": "이것도 반만 맞아요. 샷시를 바꾸거나 베란다를 넓힌 돈, 보일러를 새로 바꾼 돈은 빼 줍니다. 그런데 도배와 장판은 안 돼요. 영수증과 이체 내역을 지금부터 모아 두세요."
+    }
+   ]
+  },
+  {
+   "title": "오늘 할 일 3가지",
+   "tag": "도장 찍기 전에",
+   "art_title": "도장 찍기 전에",
+   "art_en": "Before You Sign",
+   "source": "출처: 정부24 · 홈택스",
+   "scenes": [
+    {
+     "kind": "checklist",
+     "heading": "계약하기 전에 할 일",
+     "items": [
+      {
+       "text": "주민등록초본으로 산 기간 세기",
+       "right": "정부24"
+      },
+      {
+       "text": "양도세 모의계산",
+       "right": "홈택스"
+      },
+      {
+       "text": "금액이 크면 세무사 상담",
+       "right": "계약 전"
+      }
+     ],
+     "voice": "오늘 하실 일은 세 가지예요. 주민등록초본을 떼서 그 집에 산 기간을 세어 보세요. 홈택스에서 양도세 모의계산을 해 보시고, 금액이 크면 계약하기 전에 세무사와 상담하세요. 계약한 뒤에는 바꿀 수 있는 게 거의 없습니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "korean apartment buildings at night with many warm glowing windows, calm starry sky, peaceful mood",
+     "voice": "여러분 집은 어느 쪽인가요? 시계형, 기다림형, 여유형, 순서형 중에 하나를 댓글로 남겨 주세요. 무슨 형인지 헷갈리면 몇 번 질문에서 접었는지만 적어 주셔도 돼요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a smiling korean woman in her forties talking on the phone with her parents in a cozy living room, warm light",
+     "voice": "집을 팔까 고민하는 가족이 있다면 이 영상을 보내 주세요. 질문 일곱 개만 같이 풀어 봐도 이야기가 훨씬 쉬워집니다."
+    },
+    {
+     "kind": "title",
+     "title": "도장은 천천히\n{팩트는 먼저}",
+     "sub": "도장찍기전에 · 매주 화 · 금 저녁 6시",
+     "voice": "도장찍기전에는 매주 화요일과 금요일 저녁 6시에 찾아옵니다. 도장은 천천히, 팩트는 먼저."
+    }
+   ]
+  }
+ ]
+}

@@ -51,6 +51,8 @@
 | timeline | `points:[{date, label}]` | `active`, `color` | 날짜 연표 |
 | photo | `caption` | `image_prompt` | 사진(Cloudflare) + 큰 자막. **전체의 1/4 이하** |
 | quote | `text` | `cite`, `heading` | 강조 상자(주의·법령 문구) |
+| signal | `lamps`(1~2개: `color` red/green, `text`, `note`) | `heading` | 신호등 — "우리 집은 어느 쪽?" 판정(12/26) |
+| quiz | `question`, `options`(2~3개) | `pause`(초, 3·2·1 세기), `answer`(정답 번호), `text`, `label` | 퀴즈·정답 공개(12/26) |
 
 단계형 장면(cards·checklist·compare·timeline)은 장면 앞 70% 구간에 하나씩 드러난다. 시각을 직접 정하려면 `reveal_at:[초,…]`, 한 번에 다 보이려면 `reveal:"all"`을 쓴다.
 

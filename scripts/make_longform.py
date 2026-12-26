@@ -26,6 +26,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter  # noqa: E402
 import base64  # noqa: E402
 import urllib.request  # noqa: E402
 import uuid  # noqa: E402
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
 import imagegen_cloudflare as cf  # noqa: E402
 import make_graphic as gfx  # noqa: E402
 import make_short as base  # noqa: E402
@@ -47,7 +48,7 @@ RED = (214, 48, 49)      # 밝은 배경용 경고 […]
 GOLD = gfx.ACCENT
 GREEN = (34, 150, 90)
 COLORS = {"orange": ORANGE, "red": RED, "green": GREEN, "navy": NAVY, "gold": GOLD}
-KINDS = ("art", "title", "cards", "number", "checklist", "compare", "timeline", "photo", "quote")
+KINDS = ("art", "title", "cards", "number", "checklist", "compare", "timeline", "photo", "quote", "signal", "quiz")
 ART_W, ART_H = 1280, 720
 KLEIN = "@cf/black-forest-labs/flux-2-klein-4b"
 ART_STYLE = ("dark cinematic digital illustration, dramatic moody lighting, rich detail, epic composition, "
@@ -301,7 +302,7 @@ def draw_number(sc, ctx, t):
         draw_block(d, sc["label"], gfx.font(48), W - 300, W / 2, y + 300, INK, anchor="c")
     if sc.get("note"):
         nf2 = gfx.font(32, bold=False)
-        d.text((W / 2 - d.textlength(sc["note"], font=nf2) / 2, SUB_TOP - 60), sc["note"], font=nf2, fill=MUTED)
+        d.text((W / 2 - d.textlength(sc["note"], font=nf2) / 2, SUB_TOP - 60), sc["note"], font=nf2, fill=P(MUTED, D_MUTED))
     return im
 
 
@@ -439,12 +440,92 @@ def draw_quote(sc, ctx, t):
     y = draw_block(d, sc["text"], qf, box[2] - box[0] - 160, box[0] + 80, box[1] + 60, INK, gap=18)
     if sc.get("cite"):
         cf_ = gfx.font(32, bold=False)
-        d.text((box[2] - 60 - d.textlength(sc["cite"], font=cf_), box[3] - 80), sc["cite"], font=cf_, fill=MUTED)
+        d.text((box[2] - 60 - d.textlength(sc["cite"], font=cf_), box[3] - 80), sc["cite"], font=cf_, fill=P(MUTED, D_MUTED))
+    return im
+
+
+LAMP = {"red": (255, 72, 72), "green": (52, 214, 124)}
+
+
+def draw_signal(sc, ctx, t, reveal):
+    """12/26 롱폼 23 '우리 집은 어느 쪽?': 신호등 화면. lamps = [{color: red|green, text, note}] 1~2개, 하나씩 켜진다."""
+    im = frame_base(ctx)
+    d = ImageDraw.Draw(im)
+    top = heading(d, sc["heading"]) if sc.get("heading") else 170
+    n = len(sc["lamps"])
+    cw = (W - 160 - 60) / 2
+    x_start = (W - (cw * n + 60 * (n - 1))) / 2
+    bot = SUB_TOP - 30
+    for i, c in enumerate(sc["lamps"]):
+        on, col = i < reveal, LAMP[c["color"]]
+        x0 = x_start + i * (cw + 60)
+        shadow_card(im, (x0, top, x0 + cw, bot), outline=col if on else None, width=6 if on else 0)
+        cx, cy, r = int(x0 + cw / 2), int(top + 170), 104
+        if on:
+            glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            ImageDraw.Draw(glow).ellipse([cx - r - 34, cy - r - 34, cx + r + 34, cy + r + 34], fill=col + (120,))
+            im.paste(Image.alpha_composite(im.convert("RGBA"), glow.filter(ImageFilter.GaussianBlur(30))).convert("RGB"))
+        d = ImageDraw.Draw(im)
+        d.ellipse([cx - r - 12, cy - r - 12, cx + r + 12, cy + r + 12], fill=(8, 11, 20))
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col if on else (44, 52, 74))
+        if on:
+            d.ellipse([cx - r * 0.55, cy - r * 0.68, cx - r * 0.05, cy - r * 0.3], fill=tuple(min(255, v + 70) for v in col))
+            f = fit(d, c["text"].split("\n"), cw - 80, 64, 40)
+            y = draw_block(d, c["text"], f, cw - 80, cx, cy + r + 44, INK, anchor="c", gap=12)
+            if c.get("note"):
+                draw_block(d, c["note"], gfx.font(38, bold=False), cw - 80, cx, y + 14, MUTED, anchor="c", gap=8)
+    return im
+
+
+def draw_quiz(sc, ctx, t, reveal):
+    """12/26: 퀴즈 화면. options 2~3개, "pause"(초) 동안 3·2·1을 세고, "answer"(번호)가 있으면 정답만 밝힌다."""
+    im = frame_base(ctx)
+    d = ImageDraw.Draw(im)
+    ans = sc.get("answer")
+    lf = tfont(46)
+    lab = sc.get("label", "정답" if ans is not None else "퀴즈")
+    lw = d.textlength(lab, font=lf) + 64
+    d.rounded_rectangle([W / 2 - lw / 2, 138, W / 2 + lw / 2, 210], radius=36, fill=LAMP["green"] if ans is not None else YEL)
+    d.text((W / 2 - d.textlength(lab, font=lf) / 2, 148), lab, font=lf, fill=(10, 14, 26))
+    qf = fit(d, sc["question"].split("\n"), W - 220, 78, 50)
+    y = draw_block(d, sc["question"], qf, W - 220, W / 2, 246, INK, anchor="c", gap=14) + 34
+    n, gap = len(sc["options"]), 44
+    ow = min((W - 200 - gap * (n - 1)) / n, 760)
+    x_start = (W - (ow * n + gap * (n - 1))) / 2
+    bot = SUB_TOP - (150 if sc.get("text") or sc.get("pause") else 40)
+    oh = min(bot - y, 300)
+    y += (bot - y - oh) / 2
+    of = fit(d, [ln for o in sc["options"] for ln in o.split("\n")], ow - 60, 130 if max(len(o) for o in sc["options"]) <= 2 else 74, 36)
+    for i, o in enumerate(sc["options"]):
+        x0, right = x_start + i * (ow + gap), ans == i
+        shadow_card(im, (x0, y, x0 + ow, y + oh), outline=LAMP["green"] if right else None, width=8 if right else 0,
+                    fill=(18, 74, 52) if right and DARK else CARD)
+        d = ImageDraw.Draw(im)
+        lines = [ln for part in o.split("\n") for ln in wrap(d, part, of, ow - 50)]
+        ty = y + (oh - len(lines) * (of.size + 12)) / 2 - 6
+        for ln in lines:
+            if ans is not None and not right:
+                d.text((x0 + ow / 2 - d.textlength(plain(ln), font=of) / 2, ty), plain(ln), font=of, fill=(98, 108, 134))
+            else:
+                draw_rich(d, (x0 + ow / 2, ty), ln, of, INK, anchor="c")
+            ty += of.size + 12
+    if sc.get("text"):
+        tf = fit(d, [sc["text"]], W - 220, 56, 36)
+        draw_rich(d, (W / 2, SUB_TOP - 112), sc["text"], tf, INK, anchor="c")
+    elif sc.get("pause") and reveal >= 2:
+        cx, cy, r = W / 2, SUB_TOP - 78, 56
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=YEL)
+        nf, num = tfont(76), str(5 - reveal)
+        d.text((cx, cy), num, font=nf, fill=(10, 14, 26), anchor="mm")
     return im
 
 
 def n_steps(sc):
     k = sc["kind"]
+    if k == "signal":
+        return len(sc["lamps"])
+    if k == "quiz":
+        return 4 if sc.get("pause") else 1
     if k == "cards":
         return len(sc["cards"])
     if k == "checklist":
@@ -472,6 +553,10 @@ def draw(sc, ctx, t, reveal, img_path):
         return draw_timeline(sc, ctx, t, reveal)
     if k == "photo":
         return draw_photo(sc, ctx, t, img_path)
+    if k == "signal":
+        return draw_signal(sc, ctx, t, reveal)
+    if k == "quiz":
+        return draw_quiz(sc, ctx, t, reveal)
     return draw_quote(sc, ctx, t)
 
 
@@ -483,6 +568,9 @@ def run(cmd):
 def reveal_times(sc, dur):
     """단계형 장면(카드·체크리스트 등)은 장면 앞 70% 구간에 고르게 하나씩 드러낸다. "reveal_at"(초 목록)으로 직접 지정 가능."""
     n = n_steps(sc)
+    if sc["kind"] == "quiz" and sc.get("pause"):  # 문제를 다 읽은 뒤 쉬는 동안 3·2·1
+        pz = float(sc["pause"])
+        return [0.0] + [max(dur - pz + pz * i / 3, 0.1) for i in range(3)]
     if sc.get("reveal_at"):
         return [0.0] + [min(float(x), dur - 0.3) for x in sc["reveal_at"]][: n - 1]
     if n <= 1 or sc.get("reveal") == "all":
@@ -497,7 +585,7 @@ def render_scene(work, idx, sc, ctx, img_path, dur):
     if sc.get("reveal") == "all":
         events = [0.0]
     parts = []
-    prev = Image.new("RGB", (W, H), BG if sc["kind"] not in ("title", "photo") else (8, 12, 20))
+    prev = Image.new("RGB", (W, H), P(BG, (8, 12, 20)) if sc["kind"] not in ("title", "photo") else (8, 12, 20))
     sdir = os.path.join(work, f"s{idx:03d}")
     os.makedirs(sdir, exist_ok=True)
     for e_i, e in enumerate(events):
@@ -718,7 +806,7 @@ def write_srt(words, path):
     return len(groups)
 
 
-def mix(voice, sr, scene_starts, chapter_starts, out):
+def mix(voice, sr, scene_starts, chapter_starts, out, ticks=()):
     track = np.zeros(len(voice) + sr)
     track[:len(voice)] += voice
 
@@ -732,6 +820,8 @@ def mix(voice, sr, scene_starts, chapter_starts, out):
         put(v2.whoosh(sr, amp=0.045), max(s - 0.05, 0))
     for s in chapter_starts[1:]:
         put(v2.ding(sr, amp=0.07), s + 0.05)
+    for s in ticks:  # 퀴즈 3·2·1
+        put(v2.ding(sr, amp=0.05), s)
     peak = np.max(np.abs(track))
     if peak > 0.95:
         track *= 0.95 / peak
@@ -1076,7 +1166,8 @@ def validate(meta):
             if not str(sc.get("voice", "")).strip():
                 raise ValueError(f"{where}: voice 누락")
             need = {"art": ["image_prompt"], "title": ["title"], "cards": ["cards"], "number": ["amount"], "checklist": ["items"],
-                    "compare": ["left", "right"], "timeline": ["points"], "photo": ["caption"], "quote": ["text"]}[sc["kind"]]
+                    "compare": ["left", "right"], "timeline": ["points"], "photo": ["caption"], "quote": ["text"], "signal": ["lamps"],
+                    "quiz": ["question", "options"]}[sc["kind"]]
             for k in need:
                 if k not in sc:
                     raise ValueError(f"{where}: {k} 누락")
@@ -1161,6 +1252,7 @@ def main():
     ap.add_argument("--meta", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--fresh-voice", action="store_true")
+    ap.add_argument("--jobs", type=int, default=3, help="동시에 만들 장면 수")
     ap.add_argument("--only-thumb", action="store_true")
     ap.add_argument("--only-srt", action="store_true", help="렌더 없이 저장된 음성 타이밍으로 captions.srt만 만든다")
     ap.add_argument("--only-upload-meta", action="store_true", help="렌더 없이 upload.json·description.txt만 다시 만든다(chapters.txt 필요)")
@@ -1189,7 +1281,7 @@ def main():
 
     # 1) 장별 음성 → 이어 붙이기
     t0 = time.time()
-    voices, all_words, chapter_starts, scene_spans = [], [], [], []
+    voices, all_words, chapter_starts, scene_spans, ticks = [], [], [], [], []
     cursor, sr = 0.0, None
     for ci, ch in enumerate(meta["chapters"]):
         wav, words = chapter_voice(ci, ch, work, rate, args.fresh_voice, meta.get("voice_style", "M3"))
@@ -1200,6 +1292,21 @@ def main():
         counts = [len(s["voice"].strip().split(" ")) for s in ch["scenes"]]
         if sum(counts) != len(words):
             raise RuntimeError(f"chapter {ci} 음성 단어 수 불일치: 대본 {sum(counts)} vs 타이밍 {len(words)}")
+        # 장면별 "pause"(초): 그 장면을 다 읽은 뒤 무음을 넣는다(퀴즈 생각할 시간). 뒤 단어 시각도 같이 민다.
+        w_i, words = 0, [list(w) for w in words]
+        for c, sc_ in zip(counts, ch["scenes"]):
+            w_i += c
+            pz = float(sc_.get("pause", 0))
+            if pz <= 0:
+                continue
+            at = words[w_i][0] if w_i < len(words) else len(y) / sr
+            i_at = min(int(at * sr), len(y))
+            y = np.concatenate([y[:i_at], np.zeros(int(pz * sr), dtype=y.dtype), y[i_at:]])
+            for w in words[w_i:]:
+                w[0] += pz
+                w[1] += pz
+            ticks += [cursor + at + pz * n_ / 3 for n_ in range(3)]
+        words = [tuple(w) for w in words]
         dur = len(y) / sr + CHAPTER_GAP
         chapter_starts.append(cursor)
         idx = 0
@@ -1221,7 +1328,21 @@ def main():
         return
 
     # 2) 장면 렌더
-    clips, report, k, used_imgs = [], [], 0, []
+    # 12/26: 장면끼리는 서로 의존하지 않아 --jobs개씩 동시에 만든다(그림 고르기는 순서대로 먼저 끝낸다). 붙이는 순서는 그대로.
+    jobs, report, k, used_imgs = [], [], 0, []
+
+    def do_art(k, ci, sc, img, s, e, title, en):
+        clip, final = render_art(work, k, sc, img, max(e - s, 0.4), title, en)
+        final.save(os.path.join(frames_dir, f"{k:03d}_art.png"))
+        print(f"scene {k:>3} ch{ci} art       {s:6.1f}-{e:6.1f}s", flush=True)
+        return clip
+
+    def do_scene(k, ci, sc, sctx, img, s, e):
+        clip, final = render_scene(work, k, sc, sctx, img, max(e - s, 0.4))
+        final.save(os.path.join(frames_dir, f"{k:03d}_{sc['kind']}.png"))
+        print(f"scene {k:>3} ch{ci} {sc['kind']:<9} {s:6.1f}-{e:6.1f}s", flush=True)
+        return clip
+
     for ci, ch in enumerate(meta["chapters"]):
         ctx = {"tag": ch.get("tag", ch["title"]), "source": ch.get("source", "")}
         cur_title, cur_en = ch.get("art_title", ""), ch.get("art_en", "")
@@ -1237,22 +1358,18 @@ def main():
                 elif used_imgs:  # 그날 한도(429) 등으로 실패하면 앞에서 쓴 그림을 돌려 쓴다(빈 배경보다 낫다)
                     img = used_imgs[-(1 + k % min(len(used_imgs), 7))]
                     print(f"  앞 그림 재사용: {os.path.basename(img)}", flush=True)
-                clip, final = render_art(work, k, sc, img, max(e - s, 0.4), cur_title, cur_en)
-                final.save(os.path.join(frames_dir, f"{k:03d}_art.png"))
-                clips.append(clip)
+                jobs.append((do_art, (k, ci, sc, img, s, e, cur_title, cur_en)))
                 report.append({"i": k, "chapter": ci, "kind": "art", "start": round(s, 2), "end": round(e, 2), "image": bool(img)})
-                print(f"scene {k:>3} ch{ci} art       {s:6.1f}-{e:6.1f}s", flush=True)
                 k += 1
                 continue
             img = get_image(f"c{ci:02d}s{si:02d}", sc.get("image_prompt"), img_dir) if sc["kind"] == "photo" else None
             sctx = {**ctx, "source": sc.get("source", ctx["source"])}
-            clip, final = render_scene(work, k, sc, sctx, img, max(e - s, 0.4))
-            final.save(os.path.join(frames_dir, f"{k:03d}_{sc['kind']}.png"))
-            clips.append(clip)
+            jobs.append((do_scene, (k, ci, sc, sctx, img, s, e)))
             report.append({"i": k, "chapter": ci, "kind": sc["kind"], "start": round(s, 2), "end": round(e, 2),
                            "image": bool(img) if sc["kind"] == "photo" else None})
-            print(f"scene {k:>3} ch{ci} {sc['kind']:<9} {s:6.1f}-{e:6.1f}s", flush=True)
             k += 1
+    with ThreadPoolExecutor(max(args.jobs, 1)) as ex:
+        clips = list(ex.map(lambda j: j[0](*j[1]), jobs))
 
     lst = os.path.join(work, "concat.txt")
     with open(lst, "w", encoding="utf-8") as f:
@@ -1263,7 +1380,7 @@ def main():
 
     # 3) 소리·자막 합치기
     mixed = os.path.join(work, "mixed.wav")
-    mix(voice, sr, [s for s, _ in scene_spans], chapter_starts, mixed)
+    mix(voice, sr, [s for s, _ in scene_spans], chapter_starts, mixed, ticks)
     ass = os.path.join(work, "subs.ass")
     n_subs = write_subs(all_words, ass)
     ass_esc = ass.replace("\\", "/").replace(":", "\\:")

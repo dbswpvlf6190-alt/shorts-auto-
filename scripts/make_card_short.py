@@ -1,7 +1,8 @@
 """카드형 쇼츠(2026-12-25 사장님 확정 구조): 한 화면이 8초 내내 그대로, 목소리 없이 음악만.
 사용: python scripts/make_card_short.py --meta input/queue/NN_*/meta.json --out-dir <폴더>
 meta["card"] = {"title": ["1줄","2줄 {빨강}"], "rows": [["첫째가 낸 세금","485만 원",false], ["둘째가 낸 세금","0원",true]],
-                "bar": "둘이 달랐던 건 딱 하나", "cta": "그 하나는? 답은 연결된 영상에", "share": "선택: 형제에게 보내 주세요", "notes": ["가정: ...","법 기준"], "photo": "선택(정사각형 사진 경로)"}
+                "bar": "둘이 달랐던 건 딱 하나", "cta": "답은 아래 영상을 누르세요", "share": "선택(사주랩 릴스용): 친구에게 보내 주세요", "notes": ["가정: ...","법 기준"], "photo": "선택(정사각형 사진 경로)"}
+cta에 "아래 영상"이 있으면 유튜브 롱폼 버튼 쪽을 가리키는 빨간 화살표가 마지막 3초에 나온다(12/27 사장님 승인). 사주랩 릴스는 이 말이 없어 화살표도 없다.
 글자가 안전 영역을 넘으면 저장하지 않고 멈춘다. 규칙은 docs/script_template_card.md."""
 import argparse
 import json
@@ -24,6 +25,24 @@ def font(size, weight=900):
     f = ImageFont.truetype(os.path.join(BASE, "assets", "fonts", "NotoSansKR-VF.ttf"), size)
     f.set_variation_by_axes([weight])
     return f
+
+
+def has_arrow(c):
+    return "아래 영상" in c.get("cta", "")
+
+
+def arrow_top(c):  # 화살표가 시작하는 높이. 끝은 언제나 BOTTOM
+    return 1474 if c.get("photo") else 1490 if len(c["rows"]) > 2 else 1390
+
+
+def draw_arrow(c):
+    h = BOTTOM - 12 - arrow_top(c)  # 위아래로 10px 움직일 자리를 남긴다
+    im = Image.new("RGBA", (110, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    head = min(64, h * 6 // 10)
+    d.rectangle((38, 0, 72, h - head), fill=RED)
+    d.polygon([(0, h - head), (110, h - head), (55, h - 1)], fill=RED)
+    return im
 
 
 def draw_card(c, base_dir="."):
@@ -77,14 +96,15 @@ def draw_card(c, base_dir="."):
         text(X + 8, top + 102, c["bar"][0], 56, WHITE, 800)
         text(R - 8, top + 108, c["bar"][1], 88, WHITE, anchor="rs")
     y = top + 160 + (80 if c.get("photo") else 106)
-    text(X, y, c["cta"], 43 if c.get("photo") else 54, INK, 800)
+    tap = has_arrow(c)
+    text(X, y, c["cta"], 43 if c.get("photo") else 54, RED if tap else INK, 900 if tap else 800)
     y += 0 if c.get("photo") else 24
     if c.get("share"):  # 보내기 부탁 한 줄(12/27~ 시험). 자리를 만들려고 맨 아래 채널 이름은 뺀다(유튜브 화면에 이미 나온다)
         y += 46 if c.get("photo") else 50
         text(X, y, c["share"], 38, RED, 800)
-    for n in [*c.get("notes", []), *([] if c.get("share") else ["도장찍기전에"])]:
+    for n in [*c.get("notes", []), *([] if c.get("share") or tap else ["도장찍기전에"])]:
         y += 40 if c.get("photo") else 48
-        text(X, y, n, 25, SUB, 500)
+        text(X + (140 if tap else 0), y, n, 25, SUB, 500)
     return im
 
 
@@ -97,8 +117,19 @@ def main():
         card = json.load(f)["card"]
     os.makedirs(a.out_dir, exist_ok=True)
     png, mp4 = os.path.join(a.out_dir, "screen.png"), os.path.join(a.out_dir, "youtube.mp4")
-    draw_card(card, os.path.dirname(os.path.abspath(a.meta))).save(png)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", "30", "-i", png, "-i", os.path.join(BASE, "assets", "card_music.wav"),
+    im = draw_card(card, os.path.dirname(os.path.abspath(a.meta)))
+    arrow, base = has_arrow(card), png
+    extra, vf = [], []
+    if arrow:
+        base, apng = os.path.join(a.out_dir, "base.png"), os.path.join(a.out_dir, "arrow.png")
+        im.save(base)
+        ar = draw_arrow(card)
+        ar.save(apng)
+        im.paste(ar, (X, arrow_top(card)), ar)
+        extra = ["-loop", "1", "-framerate", "30", "-i", apng]
+        vf = ["-filter_complex", f"[0:v][2:v]overlay=x={X}:y='{arrow_top(card)}+10*sin(2*PI*1.4*t)':enable='gte(t,5)',format=yuv420p[v]", "-map", "[v]", "-map", "1:a"]
+    im.save(png)  # 눈으로 확인하는 화면(화살표까지 나온 마지막 모습)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", "30", "-i", base, "-i", os.path.join(BASE, "assets", "card_music.wav"), *extra, *vf,
                     "-t", "8", "-af", "loudnorm=I=-14:TP=-1.5,afade=t=in:d=0.03,afade=t=out:st=7.9:d=0.1", "-ar", "48000", "-c:v", "libx264",
                     "-preset", "slow", "-tune", "stillimage", "-crf", "12", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", mp4], check=True)
     print(f"완료(미리보기, 업로드 안 함): {mp4}")

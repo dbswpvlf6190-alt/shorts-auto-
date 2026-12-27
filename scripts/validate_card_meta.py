@@ -40,20 +40,24 @@ def check(m):
     bar, cta = c.get("bar") or "", c.get("cta") or ""
     if not isinstance(bar, str) or not bar or units(bar) > 13:
         e.append("card.bar는 짧은 한 문장(13자 안팎)")
-    if not cta or units(cta) > 16.5 or "연결된 영상" not in cta:
-        e.append("card.cta는 '연결된 영상'을 넣은 짧은 한 문장")
-    share = c.get("share")
-    if not isinstance(share, str) or "보내" not in share or units(share) > 20:
-        e.append("card.share 필요: 누구에게 보낼지 짧은 한 문장(예: '형제에게 보내 주세요', 20자 안)")
+    if not cta or units(cta) > 15 or "아래 영상" not in cta:
+        e.append("card.cta는 '아래 영상'을 넣은 짧은 한 문장(예: '답은 아래 영상을 누르세요') — 이 말이 있어야 화살표가 나온다")
+    if c.get("share"):
+        e.append("card.share는 쓰지 않는다 — 부탁은 '아래 영상 누르기' 하나만(12/27)")
+    head = " ".join(t).replace("{", "").replace("}", "")
+    if re.search(r"전에|보세요|하세요|확인|총정리|알아야|꼭 ", head):
+        e.append(f"제목이 안내문 같음: '{head}' — '똑같은데 왜 다르지?'처럼 말이 안 맞아 궁금해지는 상황으로 쓸 것(12/27: 안내문 제목 145는 85%가 바로 넘김)")
+    if len(rows) < 2:
+        e.append("비교할 두 줄이 있어야 궁금해진다(card.rows 2줄 이상)")
     notes = c.get("notes") or []
-    if not 1 <= len(notes) <= 2 or any(units(n) > 33 for n in notes):
-        e.append("card.notes는 1~2줄, 한 줄 33자 안팎(가정·기준)")
+    if not 1 <= len(notes) <= 2 or any(units(n) > 27 for n in notes):
+        e.append("card.notes는 1~2줄, 한 줄 27자 안팎(가정·기준) — 왼쪽에 화살표가 들어간다")
     shown = " ".join([*t, *(" ".join(map(str, r[:2])) for r in rows), str(bar)])
     nums = {re.sub(r"\s", "", x) for x in re.findall(r"\d[\d,.]*[조억천백만]*(?:\s?\d[\d,.]*[억천백만]+)*", shown)} - {"0"}  # "2억 2천만"은 하나로 센다
     if len(nums) > 3 or "%" in shown:
         e.append("큰 글자에 숫자가 너무 많거나 %가 있음")
     ans = str(m.get("answer") or "").strip()
-    if ans and ans in shown + cta + str(share) + str(m.get("youtube_title")) + str(m.get("youtube_description")):
+    if ans and ans in shown + cta + str(m.get("youtube_title")) + str(m.get("youtube_description")):
         e.append("가려야 할 답(answer)이 화면·제목·설명에 나옴")
     d = str(m.get("youtube_description") or "")
     vid = str(m.get("linked_longform") or "")
@@ -75,6 +79,12 @@ def check(m):
                    for ch in json.load(open(p, encoding="utf-8")).get("chapters", []) for s in ch.get("scenes", []))
     if q and q not in text:
         e.append("answer_quote가 연결할 롱폼 대본에 그대로 있지 않음(답이 롱폼에 실제로 있어야 한다)")
+    elif q:
+        pos = text.index(q) / len(text)
+        if pos > 0.5:
+            e.append(f"답이 롱폼의 {pos:.0%} 지점에 나옴 — 눌러도 한참 찾아야 한다. 앞쪽 절반(앞일수록 좋다)에서 답이 나오는 질문을 고를 것")
+        if "바로" in cta and pos > 0.05:
+            e.append(f"답이 {pos:.0%} 지점이라 cta에 '바로'를 쓰면 거짓말이 된다")
     return e
 
 

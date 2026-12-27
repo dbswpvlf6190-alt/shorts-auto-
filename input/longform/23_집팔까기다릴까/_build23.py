@@ -19,6 +19,9 @@ def QZ(q, o, **k): return dict(kind='quiz', question=q, options=o, **k)
 def SPLIT(mark, *scs): return ('split', mark, scs)  # 한 줄을 mark 뒤에서 잘라 여러 장면으로
 
 
+CARD1 = 'checklist notice early, own artwork made by 점검표/_scene.py, do not generate'
+CARD = 'checklist notice, own artwork made by 점검표/_scene.py, do not generate'  # 그림은 _scene.py가 만들어 넣는다(AI로 뽑지 말 것)
+
 CH = [
  dict(title='질문 7개로 우리 집 찾기', tag='집, 지금 팔까 기다릴까', art_title='지금 팔까, [기다릴까]', art_en='Sell Now or Wait?', source='출처: 소득세법(2026.12.22 공포) · 사례 금액은 가정', v=[
   SPLIT('남긴 두 사람.',
@@ -26,11 +29,13 @@ CH = [
         CMP('집 한 채를 팔아 똑같이 2억을 남겼다', ('이 사람', ['세금', '{0원}'], 'green'), ('저 사람', ['세금 약', '[1억 3,000만 원]'], 'red'))),
   CMP('차이는 딱 한 달', ('2년을 채우고 팔면', ['{0원}'], 'green'), ('1년 11개월에 팔면', ['약 [1억 3,000만 원]'], 'red'), note='12억 이하 한 채 가정 · 살 때 규제지역이었다면 2년 거주도 필요 · 지방소득세 포함'),
   A('a middle-aged korean couple seen from behind standing on a small hill at dusk, looking at a large korean apartment complex with warm lit windows', title='지금 팔까, [기다릴까]', en='Sell Now or Wait?'),
-  A('a classic traffic light with exactly three round lamps, red on top glowing brightly, yellow in the middle dark, green at the bottom glowing brightly, standing in the center of the frame at dusk, a korean apartment tower on the left lit in deep red light, another korean apartment tower on the right lit in green light, symmetrical split composition', clip='1_손가락'),
+  SPLIT('필요 없습니다.',
+      A('a classic traffic light with exactly three round lamps, red on top glowing brightly, yellow in the middle dark, green at the bottom glowing brightly, standing in the center of the frame at dusk, a korean apartment tower on the left lit in deep red light, another korean apartment tower on the right lit in green light, symmetrical split composition', clip='1_손가락'),
+        A(CARD1, title='', en='')),
   SPLIT('판 두 집이 있어요.|팔린 두 집이 있어요.',
         CMP('똑같이 20억에 팔린 두 집', ('이 집', ['세금 {?}'], 'navy'), ('저 집', ['세금 {?}'], 'navy')),
         CMP('똑같이 20억에 팔린 두 집', ('이 집', ['세금 약', '{800만 원}'], 'green'), ('저 집', ['세금 약', '[6,400만 원]'], 'red'))),
-  A('two identical dark apartment front doors side by side in a clean modern korean corridor, a soft green glow leaking under the left door and a soft red glow leaking under the right door, symmetrical'),
+  A('two identical dark apartment front doors side by side in a clean modern korean corridor, a soft green glow leaking under the left door and a soft red glow leaking under the right door, symmetrical', title='지금 팔까, [기다릴까]', en='Sell Now or Wait?'),
   QT('오늘 내용의 기준', '2026년 12월 22일 공포된\n{소득세법} 기준이에요.\n집값 전망은 말하지 않습니다.', '사례 금액은 모두 이해를 돕기 위한 가정')]),
  dict(title='질문 1: 우리 집은 몇 채?', tag='질문 1 / 7', art_title='질문 1 · [몇 채]인가', art_en='How Many Homes?', source='출처: 소득세법 제88조·제89조, 시행령 제155조', v=[
   A('a korean three-generation family sitting around a wooden dining table at home counting on their fingers together, warm lamp light'),
@@ -123,9 +128,10 @@ CH = [
         QZ('집 한 채를 팔았으면\n신고는 안 해도 된다?', ['0원이면 O', '12억 넘으면 X'], answer=1, label='반만 정답', text='판 달의 마지막 날부터 {두 달 안에} 신고')),
   SPLIT('전부 빼 준다?', QZ('집 고친 돈은\n전부 빼 준다?', ['O', 'X'], label='마지막', pause=1.5),
         CMP('집 고친 돈, 빼 줄까?', ('빼 준다', ['샷시 교체', '베란다 확장', '보일러 교체'], 'green'), ('안 빼 준다', ['도배', '장판'], 'red')))]),
- dict(title='오늘 할 일 3가지', tag='도장 찍기 전에', art_title='도장 찍기 전에', art_en='Before You Sign', source='출처: 정부24 · 홈택스', v=[
+ dict(title='오늘 할 일 3가지와 무료 점검표', tag='도장 찍기 전에', art_title='도장 찍기 전에', art_en='Before You Sign', source='출처: 정부24 · 홈택스', v=[
   CL('계약하기 전에 할 일', [dict(text='주민등록초본으로 산 기간 세기', right='정부24'), dict(text='양도세 모의계산', right='홈택스'), dict(text='금액이 크면 세무사 상담', right='계약 전')]),
-  A('korean apartment buildings at night with many warm glowing windows, calm starry sky, peaceful mood'),
+  A(CARD, title='', en=''),
+  A('korean apartment buildings at night with many warm glowing windows, calm starry sky, peaceful mood', title='도장 찍기 전에', en='Before You Sign'),
   A('a smiling korean woman in her forties talking on the phone with her parents in a cozy living room, warm light'),
   dict(kind='title', title='도장은 천천히\n{팩트는 먼저}', sub='도장찍기전에 · 매주 화 · 금 저녁 6시')]),
 ]
@@ -144,7 +150,7 @@ for c, vs in zip(CH, VO):
             sc.append(dict(v, voice=line))
     chapters.append({k: x for k, x in c.items() if k != 'v'} | {'scenes': sc})
 
-TH = next(v for v in CH[0]['v'] if isinstance(v, dict) and v.get('clip') == '1_손가락')['image_prompt']  # 사장님 승인(12/26): 좌우로 나뉜 화면 + 가운데 신호등
+TH = next(s for v in CH[0]['v'] if isinstance(v, tuple) for s in v[2] if s.get('clip') == '1_손가락')['image_prompt']  # 사장님 승인(12/26): 좌우로 나뉜 화면 + 가운데 신호등
 notes = open(os.path.join(OUT, 'NOTES.md'), encoding='utf-8').read()
 fc = '2026-12-26 확인. ' + notes[notes.index('## 사실 확인'):notes.index('## 렌더 전')].replace('\n', ' ')
 meta = {'format': 'long', 'rate': '+30%', 'voice_style': 'M1', 'field': 'realestate', 'card_theme': 'dark',
@@ -153,11 +159,12 @@ meta = {'format': 'long', 'rate': '+30%', 'voice_style': 'M1', 'field': 'realest
         'thumbnail_b': {'style': 'v8', 'scene_prompt': next(v for v in CH[0]['v'] if isinstance(v, dict) and 'two identical dark' in v.get('image_prompt', ''))['image_prompt'], 'lines': ['같은 20억 집인데', '세금 [약 8배] 차이?'], 'tag': '지금 팔까 기다릴까'},
         'upload': {
             'title': '1주택 양도세 2027, 지금 팔까 기다릴까? 질문 7개면 우리 집 답 나옵니다',
-            'hook': ('똑같이 20억에 팔린 두 집, 한 집은 세금이 약 800만 원, 한 집은 약 6,400만 원입니다. 차이는 "그 집에 산 기간"이었습니다.\n'
+            'hook': ('✅ 우리 집은 어느 쪽? 질문 7개 무료 점검표(폰에서 바로, 인쇄도 됩니다)\nhttps://dojang-check.pages.dev\n\n'
+                     '똑같이 20억에 팔린 두 집, 한 집은 세금이 약 800만 원, 한 집은 약 6,400만 원입니다. 차이는 "그 집에 산 기간"이었습니다.\n'
                      '질문 7개에 답하면서 우리 집이 세금으로 볼 때 급한 집인지, 기다릴 집인지 직접 확인해 보세요(예시 금액은 가정).'),
             'covers': ['질문 7개로 우리 집 찾기 — 한 달 차이로 0원과 약 1억 3천만 원, 같은 20억 집 세금 약 8배', '질문 1: 우리 식구를 다 합쳐 몇 채?', '질문 2: 다주택 중과 2027·2028·2029, 어느 집부터 팔까',
                        '질문 3: 12억 비과세 — 넘은 만큼만 계산', '질문 4: 2년 보유·2년 거주, "살 때" 규제지역 기준', '질문 5: 산 기간 — 장기보유공제가 2029년엔 거주만',
-                       '질문 6: 잔금 날짜 — 6월 1일·연말·토지거래허가', '질문 7: 옮기는 비용 — 취득세와 중개보수', '결과: 시계형·기다림형·여유형·순서형', 'O·X 흔한 착각 4가지', '오늘 할 일 3가지'],
+                       '질문 6: 잔금 날짜 — 6월 1일·연말·토지거래허가', '질문 7: 옮기는 비용 — 취득세와 중개보수', '결과: 시계형·기다림형·여유형·순서형', 'O·X 흔한 착각 4가지', '오늘 할 일 3가지와 무료 점검표'],
             'as_of': '2026년 12월 26일, 소득세법 제22151호·종합부동산세법 제22153호(2026.12.22 공포)',
             'sources': ['소득세법 제88조·제89조·제95조·제103조·제104조·제105조, 부칙 제1조·제11조·제13조·제14조', '소득세법 시행령 제154조·제155조·제160조·제162조·제163조',
                         '종합부동산세법 제8조 · 지방세법 제11조·제114조 · 공인중개사법 시행규칙 제20조', '국토교통부 토지거래허가구역 실거주 유예 연장(2026.9.17 발표, 10.1 시행)',

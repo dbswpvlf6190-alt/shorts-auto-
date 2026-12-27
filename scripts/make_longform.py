@@ -706,8 +706,9 @@ def art_overlay(sc, title, en):
     """그림 위에 얹는 글자층(RGBA): 오른쪽 위 큰 제목 + 영어 부제, 왼쪽 큰 숫자, 왼쪽 위 로고."""
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rectangle([W * 0.42, 0, W, 230], fill=(0, 0, 0, 120))
-    lay = Image.alpha_composite(lay, sh.filter(ImageFilter.GaussianBlur(60)))
+    if title:  # 제목이 없는 장면은 그림을 어둡게 하지 않는다(12/27)
+        ImageDraw.Draw(sh).rectangle([W * 0.42, 0, W, 230], fill=(0, 0, 0, 120))
+        lay = Image.alpha_composite(lay, sh.filter(ImageFilter.GaussianBlur(60)))
     d = ImageDraw.Draw(lay)
     hi, warn = (255, 200, 60), (255, 84, 84)
     if title:

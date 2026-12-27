@@ -71,6 +71,8 @@ def check(m):
         row = next((x for x in f if vid and f"`{vid}`" in x), "")
     start = re.search(r"\((\d{4}-\d\d-\d\d)부터\)", row)
     today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+    if "점검표" in json.dumps([c, m.get("youtube_title"), d], ensure_ascii=False) and "점검표 있음" not in row:
+        e.append("점검표 이야기는 docs/longform_list.md에 '점검표 있음'이라고 적힌 롱폼에만 쓴다(없는 것을 준다고 하면 거짓말)")
     if "사용 가능" not in row or (start and start.group(1) > today):
         e.append("linked_longform이 docs/longform_list.md에서 지금 '사용 가능'한 롱폼이 아님")
     folder = row.split("|")[1].strip() if row else "없음"

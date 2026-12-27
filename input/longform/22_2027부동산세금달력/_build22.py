@@ -142,7 +142,7 @@ chapters = [
            '이때 가격이 너무 높다고 생각되면 의견을 낼 수 있어요. 부동산 공시가격 알리미 사이트나 구청 민원실에서요. 근처 비슷한 집 거래 가격을 같이 내면 설득력이 있어요.'),
         A(R('a calm korean woman in her fifties at a home desk with a laptop open'),
           '왜 중요하냐면, 공시가격이 기준선을 넘느냐에 따라 종부세를 낼지 말지가 갈리는 집이 있거든요. 기준선 바로 위에 걸친 집이라면 이 기간에 꼭 확인하세요.'),
-        A(R('a quiet korean residential street in winter with a single older person walking a'),
+        A(R('two neat paper envelopes side by side on a desk under a warm desk lamp'),
           '단독주택은 조금 달라요. 구청이 가격을 정하는데, 일정은 아파트와 비슷하게 봄에 열람하고 4월 말에 정해져요. 구청 소식지나 홈페이지 공고를 확인하세요.'),
     ]),
     ch('4월 말: 공시가격 확정', '4월 말', '4월 말: [확정]과 이의신청', 'End of April: Final Prices', SRC_PRICE, [

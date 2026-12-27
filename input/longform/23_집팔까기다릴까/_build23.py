@@ -11,7 +11,7 @@ K = 'korean'
 def A(p, **k): return dict(kind='art', image_prompt=p, **k)
 def QT(h, t, c=''): return dict(kind='quote', heading=h, text=t, cite=c)
 def N(h, amt, unit, label, note, color='gold'): return dict(kind='number', heading=h, amount=amt, unit=unit, label=label, note=note, color=color)
-def CMP(h, l, r): return dict(kind='compare', heading=h, left=dict(title=l[0], lines=l[1], color=l[2]), right=dict(title=r[0], lines=r[1], color=r[2]))
+def CMP(h, l, r, **k): return dict(kind='compare', heading=h, **k, left=dict(title=l[0], lines=l[1], color=l[2]), right=dict(title=r[0], lines=r[1], color=r[2]))
 def TL(h, pts): return dict(kind='timeline', heading=h, points=[dict(date=a, label=b, active=i == len(pts) - 1, color=c) for i, (a, b, c) in enumerate(pts)])
 def CL(h, items): return dict(kind='checklist', heading=h, items=items)
 def SG(h, *l): return dict(kind='signal', heading=h, lamps=[dict(color=c, text=t, note=n) for c, t, n in l])
@@ -21,7 +21,11 @@ def SPLIT(mark, *scs): return ('split', mark, scs)  # 한 줄을 mark 뒤에서 
 
 CH = [
  dict(title='질문 7개로 우리 집 찾기', tag='집, 지금 팔까 기다릴까', art_title='지금 팔까, [기다릴까]', art_en='Sell Now or Wait?', source='출처: 소득세법(2026.12.22 공포) · 사례 금액은 가정', v=[
-  A('a middle-aged korean couple seen from behind standing on a small hill at dusk, looking at a large korean apartment complex with warm lit windows'),
+  SPLIT('남긴 두 사람.',
+        A('a korean woman and a korean man in their fifties standing side by side facing the viewer in front of a korean apartment complex at dusk, the left woman relaxed and smiling in soft green light, the right man shocked with a hand on his forehead in deep red light, symmetrical split composition', title='', en=''),
+        CMP('집 한 채를 팔아 똑같이 2억을 남겼다', ('이 사람', ['세금', '{0원}'], 'green'), ('저 사람', ['세금 약', '[1억 3,000만 원]'], 'red'))),
+  CMP('차이는 딱 한 달', ('2년을 채우고 팔면', ['{0원}'], 'green'), ('1년 11개월에 팔면', ['약 [1억 3,000만 원]'], 'red'), note='12억 이하 한 채 가정 · 살 때 규제지역이었다면 2년 거주도 필요 · 지방소득세 포함'),
+  A('a middle-aged korean couple seen from behind standing on a small hill at dusk, looking at a large korean apartment complex with warm lit windows', title='지금 팔까, [기다릴까]', en='Sell Now or Wait?'),
   A('a classic traffic light with exactly three round lamps, red on top glowing brightly, yellow in the middle dark, green at the bottom glowing brightly, standing in the center of the frame at dusk, a korean apartment tower on the left lit in deep red light, another korean apartment tower on the right lit in green light, symmetrical split composition', clip='1_손가락'),
   SPLIT('판 두 집이 있어요.|팔린 두 집이 있어요.',
         CMP('똑같이 20억에 팔린 두 집', ('이 집', ['세금 {?}'], 'navy'), ('저 집', ['세금 {?}'], 'navy')),
@@ -140,18 +144,18 @@ for c, vs in zip(CH, VO):
             sc.append(dict(v, voice=line))
     chapters.append({k: x for k, x in c.items() if k != 'v'} | {'scenes': sc})
 
-TH = CH[0]['v'][1]['image_prompt']  # 사장님 승인(12/26): 좌우로 나뉜 화면 + 가운데 신호등
+TH = next(v for v in CH[0]['v'] if isinstance(v, dict) and v.get('clip') == '1_손가락')['image_prompt']  # 사장님 승인(12/26): 좌우로 나뉜 화면 + 가운데 신호등
 notes = open(os.path.join(OUT, 'NOTES.md'), encoding='utf-8').read()
 fc = '2026-12-26 확인. ' + notes[notes.index('## 사실 확인'):notes.index('## 렌더 전')].replace('\n', ' ')
 meta = {'format': 'long', 'rate': '+30%', 'voice_style': 'M1', 'field': 'realestate', 'card_theme': 'dark',
         'script_version': 'v10 참여형(질문 7개·신호등·3초 퀴즈) — 12/26 사장님 "시작하자"', 'privacy': 'private', 'fact_check': fc,
         'thumbnail': {'style': 'v8', 'scene_prompt': TH, 'layout': 'split', 'lines': ['지금 팔까?', '기다릴까?'], 'tag': '질문 7개로 확인'},
-        'thumbnail_b': {'style': 'v8', 'scene_prompt': CH[0]['v'][3]['image_prompt'], 'lines': ['같은 20억 집인데', '세금 [약 8배] 차이?'], 'tag': '지금 팔까 기다릴까'},
+        'thumbnail_b': {'style': 'v8', 'scene_prompt': next(v for v in CH[0]['v'] if isinstance(v, dict) and 'two identical dark' in v.get('image_prompt', ''))['image_prompt'], 'lines': ['같은 20억 집인데', '세금 [약 8배] 차이?'], 'tag': '지금 팔까 기다릴까'},
         'upload': {
             'title': '1주택 양도세 2027, 지금 팔까 기다릴까? 질문 7개면 우리 집 답 나옵니다',
             'hook': ('똑같이 20억에 팔린 두 집, 한 집은 세금이 약 800만 원, 한 집은 약 6,400만 원입니다. 차이는 "그 집에 산 기간"이었습니다.\n'
                      '질문 7개에 답하면서 우리 집이 세금으로 볼 때 급한 집인지, 기다릴 집인지 직접 확인해 보세요(예시 금액은 가정).'),
-            'covers': ['질문 7개로 우리 집 찾기 — 같은 20억 집, 세금 약 8배 차이', '질문 1: 우리 식구를 다 합쳐 몇 채?', '질문 2: 다주택 중과 2027·2028·2029, 어느 집부터 팔까',
+            'covers': ['질문 7개로 우리 집 찾기 — 한 달 차이로 0원과 약 1억 3천만 원, 같은 20억 집 세금 약 8배', '질문 1: 우리 식구를 다 합쳐 몇 채?', '질문 2: 다주택 중과 2027·2028·2029, 어느 집부터 팔까',
                        '질문 3: 12억 비과세 — 넘은 만큼만 계산', '질문 4: 2년 보유·2년 거주, "살 때" 규제지역 기준', '질문 5: 산 기간 — 장기보유공제가 2029년엔 거주만',
                        '질문 6: 잔금 날짜 — 6월 1일·연말·토지거래허가', '질문 7: 옮기는 비용 — 취득세와 중개보수', '결과: 시계형·기다림형·여유형·순서형', 'O·X 흔한 착각 4가지', '오늘 할 일 3가지'],
             'as_of': '2026년 12월 26일, 소득세법 제22151호·종합부동산세법 제22153호(2026.12.22 공포)',

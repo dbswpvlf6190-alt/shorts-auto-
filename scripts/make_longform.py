@@ -353,7 +353,7 @@ def draw_compare(sc, ctx, t, reveal):
     cw = (W - 160 - 60) / 2
     lf = gfx.font(58)
     body_h = max(sum(len(wrap(d, ln, lf, cw - 90)) * (lf.size + 10) + 26 for ln in c["lines"]) for c in cols)
-    avail = SUB_TOP - 30 - top
+    avail = SUB_TOP - (90 if sc.get("note") else 30) - top
     bh = min(max(110 + 60 + body_h + 40, 380), avail)
     top = top + (avail - bh) / 2
     for i, c in enumerate(cols):
@@ -370,6 +370,9 @@ def draw_compare(sc, ctx, t, reveal):
         y = top + 110 + (bh - 110 - body_h) / 2
         for ln in c["lines"]:
             y = draw_block(d, ln, lf, cw - 90, x0 + cw / 2, y, INK, anchor="c", gap=10) + 26
+    if sc.get("note"):
+        nf = gfx.font(36, bold=False)
+        ImageDraw.Draw(im).text((W / 2, SUB_TOP - 70), sc["note"], font=nf, fill=P(MUTED, D_MUTED), anchor="ma")
     return im
 
 
@@ -832,24 +835,55 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
 
-def sentence_groups(words, max_chars=34, max_dur=4.5):
+SUB_ALONE = {"한", "두", "세", "네", "이", "그", "저", "안", "못", "더", "또", "내", "우리", "산", "판", "새", "온", "약", "잘", "꼭", "다", "몇", "첫", "이런", "그런", "다른", "빨리", "직접", "가까운", "적어도"}
+SUB_DEPEND = ("것", "분은", "분이", "분도", "더 ", "금액이", "사서 ", "게 ", "거예요", "겁니다", "수 ", "쪽", "때", "때문", "정도", "뒤", "이후", "안에", "안 ", "만큼", "중에", "동안", "보고", "있", "없", "되", "하고", "두시", "주")
+SUB_JOSA = re.compile(r"(에서|으로|까지|부터|에게|보다|은|는|을|를|이|가|에|로|도|만|와|과)$")
+SUB_CLAUSE = re.compile(r"(면|고|는데|은데|인데|지만|아서|어서|려고|해도|아도|어도|니까|다고|라고)$")
+
+
+def break_cost(a, b):
+    """a 단어 뒤에서 자막을 끊을 때의 어색함(0이 가장 자연스럽다). 12/27: "0원, 한 / 사람은"처럼 끊기던 것을 고친다."""
+    if a.endswith(","):
+        return 0
+    if a in SUB_ALONE or (b + " ").startswith(SUB_DEPEND) or re.fullmatch(r"[\d,]+(년|월|일|만|억)?", a):
+        return 60
+    if SUB_CLAUSE.search(a):
+        return 8
+    return 16 if SUB_JOSA.search(a) else 32
+
+
+def split_sentence(sent, max_chars, max_dur):
+    """한 문장을 자막 줄로 나눈다. 글자 수·시간 한도 안에서 어색함과 너무 짧은 줄이 가장 적은 나눔을 고른다."""
+    n = len(sent)
+    best = [(0.0, 0)] + [(float("inf"), 0)] * n
+    for e in range(1, n + 1):
+        for s in range(e - 1, -1, -1):
+            size = len(" ".join(w for _, _, w in sent[s:e]))
+            if e - s > 1 and (size > max_chars or sent[e - 1][1] - sent[s][0] > max_dur):
+                break
+            c = best[s][0] + 12 + (0 if e == n else break_cost(sent[e - 1][2].strip(), sent[e][2].strip()))
+            if n > e - s:
+                c += max(0, 11 - size) * 5
+            if c < best[e][0]:
+                best[e] = (c, s)
+    out, e = [], n
+    while e:
+        s = best[e][1]
+        out.insert(0, sent[s:e])
+        e = s
+    return out
+
+
+def sentence_groups(words, max_chars=34, max_dur=4.8):
     """자막 묶음이 문장 끝(. ? !)을 넘어가지 않게 문장마다 따로 묶는다 — 넘어가면 다음 장면 문장이 앞 화면에 미리 뜬다."""
     groups, sent = [], []
     for w in words:
         sent.append(w)
         if w[2].rstrip().endswith((".", "?", "!")):
-            groups += base.group_words(sent, max_chars, max_dur)
+            groups += split_sentence(sent, max_chars, max_dur)
             sent = []
     if sent:
-        groups += base.group_words(sent, max_chars, max_dur)
-    ln = lambda g: len(" ".join(w for _, _, w in g))
-    for i in range(1, len(groups)):  # 12/26: "볼게요."처럼 짧게 남는 꼬리는 앞줄과 비슷한 길이로 다시 나눈다
-        a, b = list(groups[i - 1]), list(groups[i])
-        if ln(b) >= 9 or a[-1][2].rstrip().endswith((".", "?", "!")):
-            continue
-        while len(a) > 1 and ln(b) + len(a[-1][2]) + 1 <= ln(a):
-            b.insert(0, a.pop())
-        groups[i - 1], groups[i] = a, b
+        groups += split_sentence(sent, max_chars, max_dur)
     return groups
 
 
@@ -1361,6 +1395,7 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--fresh-voice", action="store_true")
     ap.add_argument("--jobs", type=int, default=3, help="동시에 만들 장면 수")
+    ap.add_argument("--reuse-scenes", action="store_true", help="저장된 장면 영상을 쓰고 자막·소리만 다시 입힌다. 화면을 바꾼 장면은 _work/scene_NNN.mp4를 지우면 그것만 새로 만든다")
     ap.add_argument("--only-thumb", action="store_true")
     ap.add_argument("--only-srt", action="store_true", help="렌더 없이 저장된 음성 타이밍으로 captions.srt만 만든다")
     ap.add_argument("--only-upload-meta", action="store_true", help="렌더 없이 upload.json·description.txt만 다시 만든다(chapters.txt 필요)")
@@ -1482,8 +1517,16 @@ def main():
             report.append({"i": k, "chapter": ci, "kind": sc["kind"], "start": round(s, 2), "end": round(e, 2),
                            "image": bool(img) if sc["kind"] == "photo" else None})
             k += 1
+    clips = [os.path.join(work, f"scene_{i:03d}.mp4") for i in range(len(jobs))]
+    todo = list(range(len(jobs)))
+    if args.reuse_scenes:  # 자막·소리만 바꾸거나 몇 장면만 다시 만들 때(12/27): 지운 장면만 새로 만들고, 길이가 대본과 다르면 멈춘다
+        todo = [i for i in todo if not os.path.exists(clips[i])]
+        for c, r in zip(clips, report):
+            if os.path.exists(c) and abs(base.get_duration(c) - (r["end"] - r["start"])) > 0.06:
+                raise RuntimeError(f"저장된 장면이 대본과 다릅니다: {os.path.basename(c)} — --reuse-scenes 없이 다시 렌더하세요")
     with ThreadPoolExecutor(max(args.jobs, 1)) as ex:
-        clips = list(ex.map(lambda j: j[0](*j[1]), jobs))
+        for i, c in zip(todo, ex.map(lambda i: jobs[i][0](*jobs[i][1]), todo)):
+            clips[i] = c
 
     lst = os.path.join(work, "concat.txt")
     with open(lst, "w", encoding="utf-8") as f:

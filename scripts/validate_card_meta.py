@@ -15,7 +15,7 @@ def units(s):
     return sum(0.28 if c == " " else 1.0 if "가" <= c <= "힣" else 0.62 for c in s.replace("{", "").replace("}", ""))
 
 
-def check(m):
+def check(m, folder="."):
     e = []
     if m.get("format") != "card":
         e.append('format은 "card"')
@@ -37,8 +37,22 @@ def check(m):
     for r in rows:
         if len(r) < 2 or 46 * units(r[0]) + big * units(r[1]) > 800:
             e.append(f"비교 줄이 김: {r}")
-    bar, cta = c.get("bar") or "", c.get("cta") or ""
-    if not isinstance(bar, str) or not bar or units(bar) > 13:
+    bar, cta, ev = c.get("bar") or "", c.get("cta") or "", c.get("evidence")
+    if ev:  # 증거형(12/30): 빨간 줄 대신 국가법령정보센터 실제 화면. 답은 반드시 가린다
+        if not os.path.exists(os.path.join(folder, str(ev.get("image")))):
+            e.append("evidence.image 파일이 항목 폴더에 없음(scripts/capture_law.mjs로 찍는다)")
+        for k in ("mask", "mask_label", "underline", "hint", "url", "text"):
+            if not ev.get(k):
+                e.append(f"evidence.{k} 누락")
+        if units(ev.get("hint") or "") > 19:
+            e.append("evidence.hint가 김(19자 안팎)")
+        if "law.go.kr" not in str(ev.get("url")) or "국가법령정보센터 화면(" not in " ".join(c.get("notes") or []):
+            e.append("증거형은 law.go.kr 화면만, notes에 '국가법령정보센터 화면(찍은 날)'을 적는다")
+        if re.sub(r"\s", "", str(m.get("answer"))) not in re.sub(r"\s", "", str(ev.get("text"))):
+            e.append("가린 답(answer)이 찍은 조문 안에 없음")
+        if bar:
+            e.append("증거형에는 card.bar를 넣지 않는다")
+    elif not isinstance(bar, str) or not bar or units(bar) > 13:
         e.append("card.bar는 짧은 한 문장(13자 안팎)")
     if not cta or units(cta) > 15 or "아래 영상" not in cta:
         e.append("card.cta는 '아래 영상'을 넣은 짧은 한 문장(예: '답은 아래 영상을 누르세요') — 이 말이 있어야 화살표가 나온다")
@@ -52,7 +66,7 @@ def check(m):
     notes = c.get("notes") or []
     if not 1 <= len(notes) <= 2 or any(units(n) > 27 for n in notes):
         e.append("card.notes는 1~2줄, 한 줄 27자 안팎(가정·기준) — 왼쪽에 화살표가 들어간다")
-    shown = " ".join([*t, *(" ".join(map(str, r[:2])) for r in rows), str(bar)])
+    shown = " ".join([*t, *(" ".join(map(str, r[:2])) for r in rows), str(bar), str((ev or {}).get("hint") or "")])
     nums = {re.sub(r"\s", "", x) for x in re.findall(r"\d[\d,.]*[조억천백만]*(?:\s?\d[\d,.]*[억천백만]+)*", shown)} - {"0"}  # "2억 2천만"은 하나로 센다
     if len(nums) > 3 or "%" in shown:
         e.append("큰 글자에 숫자가 너무 많거나 %가 있음")
@@ -92,7 +106,7 @@ def check(m):
 
 if __name__ == "__main__":
     with open(sys.argv[1], encoding="utf-8") as fh:
-        errs = check(json.load(fh))
+        errs = check(json.load(fh), os.path.dirname(os.path.abspath(sys.argv[1])))
     for x in errs:
         print("ERROR", x)
     print(f"ERROR {len(errs)}개")

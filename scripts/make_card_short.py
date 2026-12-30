@@ -3,6 +3,8 @@
 meta["card"] = {"title": ["1줄","2줄 {빨강}"], "rows": [["첫째가 낸 세금","485만 원",false], ["둘째가 낸 세금","0원",true]],
                 "bar": "둘이 달랐던 건 딱 하나", "cta": "답은 아래 영상을 누르세요", "share": "선택(사주랩 릴스용): 친구에게 보내 주세요", "notes": ["가정: ...","법 기준"], "photo": "선택(정사각형 사진 경로)"}
 cta에 "아래 영상"이 있으면 유튜브 롱폼 버튼 쪽을 가리키는 빨간 화살표가 마지막 3초에 나온다(12/27 사장님 승인). 사주랩 릴스는 이 말이 없어 화살표도 없다.
+증거형(2026-12-30 사장님 "번갈아 올리자"): card["evidence"] = {"image": "evidence.png", "mask": [[x0,y0,x1,y1],..], "mask_label": ["얼마?"], "underline": [[..],..], "hint": "한 줄 설명"}
+  빨간 줄(bar) 자리에 국가법령정보센터 실제 화면이 들어가고, 답만 빨갛게 가린다. 그림과 좌표는 scripts/capture_law.mjs가 만든다.
 글자가 안전 영역을 넘으면 저장하지 않고 멈춘다. 규칙은 docs/script_template_card.md."""
 import argparse
 import json
@@ -35,8 +37,8 @@ def arrow_top(c):  # 화살표가 시작하는 높이. 끝은 언제나 BOTTOM
     return 1474 if c.get("photo") else 1490 if len(c["rows"]) > 2 else 1390
 
 
-def draw_arrow(c):
-    h = BOTTOM - 12 - arrow_top(c)  # 위아래로 10px 움직일 자리를 남긴다
+def draw_arrow(at):
+    h = BOTTOM - 12 - at  # 위아래로 10px 움직일 자리를 남긴다
     im = Image.new("RGBA", (110, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     head = min(64, h * 6 // 10)
@@ -108,6 +110,56 @@ def draw_card(c, base_dir="."):
     return im
 
 
+def draw_evidence(c, base_dir="."):
+    """증거형 화면. 돌려주는 값: (그림, 화살표 시작 높이, 밑줄 목록[(x, y, 길이)])"""
+    ev = c["evidence"]
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+
+    def text(x, y, s, size, color, weight=900, anchor="ls", right=R):
+        f = font(size, weight)
+        d.text((x, y), s, font=f, fill=color, anchor=anchor)
+        b = d.textbbox((x, y), s, font=f, anchor=anchor)
+        if b[0] < 60 or b[2] > right + 8 or b[3] > BOTTOM:
+            raise ValueError(f"글자가 안전 영역을 넘침: '{s}' {b}")
+        return b
+
+    if len(c["rows"]) != 2:
+        raise ValueError("증거형은 비교 두 줄만(조문 자리가 필요하다)")
+    d.rectangle((X, 166, X + 90, 178), fill=RED)
+    for y, ln in zip((330, 482), c["title"]):
+        text(X, y, ln, 122, INK, right=1010)
+    for y, (label, value, *red) in zip((650, 790), c["rows"]):
+        d.line((X, y - 96, R, y - 96), fill=LINE, width=3)
+        lb = text(X, y - 10, label, 46, INK, 600)
+        vb = text(R, y, value, 82, RED if red and red[0] else INK, anchor="rs")
+        if lb[2] + 24 > vb[0]:
+            raise ValueError(f"글자가 겹침: {label} / {value}")
+    shot = Image.open(os.path.join(base_dir, ev["image"])).convert("RGB")
+    k = (R - X + 20) / shot.width
+    crop = shot.resize((int(shot.width * k), int(shot.height * k)), Image.LANCZOS)
+    top, px = 856, X - 10
+    py, end = top + 82, top + 96 + crop.height
+    d.rounded_rectangle((X - 22, top, R + 22, end), 18, fill=shot.getpixel((2, 2)), outline=INK, width=4)
+    d.rounded_rectangle((X - 22, top, R + 22, top + 70), 18, fill=INK)
+    d.rectangle((X - 22, top + 40, R + 22, top + 70), fill=INK)
+    text(X + 6, top + 50, ev.get("head", "법에 진짜 이렇게 쓰여 있어요"), 40, WHITE, 800)
+    im.paste(crop, (px, py))
+    for b, label in zip(ev["mask"], [*ev["mask_label"], *[""] * len(ev["mask"])]):
+        x0, y0, x1, y1 = px + b[0] * k - 5, py + b[1] * k - 4, px + b[2] * k + 5, py + b[3] * k + 2
+        d.rounded_rectangle((x0, y0, x1, y1), 10, fill=RED)
+        size = 44
+        while label and size > 20 and d.textlength(label, font=font(size)) > x1 - x0 - 12:
+            size -= 2
+        d.text(((x0 + x1) / 2, (y0 + y1) / 2), label, font=font(size), fill=WHITE, anchor="mm")
+    y = end + 84
+    text(X, y, c["cta"], 54, RED)
+    text(X + 140, y + 72, ev["hint"], 36, INK, 700)
+    for i, n in enumerate(c.get("notes", [])):
+        text(X + 140, y + 120 + i * 48, n, 25, SUB, 500)
+    return im, y + 26, [(int(px + b[0] * k), int(py + b[3] * k) - 4, int((b[2] - b[0]) * k)) for b in ev["underline"]]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--meta", required=True)
@@ -117,17 +169,25 @@ def main():
         card = json.load(f)["card"]
     os.makedirs(a.out_dir, exist_ok=True)
     png, mp4 = os.path.join(a.out_dir, "screen.png"), os.path.join(a.out_dir, "youtube.mp4")
-    im = draw_card(card, os.path.dirname(os.path.abspath(a.meta)))
+    folder = os.path.dirname(os.path.abspath(a.meta))
+    lines = []
+    if card.get("evidence"):
+        im, at, lines = draw_evidence(card, folder)
+    else:
+        im, at = draw_card(card, folder), arrow_top(card)
     arrow, base = has_arrow(card), png
     extra, vf = [], []
     if arrow:
         base, apng = os.path.join(a.out_dir, "base.png"), os.path.join(a.out_dir, "arrow.png")
         im.save(base)
-        ar = draw_arrow(card)
+        ar = draw_arrow(at)
         ar.save(apng)
-        im.paste(ar, (X, arrow_top(card)), ar)
+        for x, y, w in lines:
+            ImageDraw.Draw(im).rectangle((x, y, x + w, y + 8), fill=RED)
+        im.paste(ar, (X, at), ar)
+        under = ",".join(f"drawbox=x={x}:y={y}:w={w}:h=9:color=0xD6302A:t=fill:enable='gte(t,1.6)'" for x, y, w in lines) or "null"
         extra = ["-loop", "1", "-framerate", "30", "-i", apng]
-        vf = ["-filter_complex", f"[0:v][2:v]overlay=x={X}:y='{arrow_top(card)}+10*sin(2*PI*1.4*t)':enable='gte(t,5)',format=yuv420p[v]", "-map", "[v]", "-map", "1:a"]
+        vf = ["-filter_complex", f"[0:v]{under}[u];[u][2:v]overlay=x={X}:y='{at}+10*sin(2*PI*1.4*t)':enable='gte(t,5)',format=yuv420p[v]", "-map", "[v]", "-map", "1:a"]
     im.save(png)  # 눈으로 확인하는 화면(화살표까지 나온 마지막 모습)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", "30", "-i", base, "-i", os.path.join(BASE, "assets", "card_music.wav"), *extra, *vf,
                     "-t", "8", "-af", "loudnorm=I=-14:TP=-1.5,afade=t=in:d=0.03,afade=t=out:st=7.9:d=0.1", "-ar", "48000", "-c:v", "libx264",

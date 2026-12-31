@@ -206,8 +206,8 @@ def bed(n, sr, quiet, warm):
 
 def main():
     import make_longform as L
-    ap = argparse.ArgumentParser(); ap.add_argument("--meta", required=True); ap.add_argument("--out-dir", required=True); ap.add_argument("--still", action="store_true"); ap.add_argument("--audio-only", action="store_true"); a = ap.parse_args()
-    T0 = time.time(); m = json.load(open(a.meta, encoding="utf-8")); folder = os.path.dirname(os.path.abspath(a.meta)); out = os.path.abspath(a.out_dir); work = os.path.join(out, "_work"); os.makedirs(work, exist_ok=True); sc = m["scenes"]
+    ap = argparse.ArgumentParser(); ap.add_argument("--meta", required=True); ap.add_argument("--out-dir", required=True); ap.add_argument("--still", action="store_true"); ap.add_argument("--audio-only", action="store_true"); ap.add_argument("--voice", help="목소리만 바꿔 보기(예: M2)"); ap.add_argument("--rate", help="예: +5%%"); a = ap.parse_args()
+    T0 = time.time(); m = json.load(open(a.meta, encoding="utf-8")); m["voice_style"] = a.voice or m["voice_style"]; m["rate"] = a.rate or m["rate"]; L.base.VOICE_STEPS = m.get("voice_steps", 16); folder = os.path.dirname(os.path.abspath(a.meta)); out = os.path.abspath(a.out_dir); work = os.path.join(out, "_work"); os.makedirs(work, exist_ok=True); sc = m["scenes"]
     say = lambda s: " ".join(m["say"].get(w, w) for w in s.split(" ")); cut = [0] + [i + 1 for i, x in enumerate(sc) if x.get("pause")] + [len(sc)]; track, words, t0, quiet = [], [], 0.0, (0, 0)
     for ci in range(len(cut) - 1):
         part = sc[cut[ci]:cut[ci + 1]]; wav, ws = L.chapter_voice(ci, {"scenes": [{"voice": say(x["voice"])} for x in part]}, work, m["rate"], False, m["voice_style"]); v, sr = sf.read(wav, dtype="float32"); v = v.mean(axis=1) if v.ndim > 1 else v; j = 0; loud = np.where(np.abs(v) > 0.012)[0]; v = v[:min(int(loud[-1] + 0.10 * sr), len(v))]  # 끝의 빈 소리 자르기
@@ -233,6 +233,7 @@ def main():
     for i, s in enumerate(shots): print(f"{i:>2} {s['kind']:<6} {s['start']:5.1f}~{s['start'] + s['dur']:5.1f} ({s['dur']:.1f}초) {s.get('src', s.get('side', ''))}")
     print(f"화면까지 {time.time() - T0:.0f}초")
     if a.still: return print("장면 그림만 저장", work)
+    if a.audio_only and not all(map(os.path.exists, clips)): return print(f"소리만 저장(길이 {total:.1f}초)", mixed)
     open(os.path.join(work, "l.txt"), "w", encoding="utf-8").write("".join(f"file '{os.path.basename(c)}'\n" for c in clips)); mp4 = os.path.join(out, "sample_v2.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(work, "l.txt"), "-i", mixed, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", L.level_filter(mixed), "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", mp4], check=True)
     print("완성(업로드 안 함)", mp4, f"{total:.1f}초, 소리 {L.loudness(mp4):.1f} LUFS")

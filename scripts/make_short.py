@@ -23,6 +23,7 @@ SUPERTONIC_PYTHON = os.path.join(SUPERTONIC_DIR, "venv", "Scripts", "python.exe"
 # 교체 확정. "--voice cloned"라는 이름은 meta.json/클라우드 루틴 호환 때문에 그대로 두고 가리키는 파일만 바꿈.
 # 예전 복제 스타일은 assets/cloned_voice_style.json에 남겨둠(되돌리려면 이 경로만 바꾸면 됨).
 CLONED_VOICE_STYLE = os.path.join(BASE_DIR, "assets", "voice_style_M3.json")
+VOICE_STEPS = None  # 목소리를 다듬는 횟수. None이면 narrate.py 기본값(6), 클수록 또렷하고 느리다
 
 
 def fmt_ts(t):
@@ -94,7 +95,7 @@ def tts_cloned_voice(text, work_dir, audio_out, rate="+30%"):
             "--speed", str(rate_to_speed(rate)),
             "--out-audio", audio_out,
             "--out-timing", timing_path,
-        ],
+        ] + (["--total-step", str(VOICE_STEPS)] if VOICE_STEPS else []),
         check=True,
     )
     with open(timing_path, "r", encoding="utf-8") as f:

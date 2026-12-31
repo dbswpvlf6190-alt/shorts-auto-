@@ -802,17 +802,21 @@ def chapter_voice(ci, ch, work, rate, fresh, style="M3"):
     words_p = os.path.join(cdir, "words.json")
     text = " ".join(s["voice"].strip() for s in ch["scenes"])
     text_p = os.path.join(cdir, "source.txt")
-    key = text + "|" + rate + "|" + style
+    key = text + "|" + rate + "|" + style + (f"|{base.VOICE_STEPS}" if base.VOICE_STEPS else "")
     same = os.path.exists(text_p) and open(text_p, encoding="utf-8").read() == key
     if not fresh and same and os.path.exists(wav) and os.path.exists(words_p):
         with open(words_p, encoding="utf-8") as f:
             return wav, [tuple(w) for w in json.load(f)]
-    prev = base.CLONED_VOICE_STYLE
-    base.CLONED_VOICE_STYLE = voice_style_path(style)  # tts_cloned_voice가 이 상수를 읽는다
-    try:
-        words = base.tts_cloned_voice(text, cdir, wav, rate)
-    finally:
-        base.CLONED_VOICE_STYLE = prev
+    if style.startswith("google:"):  # 구글 목소리(12/31). rate는 쓰지 않는다
+        import google_voice
+        words = google_voice.synth(text, style.split(":", 1)[1], wav)
+    else:
+        prev = base.CLONED_VOICE_STYLE
+        base.CLONED_VOICE_STYLE = voice_style_path(style)  # tts_cloned_voice가 이 상수를 읽는다
+        try:
+            words = base.tts_cloned_voice(text, cdir, wav, rate)
+        finally:
+            base.CLONED_VOICE_STYLE = prev
     with open(words_p, "w", encoding="utf-8") as f:
         json.dump(words, f, ensure_ascii=False)
     with open(text_p, "w", encoding="utf-8") as f:

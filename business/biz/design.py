@@ -1,19 +1,20 @@
-"""고급 디자인 시안(2026-12-31, 사장님 확인 전). 원고 글은 한 글자도 바꾸지 않고 모양만 바꾼다. render.py·승인 기록은 건드리지 않는다.
-표지: 실로 다섯 번 묶은 옛 책 + 제목 종이 + 도장. 책마다 색이 다르고, 무료 자료는 밝은 종이색.
-사용: python -X utf8 -m business.biz.design guide-will free-will-checklist   → 비공개 보관함/디자인시안/"""
-import html, re, sys
+"""자료 PDF의 모양(2026-12-31 사장님 확정). 원고 글은 바꾸지 않는다. 만들기는 render.build가 한다.
+표지: 실로 다섯 번 묶은 옛 책 + 제목 종이 + 도장. 주제마다 색이 다르고(COLOR), 무료 자료는 밝은 종이색."""
+import html, re, shutil, tempfile
+from pathlib import Path
 import markdown
 from . import core, render, store
 
 RED, INK, SUB, LINE = "#b2292e", "#1d2636", "#5d6778", "#d5dae2"
 COLOR = {"guide-will": "#1f3560", "guide-inherit": "#1f4a40", "cases-deposit": "#5b2333", "free-will-checklist": "#1f3560", "free-inherit-terms": "#1f4a40", "free-contract-check": "#5b2333"}
+NAVY, NOFONT = "#1f3560", "NOFONT"
 FONT = f"""@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=block');
 @font-face{{font-family:N;src:url({render.FONT});font-weight:100 900}}"""
 e = html.escape
 
 
 def css(p):
-    c, name = COLOR[p["id"]], p["name"]
+    c, name = COLOR.get(p["id"], NAVY), p["name"]
     free = p["tier"] == "무료"
     bg, fg = ("#f1ede3", c) if free else (c, "#fff")
     return FONT + f"""
@@ -47,7 +48,7 @@ figure{{margin:0 0 5mm;break-inside:avoid}}figure svg{{display:block;width:78%;m
 
 
 def cover(p, draft):
-    c, free, n = COLOR[p["id"]], p["tier"] == "무료", len(p["name"])
+    c, free, n = COLOR.get(p["id"], NAVY), p["tier"] == "무료", len(p["name"])
     sp = p["name"].count(" "); size = min(28, round(100 / (n - sp + sp * .34 + n * .03) / .3528, 1))
     s, t = (c, .10) if free else ("#fff", .075)
     y = [22, 60, 98, 136, 174]
@@ -56,12 +57,12 @@ def cover(p, draft):
            f'<rect width="110" height="196" fill="url(#d)"/><g stroke="{RED if free else "#e9e4d6"}" stroke-width=".8" fill="none"><path d="M97 0V196"/>{sew}</g></svg>')
     return (f'<section class="cover" style="margin:0">{svg}<div class="slip"><div class="serif" style="font-size:{size}pt">{e(p["name"])}</div></div><div class="seal"><span>도장<br>찍기<br>전에</span></div>'
             + (f'<div class="draft">초안 · 법률 검수 전<br>판매·배포 금지</div>' if draft else "")
-            + f'<div class="cd">{e(p["description"])}</div><div class="cf">판결문을 원문으로 확인했습니다<br>{store.now()[:10].replace("-", ". ")} 기준 · 법률 자문이 아닙니다</div></section>')
+            + f'<div class="cd">{e(p["description"])}</div><div class="cf">{"판결문을 원문으로 확인했습니다<br>" if p["cases"] else ""}{store.now()[:10].replace("-", ". ")} 기준 · 법률 자문이 아닙니다</div></section>')
 
 
 def will_sheet(p, bad=None, cap=""):
     """유언장 모양 그림. bad: 문제가 된 칸."""
-    c = COLOR[p["id"]]
+    c = COLOR.get(p["id"], NAVY)
     def mark(n, x, y, k):
         on = bad in (None, k); col = RED if bad == k else c
         return f'<circle cx="{x}" cy="{y}" r="3" fill="{col if on else "#aab2bf"}"/><text x="{x}" y="{y + 1.25}" font-size="3.6" font-weight="800" fill="#fff" text-anchor="middle">{n}</text>'
@@ -107,10 +108,12 @@ def shape(h):
 
 # 사건 끝 한두 줄만 다음 쪽으로 넘어가면 그 사건만 조금 촘촘하게(두 단계까지) 맞춘다. 본문 폭 88mm, 높이 164mm.
 FIT = '''<script>onload=()=>{const mm=96/25.4,H=164*mm;document.body.style.width=88*mm+"px";document.querySelectorAll("section:not(.cover):not(.toc):not(.src)").forEach(s=>{for(const t of["t1","t2"]){const h=s.offsetHeight,x=h%H;if(h>H&&x<(s.classList.contains("c")?.36:.15)*H)s.classList.add(t)}
-if(s.offsetHeight>H&&s.classList.contains("t2"))s.classList.remove("t1","t2")});document.body.style.width=""}</script>'''
+if(s.offsetHeight>H&&s.classList.contains("t2"))s.classList.remove("t1","t2")});document.body.style.width=""}
+document.fonts.ready.then(()=>{if(![...document.fonts].some(f=>f.family.includes("Noto Serif KR")&&f.status=="loaded"))document.title="'''+NOFONT+'''"})</script>'''
 
 
 def document(p, draft=True, pages=None):
+    if not draft and core.todos(p): raise ValueError("검수 표시가 남아 있어 완성본을 만들 수 없습니다")
     text = core.TODO.sub(lambda m: f'<div class="todo">검수 필요 · {e(m.group(1))}</div>', core.manuscript(p))
     intro, *secs = re.split(r"^## ", text, flags=re.M)
     md = lambda t: shape(markdown.markdown(t, extensions=["tables", "sane_lists"]))
@@ -134,15 +137,14 @@ def document(p, draft=True, pages=None):
     return f'<!doctype html><html lang="ko"><meta charset="utf-8"><title>{e(p["name"])}</title><style>{css(p)}</style>{cover(p, draft)}{t}{'<div class="intro">' + md(intro) + '</div>' if intro.strip() else ''}{"".join(out)}{src}{FIT}</html>'
 
 
-def build(pid):
+def make(p, draft, out):
+    """차례에 쪽 번호를 넣으려고 두 번 인쇄한다. 다 만들어진 뒤에만 기존 파일과 바꾼다."""
     import pymupdf
-    p = core.product(pid); out = store.private_dir() / "디자인시안" / f"{pid}_새디자인.pdf"
-    render.print_pdf(document(p), out)
-    with pymupdf.open(out) as d:  # 차례에 쪽 번호를 넣으려고 한 번 더 인쇄한다
-        links = [int(l["page"]) + 1 for l in d[1].get_links() if l["kind"] in (pymupdf.LINK_GOTO, pymupdf.LINK_NAMED) and int(l.get("page", -1)) > 0]
-    if links: render.print_pdf(document(p, pages=dict(enumerate(links, 1))), out)
-    return out
-
-
-if __name__ == "__main__":
-    for x in sys.argv[1:]: print(build(x))
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+        tmp = Path(t) / "a.pdf"; render.print_pdf(document(p, draft), tmp)
+        with pymupdf.open(tmp) as d:
+            links = [int(l["page"]) + 1 for l in d[1].get_links() if l["kind"] in (pymupdf.LINK_GOTO, pymupdf.LINK_NAMED) and int(l.get("page", -1)) > 0]
+        if links: render.print_pdf(document(p, draft, dict(enumerate(links, 1))), tmp)
+        with pymupdf.open(tmp) as d:  # 제목 글꼴은 인터넷에서 받는다. 못 받으면 다른 글꼴로 조용히 바뀌므로 멈춘다
+            if d.metadata["title"] == NOFONT: raise RuntimeError("제목 글꼴을 받지 못했습니다. 인터넷 연결을 확인하고 다시 만들어 주세요")
+        out.parent.mkdir(parents=True, exist_ok=True); shutil.move(tmp, out)

@@ -1,8 +1,11 @@
 """사장님이 한 번에 읽는 묶음 PDF. 판매용이 아니다: python -X utf8 -m business.biz.bundle"""
 import html
 import pymupdf
-from . import core, render, store
+from . import core, design, render, store
 
+CSS = design.FONT + """@page{size:110mm 196mm;margin:10mm 10mm}*{box-sizing:border-box}body{margin:0;font:400 10pt/1.5 N,sans-serif;color:#1d2636;word-break:keep-all;-webkit-print-color-adjust:exact}
+h1,h2{font-family:'Noto Serif KR',serif;color:#1f3560;font-weight:700}h1{font-size:18pt;line-height:1.3;margin:2.5mm 0 .5mm}h2{font-size:12pt;margin:2.5mm 0 1mm}p{margin:0 0 1mm}.draft{display:inline-block;background:#b2292e;color:#fff;font-weight:700;font-size:9.4pt;padding:1.2mm 3mm}
+table{border-collapse:collapse;width:100%;font-size:8.6pt;line-height:1.4;margin:0 0 2mm;border-top:.55mm solid #1f3560}th{text-align:left;color:#1f3560;padding:1.4mm;border-bottom:.2mm solid #1f3560}td{border-bottom:.2mm solid #d5dae2;padding:1.1mm 1.4mm;vertical-align:top}td:first-child{font-weight:700}td span{font-weight:400;color:#5d6778}.nb{white-space:nowrap}"""
 SELL_HTML = "input/longform/23_*/점검표/점검표.html"
 
 
@@ -10,9 +13,9 @@ def cover(rows, ideas):
     e = html.escape
     def table(tier):
         return "<table><tr><th>자료</th><th>값</th><th>쪽</th></tr>" + "".join(
-            f'<tr><td style="white-space:normal">{e(n)}<br><span style="font-weight:400;color:#6a7480">{e(s)}</span></td><td class="nb">{e(t)}</td><td>{pg}</td></tr>' for n, t, s, pg in rows if (t == "무료") == tier) + "</table>"
-    return (f'<!doctype html><html lang="ko"><meta charset="utf-8"><title>무료·유료 자료 모음</title><style>{render.CSS}@page:first{{margin:13mm 10mm 14mm}}h2{{font-size:13pt;margin:2mm 0 1mm}}p{{margin-bottom:1mm}}table{{font-size:8.8pt;line-height:1.4;margin:0 0 2mm}}td{{padding:1.2mm 1.4mm}}</style>'
-            f'<div class="draft">사장님 확인용 · 배포 금지</div><h1 style="font-size:18pt;line-height:1.35;margin:0 0 2mm">무료·유료 자료 모음</h1><p>{store.now()[:10]} 기준</p>'
+            f'<tr><td>{e(n)}<br><span>{e(s)}</span></td><td class="nb">{e(t)}</td><td>{pg}</td></tr>' for n, t, s, pg in rows if (t == "무료") == tier) + "</table>"
+    return (f'<!doctype html><html lang="ko"><meta charset="utf-8"><title>무료·유료 자료 모음</title><style>{CSS}</style>'
+            f'<div class="draft">사장님 확인용 · 배포 금지</div><h1>무료·유료 자료 모음</h1><p>{store.now()[:10]} 기준</p>'
             f'<h2>무료</h2>{table(True)}<h2>유료</h2>{table(False)}<p style="font-size:8.8pt;line-height:1.5"><strong>아직 원고가 없는 상품:</strong> {e(", ".join(ideas))}</p></html>')
 
 

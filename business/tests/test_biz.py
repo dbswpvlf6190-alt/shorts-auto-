@@ -3,7 +3,7 @@ import http.client, json, os, re, shutil, tempfile, threading, unittest
 from pathlib import Path
 from unittest import mock
 from urllib.parse import urlencode
-from business.biz import admin, core, money, pages, render, report, shop_export, store
+from business.biz import admin, core, design, money, pages, render, report, shop_export, store
 
 W = "홍길동"
 
@@ -81,7 +81,7 @@ class Gates(Base):
 class Pages(Base):
     def test_law_name_kept_on_one_line_without_swallowing_the_paragraph(self):
         # "<p>민법 제1066조" 전체를 묶어 버려 글자가 잘린 적이 있다(12/31)
-        h = render.body_html(core.product("guide-will"))
+        h = design.document(core.product("guide-will"))
         self.assertIn('<p><span class="nb">민법 제1066조</span>를', h)
     def test_every_required_part(self):
         pages.build(); h = (store.OUT / "site/guide-will/index.html").read_text(encoding="utf-8")
@@ -93,9 +93,9 @@ class Pages(Base):
     def test_foreign_folder_is_kept(self):
         d = store.OUT / "site"; d.mkdir(parents=True); (d / "남의파일.txt").write_text("x"); pages.build(); self.assertTrue((d / "남의파일.txt").exists())
     def test_draft_cover_and_html_is_escaped(self):
-        p = core.product("guide-will"); self.assertIn("검수 전", render.document(p, True)); self.assertNotIn("검수 전", render.document(p, False)); self.assertIn("&lt;script&gt;", pages.page({**p, "name": "<script>"}, False, []))
+        p = core.product("guide-will"); self.assertIn("검수 전", design.document(p, True)); self.assertNotIn("검수 전", design.document(p, False)); self.assertIn("&lt;script&gt;", pages.page({**p, "name": "<script>"}, False, []))
         self.write("[검수필요: 가]")
-        with self.assertRaises(ValueError): render.body_html(p, False)
+        with self.assertRaises(ValueError): design.document(p, False)
 
 
 class Money(Base):

@@ -55,3 +55,9 @@
 - 출처(12/31 확인): https://aistudio.google.com/docs/pricing , https://aistudio.google.com/docs/speech-generation , https://aistudio.google.com/docs/terms
 - **12/31 밤 견본 완성(42.1초, -16.8 LUFS):** 사장님이 AI Studio 약관에 동의하시고 크롬 화면(aistudio.google.com/generate-speech)에서 만들었다. 열쇠 파일 없이 된다: 느낌 칸에 `google_voice.py`의 STYLE 문장, 대본은 `say`를 바꾼 글 그대로 한 번에 넣고 받은 소리를 `google_voice.py --wav … --meta … --out-dir …` → `make_story_v2.py --voice google:Enceladus`. 내려받기는 그때마다 사장님께 여쭙는다. 견본: 데스크톱 `도장찍기전에_견본영상/이야기형_구글2번목소리_123억유언장.mp4`. 목소리는 사장님이 확정. 업로드·예약 허락은 아직 받지 않았다.
 - **2번(암사동)부터 화면 도구를 다시 쓸 수 있다:** `papers`(같은 종이의 다른 상태: `hide` 빨간 빈칸, `seal` 찍힌 도장), shot `box`(종이 위 빨간 네모), `split`(대립하는 두 쪽 그림·이름·주장), `doc_bg`. 예: `input/story/02_암사동/meta.json`. 그림은 `scripts/gen_story_art.py`(두 장씩), 판결문 화면에 떠 있는 단추가 글자를 가리면 `capture_law.mjs`에 `"hideFloat":true`.
+
+## 예약 기록 (사장님 허락 12/31 "쇼츠도 예약해")
+| 번호 | 제목 | 유튜브 ID | 공개(한국 시각) | AI 표시 |
+|---|---|---|---|---|
+| 1 | 123억을 대학에 남긴 유언장, 도장이 없었습니다 | C2xmduNhffk | 2027-01-02(토) 18:00 | 켜짐 |
+| 2 | 도장까지 찍은 유언장, 다섯 글자 때문에 대법원까지 갔습니다 | 7jdzCjVGo0k | 2027-01-04(월) 18:00 | 켜짐 |

@@ -1,0 +1,1396 @@
+{
+ "format": "long",
+ "rate": "+30%",
+ "voice_style": "M1",
+ "field": "realestate",
+ "card_theme": "dark",
+ "script_version": "v10 빈칸 채우기형 — 12/31 사장님 \"대본 이대로 만들고\"",
+ "privacy": "private",
+ "fact_check": "2026-12-31 확인. ## 사실 확인 (12/31, 국가법령정보센터 원문을 직접 읽음) - 2006다25103: 날인 없는 유언장 무효, 이름 자서와 별도로 날인을 요구하는 것은 위헌 아님. 1심(precSeq=70087): 사망 2003-11-05, 은행 대여금고에서 발견, 전 재산 기부, 은행 직원에게 \"자필서명하고 날인\"이라고 적힌 자료를 받은 적 있음. 금액 23.85억+55.73억+43.8억 = 약 123억. - 2012다71688: 작성 2005-11-02, 날짜·주민등록번호·성명·날인 있음, \"암사동에서\"는 주소로 부족 → 원심 파기. - 97다38510: 1989-03-12 작성, 끝에 \"서울에서\", 봉투 뒷면에 집 주소 자필 → 봉투까지 하나의 유서로 보아 유효. 무인(손도장) 유효, 복사본은 자필유언증서 아님, 명백한 오기 정정은 방식 위배라도 유효, 검인은 유효·무효를 정하는 심판이 아님. - 2009다9768: \"2002년 12월\"만 쓰고 날이 없음 → 무효. 인감증명서에 \"02-12-유언서 사실확인용\"이라고 쓴 것으로도 안 됨. - 2024다260146(2026-06-24): 자녀 4명에게 다른 비율, 2019-03-28 8억 원 매매계약, 19일 뒤 사망. 원심(철회)을 파기환송. **1심 결과는 판결문에 없어 \"2심\"만 말한다**(초안의 \"1심과 2심\"은 고침). - 2024다309430(2026-04-02): 폐암 말기, 산소호흡기, 2021-04-23 유언 → 04-26 사망, 변호사 증인이 녹화. 원심 파기환송. 초안의 \"2026년 5월 판결\"은 기사 날짜였고 **선고는 4월 2일**이라 고침. 여기서도 \"2심\"만 말한다. - 민법(시행 2026-03-17): 1066조(다섯 칸, 고칠 때 자서·날인), 1068조(공증: 증인 2인), 1070조(말로 남기는 유언: 증인 2인 이상, 7일), 1072조(받는 사람·배우자·직계혈족은 증인 불가), 1091조(검인, 공정증서 제외), 1004조 5호(유언서 은닉·파기 → 상속 결격), 1108조·1109조, 1112조(자녀·배우자 2분의 1), 1117조(안 날부터 1년). - **2026-03-17 개정 반영**: 유류분은 돈으로 청구(1115조 1항, 시행 이후 상속이 개시된 경우부터 — 부칙 3조). 상속권 상실(1004조의2)은 공정증서 유언으로, 유언이 없으면 공동상속인이 안 날부터 6개월 안에 청구. ",
+ "thumbnail": {
+  "style": "v8",
+  "scene_prompt": "close-up of a hand holding a small round wooden name stamp paused in midair just above a blank sheet of cream paper on a dark wooden desk, red ink pad beside it, dramatic warm lamp light, tense mood",
+  "lines": [
+   "123억 유언장",
+   "빠진 건 {하나}"
+  ],
+  "tag": "실제 대법원 판결",
+  "line2_color": "white"
+ },
+ "thumbnail_b": {
+  "style": "v8",
+  "scene_prompt": "an open metal safe deposit box in a dim bank vault with a single old cream envelope inside, golden light",
+  "lines": [
+   "직접 쓴 유언장인데",
+   "123억이 [무효]?"
+  ],
+  "tag": "실제 대법원 판결"
+ },
+ "upload": {
+  "title": "자필 유언장 효력, 직접 쓴 123억 유언장이 왜 무효? (유언장 쓰는 법·주소·날짜·도장·공증)",
+  "hook": "직접 쓴 123억 원짜리 유언장이 무효가 됐습니다. 빠진 건 도장 하나였습니다.\n실제 대법원 판결을 따라가며 유언장에 꼭 채워야 하는 빈칸 다섯 개를 하나씩 채워 봅니다(상속 금액 예시는 가정).",
+  "covers": [
+   "123억 유언장, 빠진 건 하나",
+   "첫 번째 칸: 도장",
+   "두 번째 칸: 주소",
+   "세 번째 칸: 날짜",
+   "네 번째·다섯 번째 칸: 이름과 내용 전부",
+   "유언장에 적은 집을 팔았다면",
+   "손으로 쓸 수 없을 만큼 아프다면",
+   "유언장을 발견했다면",
+   "완벽하게 써도 남는 두 가지",
+   "우리 집은 손글씨? 공증?",
+   "다섯 칸 정리와 무료 체크리스트"
+  ],
+  "as_of": "2026년 12월 31일, 민법(2026.3.17 시행 법률 제21454호)",
+  "sources": [
+   "대법원 2006다25103(날인 없는 유언장) · 2012다71688(\"암사동에서\") · 2009다9768(날짜) · 97다38510(봉투 주소·손도장·검인)",
+   "대법원 2024다260146(2026.6.24, 유언 뒤 부동산 매매) · 2024다309430(2026.4.2, 말로 남긴 유언)",
+   "민법 제1004조·제1004조의2·제1066조·제1068조·제1070조·제1072조·제1091조·제1109조·제1112조·제1115조·제1117조",
+   "※ 실제 판결을 바탕으로 정리했습니다. 비슷해 보여도 사건마다 결과가 다를 수 있으니, 쓰기 전에 변호사나 공증 사무소에 확인하세요."
+  ],
+  "comment_question": "다섯 칸 중 어느 칸이 제일 걱정되세요? 1 도장 · 2 주소 · 3 날짜 · 4 이름 · 5 내용 전부. 번호로 남겨 주세요.",
+  "hashtags": [
+   "#유언장",
+   "#자필유언장",
+   "#유언장쓰는법",
+   "#유언장효력",
+   "#유언장공증",
+   "#상속",
+   "#유류분",
+   "#상속분쟁",
+   "#5060",
+   "#도장찍기전에"
+  ],
+  "tags": [
+   "유언장",
+   "자필 유언장",
+   "자필 유언장 효력",
+   "유언장 쓰는 법",
+   "유언장 공증",
+   "유언장 주소",
+   "유언장 도장",
+   "유언장 날짜",
+   "유언장 검인",
+   "유류분",
+   "유류분 청구",
+   "상속",
+   "상속 분쟁",
+   "상속권 상실",
+   "유언 공증 증인",
+   "5060",
+   "도장찍기전에"
+  ],
+  "publish_slot": "미정"
+ },
+ "chapters": [
+  {
+   "title": "123억 유언장, 빠진 건 하나",
+   "tag": "유언장 빈칸 5개",
+   "art_title": "",
+   "art_en": "",
+   "source": "출처: 대법원 2006다25103 · 2012다71688 · 97다38510",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "close-up of a hand holding a small round wooden name stamp paused in midair just above a blank sheet of cream paper on a dark wooden desk, red ink pad beside it, dramatic warm lamp light, tense mood",
+     "clip": "3_도장",
+     "voice": "직접 쓴 123억 유언장이 무효가 됐습니다."
+    },
+    {
+     "kind": "form",
+     "heading": "123억 유언장, 빠진 건 [도장]",
+     "rows": [
+      {
+       "v": "없음",
+       "s": "bad"
+      },
+      {
+       "v": "직접 씀"
+      },
+      {
+       "v": "직접 씀"
+      },
+      {
+       "v": "직접 씀"
+      },
+      {
+       "v": "전 재산을 대학에 기부"
+      }
+     ],
+     "now": 0,
+     "voice": "빠진 건 딱 하나. 도장이었어요."
+    },
+    {
+     "kind": "compare",
+     "heading": "무엇이 갈랐을까?",
+     "left": {
+      "title": "도장까지 찍었는데",
+      "lines": [
+       "[무효]"
+      ],
+      "color": "red"
+     },
+     "right": {
+      "title": "주소가 빠진 줄 알았는데",
+      "lines": [
+       "봉투 하나로",
+       "{유효}"
+      ],
+      "color": "green"
+     },
+     "voice": "그런데 도장까지 찍고도 무효가 된 유언장이 있습니다. 반대로, 주소가 빠진 줄 알았는데 봉투 하나로 살아난 유언장도 있고요."
+    },
+    {
+     "kind": "form",
+     "heading": "유언장 [빈칸 다섯 개]",
+     "rows": [
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      }
+     ],
+     "voice": "무엇이 갈랐을까요? 빈칸 다섯 개를 같이 채워 보시죠."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "will checklist notice early, own artwork made by _scene24.py, do not generate",
+     "voice": "영상 끝까지 보시면, 집에 있는 유언장과 맞춰 볼 무료 체크리스트도 받으실 수 있어요.",
+     "title": "",
+     "en": ""
+    }
+   ]
+  },
+  {
+   "title": "첫 번째 칸: 도장",
+   "tag": "빈칸 1 / 5",
+   "art_title": "첫 번째 칸 · [도장]",
+   "art_en": "Blank No. 1",
+   "source": "출처: 대법원 2006다25103, 1심 판결문 · 97다38510",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "an empty old armchair beside a tall window in a quiet study at dusk, a hat resting on the seat, solemn mood",
+     "voice": "2003년, 평생 사회사업을 해 온 한 분이 세상을 떠났습니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an open metal safe deposit box in a dim bank vault with a single old cream envelope inside, golden light",
+     "voice": "은행 금고에서 종이 한 장이 나왔어요."
+    },
+    {
+     "kind": "form",
+     "heading": "은행 금고에서 나온 종이",
+     "rows": [
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "직접 씀"
+      },
+      {
+       "v": "직접 씀"
+      },
+      {
+       "v": "직접 씀"
+      },
+      {
+       "v": "전 재산을 대학에 기부"
+      }
+     ],
+     "voice": "전 재산을 대학에 기부한다. 본인이 직접 쓴 글씨였습니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "silhouettes of several korean family members in black suits seen from behind standing in front of a bank counter, tense mood",
+     "voice": "그런데 유족이 은행에 예금을 달라고 소송을 냅니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "123억을 두고",
+     "left": {
+      "title": "유족",
+      "lines": [
+       "\"도장이 없으니",
+       "[무효]다\""
+      ],
+      "color": "red"
+     },
+     "right": {
+      "title": "대학",
+      "lines": [
+       "\"본인 뜻이니",
+       "{유효}하다\""
+      ],
+      "color": "green"
+     },
+     "voice": "유언장에 도장이 없으니 효력이 없다는 거였죠. 대학도 재판에 들어왔습니다."
+    },
+    {
+     "kind": "quiz",
+     "question": "내가 판사라면?",
+     "options": [
+      "본인 뜻이 분명하다\n유효",
+      "도장이 없다\n무효"
+     ],
+     "pause": 3,
+     "voice": "여러분이 판사라면 어떻게 하시겠어요? 본인 뜻은 분명해 보입니다. 빠진 건 도장뿐이고요. 3초 드릴게요."
+    },
+    {
+     "kind": "quiz",
+     "question": "대법원의 답은?",
+     "options": [
+      "본인 뜻이 분명하다\n유효",
+      "도장이 없다\n무효"
+     ],
+     "answer": 1,
+     "voice": "대법원의 답은 무효였습니다."
+    },
+    {
+     "kind": "quote",
+     "heading": "판결문에 적힌 말",
+     "text": "\"유언자의 진정한 의사에 합치하더라도\n[무효]라고 하지 않을 수 없다\"",
+     "cite": "대법원 2006다25103",
+     "voice": "진짜 본인 뜻과 맞더라도, 법이 정한 방식에 어긋나면 효력이 없다는 겁니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an empty wooden chair in front of a large window with soft white curtains, morning light, absence, quiet mood",
+     "voice": "차갑게 들리시죠. 이유가 있어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "korean hands carefully opening a sealed cream envelope with a paper knife on a dark table, warm lamp light",
+     "voice": "유언장은 쓴 사람이 떠난 뒤에 열립니다. 이게 진짜 뜻이냐고 물어볼 수가 없잖아요."
+    },
+    {
+     "kind": "form",
+     "heading": "법은 [칸이 채워졌는지]를 본다",
+     "rows": [
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      }
+     ],
+     "voice": "그래서 법은 정해진 칸이 채워졌는지를 봅니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an elderly korean man in a suit talking kindly across a desk with a korean bank employee, seen from the side, warm afternoon light",
+     "voice": "더 안타까운 게 있어요. 이분은 친하게 지내던 은행 직원에게서 유언 쓰는 법을 정리한 자료를 받은 적이 있습니다."
+    },
+    {
+     "kind": "quote",
+     "heading": "은행에서 받은 자료에 이미",
+     "text": "\"… 성명을 자필서명하고\n이것에 {날인}하는 것에 의해 성립\"",
+     "cite": "1심 판결문에 적힌 자료 내용 중",
+     "voice": "거기에 이미 적혀 있었어요. 도장을 찍어야 한다고요."
+    },
+    {
+     "kind": "compare",
+     "heading": "둘 다 있어야 한다",
+     "left": {
+      "title": "이름",
+      "lines": [
+       "{직접 쓰기}"
+      ],
+      "color": "navy"
+     },
+     "right": {
+      "title": "도장",
+      "lines": [
+       "{따로 찍기}",
+       "손도장도 인정"
+      ],
+      "color": "green"
+     },
+     "voice": "이름을 직접 쓴 것과 도장은 별개예요. 도장이 없으면 손도장도 됩니다. 대법원이 인정한 적이 있어요."
+    },
+    {
+     "kind": "form",
+     "heading": "첫 번째 칸, {도장}",
+     "rows": [
+      {
+       "seal": true,
+       "v": ""
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      }
+     ],
+     "now": 0,
+     "voice": "첫 번째 칸, 도장. 채웠습니다."
+    }
+   ]
+  },
+  {
+   "title": "두 번째 칸: 주소",
+   "tag": "빈칸 2 / 5",
+   "art_title": "두 번째 칸 · [주소]",
+   "art_en": "Blank No. 2",
+   "source": "출처: 대법원 2012다71688 · 97다38510",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "an elderly korean hand writing with a fountain pen on cream paper at night under a desk lamp, shallow focus, the paper surface blurred without readable letters",
+     "voice": "이번에는 도장을 찍은 분입니다. 2005년 11월에 썼어요."
+    },
+    {
+     "kind": "quote",
+     "heading": "유언장에 적힌 말",
+     "text": "\"모든 재산을 아들에게 물려준다\"\n\"자녀 간에 {불협화음}을 없애기 위하여\"",
+     "cite": "대법원 2012다71688 판결문 중",
+     "voice": "모든 재산을 아들에게 물려준다. 자녀 사이의 불협화음을 없애려고 남긴다는 말까지 적었습니다."
+    },
+    {
+     "kind": "form",
+     "heading": "거의 다 채운 유언장",
+     "rows": [
+      {
+       "seal": true,
+       "v": ""
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "2005년 11월 2일"
+      },
+      {
+       "v": "○ ○ ○"
+      },
+      {
+       "v": "모든 재산을 아들에게"
+      }
+     ],
+     "voice": "날짜도, 이름도, 도장도, 주민등록번호까지 있었어요. 그런데 날짜 옆에 적힌 말이 문제였습니다."
+    },
+    {
+     "kind": "form",
+     "heading": "주소 칸에 적힌 [다섯 글자]",
+     "rows": [
+      {
+       "seal": true,
+       "v": ""
+      },
+      {
+       "v": "암사동에서",
+       "s": "bad"
+      },
+      {
+       "v": "2005년 11월 2일"
+      },
+      {
+       "v": "○ ○ ○"
+      },
+      {
+       "v": "모든 재산을 아들에게"
+      }
+     ],
+     "now": 1,
+     "voice": "암사동에서. 이 다섯 글자예요."
+    },
+    {
+     "kind": "compare",
+     "heading": "같은 유언장, 다른 답",
+     "left": {
+      "title": "2심",
+      "lines": [
+       "{유효}"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "대법원",
+      "lines": [
+       "[무효]"
+      ],
+      "color": "red"
+     },
+     "voice": "2심은 유효하다고 봤습니다. 그런데 대법원이 뒤집어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "aerial view of a dense hillside korean neighborhood with hundreds of similar low-rise houses at dusk, warm window lights",
+     "voice": "실제로 그 동네에 살았다고 해도, 동네 이름만으로는 다른 집과 구별이 안 된다."
+    },
+    {
+     "kind": "quote",
+     "heading": "판결문에 적힌 기준",
+     "text": "주소는 \"{다른 장소와 구별되는 정도}의\n표시를 갖추어야 한다\"",
+     "cite": "대법원 2012다71688",
+     "voice": "그러니 주소를 안 쓴 것과 같다는 겁니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "an old korean desk from the late 1980s with a brown envelope, an ink brush and a small desk clock without numerals, nostalgic warm light",
+     "voice": "그럼 이건 어떨까요? 1989년에 쓴 다른 유언장입니다."
+    },
+    {
+     "kind": "quiz",
+     "question": "\"서울에서\"라고만 적은 유언장",
+     "options": [
+      "유효",
+      "무효"
+     ],
+     "pause": 3,
+     "voice": "여기에는 날짜 다음 줄에, 서울에서, 라고만 적혀 있었어요. 암사동보다 더 넓죠. 유효일까요, 무효일까요? 3초 드릴게요."
+    },
+    {
+     "kind": "quiz",
+     "question": "\"서울에서\"라고만 적은 유언장",
+     "options": [
+      "유효",
+      "무효"
+     ],
+     "answer": 0,
+     "text": "{봉투}가 살렸습니다",
+     "voice": "답은 유효입니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a hand holding a pen over the back of a plain blank cream envelope on a wooden desk, warm light, no writing",
+     "clip": "5_봉투",
+     "voice": "이분은 유언장을 봉투에 넣고, 봉투 뒷면에 집 주소를 직접 썼어요."
+    },
+    {
+     "kind": "compare",
+     "heading": "법원은 하나로 봤다",
+     "left": {
+      "title": "종이",
+      "lines": [
+       "내용 · 날짜 · 이름",
+       "손도장"
+      ],
+      "color": "navy"
+     },
+     "right": {
+      "title": "봉투",
+      "lines": [
+       "직접 쓴",
+       "{집 주소}"
+      ],
+      "color": "green"
+     },
+     "voice": "법원은 봉투까지 합쳐서 하나의 유언장으로 봤습니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "비슷한데 결과는 반대",
+     "left": {
+      "title": "\"암사동에서\"",
+      "lines": [
+       "[무효]"
+      ],
+      "color": "red"
+     },
+     "right": {
+      "title": "\"서울에서\" + 봉투 주소",
+      "lines": [
+       "{유효}"
+      ],
+      "color": "green"
+     },
+     "voice": "똑같이 주소가 허술해 보였는데 결과는 반대였어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a long empty courthouse corridor with wooden benches and tall windows, cool light, waiting mood",
+     "voice": "그렇다고 봉투를 믿지는 마세요. 재판까지 가서야 인정받은 거니까요."
+    },
+    {
+     "kind": "form",
+     "heading": "두 번째 칸, {주소}",
+     "rows": [
+      {
+       "seal": true,
+       "v": ""
+      },
+      {
+       "v": "○○동 12-3, 101동 502호"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      }
+     ],
+     "now": 1,
+     "voice": "종이 안에, 번지와 호수까지 쓰는 게 제일 안전합니다. 두 번째 칸, 주소."
+    }
+   ]
+  },
+  {
+   "title": "세 번째 칸: 날짜",
+   "tag": "빈칸 3 / 5",
+   "art_title": "세 번째 칸 · [날짜]",
+   "art_en": "Blank No. 3",
+   "source": "출처: 대법원 2009다9768 · 민법 제1109조",
+   "scenes": [
+    {
+     "kind": "quiz",
+     "question": "\"2002년 12월\"\n이 날짜, 괜찮을까?",
+     "options": [
+      "괜찮다",
+      "안 된다"
+     ],
+     "pause": 3,
+     "voice": "세 번째는 날짜입니다. 이번 유언장에는 2002년 12월이라고 적혀 있었어요. 연도도 있고 달도 있습니다. 괜찮을까요?"
+    },
+    {
+     "kind": "form",
+     "heading": "[며칠]인지가 없다",
+     "rows": [
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "2002년 12월",
+       "s": "bad"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      }
+     ],
+     "now": 2,
+     "voice": "무효였습니다. 며칠인지가 없으니까요."
+    },
+    {
+     "kind": "quote",
+     "heading": "판결문에 적힌 말",
+     "text": "\"연·월만 기재하고 일의 기재가 없는\n자필유언증서는 … [효력이 없다]\"",
+     "cite": "대법원 2009다9768",
+     "voice": "나중에 인감증명서를 붙이고 유언서 확인용이라고 직접 써 뒀는데, 그것도 소용없었어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "two folded blank cream papers lying side by side on a dark desk, one old and yellowed, one new and white, dramatic side light",
+     "voice": "왜 하루까지 따질까요?"
+    },
+    {
+     "kind": "compare",
+     "heading": "유언장이 두 장이라면",
+     "left": {
+      "title": "먼저 쓴 것",
+      "lines": [
+       "부딪히는 부분은",
+       "[힘을 잃음]"
+      ],
+      "color": "red"
+     },
+     "right": {
+      "title": "나중에 쓴 것",
+      "lines": [
+       "{이쪽을 따름}"
+      ],
+      "color": "green"
+     },
+     "voice": "유언장이 두 장 나와서 내용이 부딪히면, 나중에 쓴 쪽을 따르거든요. 날짜가 없으면 어느 쪽이 나중인지 알 수가 없습니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "close-up of a hand writing with a black pen on a blank sheet of paper on a wooden desk, warm daylight, letters not visible",
+     "clip": "4_날짜쓰기",
+     "voice": "그러니 몇 년 몇 월 며칠. 끝까지 쓰세요."
+    },
+    {
+     "kind": "form",
+     "heading": "세 번째 칸, {날짜}",
+     "rows": [
+      {
+       "seal": true,
+       "v": ""
+      },
+      {
+       "v": "○○동 12-3, 101동 502호"
+      },
+      {
+       "v": "2027년 1월 3일"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      },
+      {
+       "v": "",
+       "s": "empty"
+      }
+     ],
+     "now": 2,
+     "voice": "세 번째 칸, 날짜."
+    }
+   ]
+  },
+  {
+   "title": "네 번째·다섯 번째 칸: 이름과 내용 전부",
+   "tag": "빈칸 4 · 5 / 5",
+   "art_title": "이름 · [내용 전부]",
+   "art_en": "Blanks No. 4 and 5",
+   "source": "출처: 민법 제1066조 · 대법원 97다38510",
+   "scenes": [
+    {
+     "kind": "form",
+     "heading": "네 번째 {이름}, 다섯 번째 {내용 전부}",
+     "rows": [
+      {
+       "seal": true,
+       "v": ""
+      },
+      {
+       "v": "○○동 12-3, 101동 502호"
+      },
+      {
+       "v": "2027년 1월 3일"
+      },
+      {
+       "v": "○ ○ ○"
+      },
+      {
+       "v": "모든 재산을 …에게 준다"
+      }
+     ],
+     "now": [
+      3,
+      4
+     ],
+     "voice": "네 번째는 이름, 다섯 번째는 내용 전부입니다. 둘 다 직접 손으로 써야 해요."
+    },
+    {
+     "kind": "compare",
+     "heading": "이 유언장으로 인정될까?",
+     "left": {
+      "title": "컴퓨터로 치고 이름만 씀",
+      "lines": [
+       "[안 됨]"
+      ],
+      "color": "red"
+     },
+     "right": {
+      "title": "복사한 종이",
+      "lines": [
+       "[안 됨]"
+      ],
+      "color": "red"
+     },
+     "voice": "컴퓨터로 치고 이름만 쓰는 건 안 됩니다. 복사한 종이도 이 유언장으로는 인정되지 않아요."
+    },
+    {
+     "kind": "quiz",
+     "question": "다 쓰고 금액을 고쳤다\n두 줄 긋고 새로 쓰면 끝?",
+     "options": [
+      "이대로 끝",
+      "더 할 일이 있다"
+     ],
+     "pause": 3,
+     "voice": "퀴즈 하나 더요. 다 써 놓고 금액 하나를 고쳤습니다. 두 줄을 긋고 새 숫자를 썼어요. 이대로 두면 될까요?"
+    },
+    {
+     "kind": "quote",
+     "heading": "고칠 때도 똑같이",
+     "text": "글자를 넣거나 지우거나 바꿀 때도\n\"유언자가 이를 {자서하고 날인}하여야 한다\"",
+     "cite": "민법 제1066조 제2항",
+     "voice": "고친 자리에도 직접 쓰고 도장을 찍어야 합니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "무엇을 고쳤나?",
+     "left": {
+      "title": "뻔한 오타",
+      "lines": [
+       "법원이",
+       "봐준 적 있음"
+      ],
+      "color": "navy"
+     },
+     "right": {
+      "title": "금액 · 받는 사람",
+      "lines": [
+       "{새 종이에}",
+       "{처음부터}"
+      ],
+      "color": "green"
+     },
+     "voice": "누가 봐도 뻔한 오타를 바로잡은 정도는 법원이 봐준 적이 있어요. 하지만 금액이나 받는 사람을 바꾸는 거라면, 새 종이에 처음부터 다시 쓰시는 게 낫습니다."
+    },
+    {
+     "kind": "form",
+     "heading": "빈칸 다섯 개 {완성}",
+     "rows": [
+      {
+       "seal": true,
+       "v": ""
+      },
+      {
+       "v": "○○동 12-3, 101동 502호"
+      },
+      {
+       "v": "2027년 1월 3일"
+      },
+      {
+       "v": "○ ○ ○"
+      },
+      {
+       "v": "모든 재산을 …에게 준다"
+      }
+     ],
+     "voice": "자, 다섯 칸이 다 찼습니다. 내용, 날짜, 주소, 이름, 도장. 지금 화면을 한 장 찍어 두셔도 좋아요."
+    }
+   ]
+  },
+  {
+   "title": "유언장에 적은 집을 팔았다면",
+   "tag": "다 채운 뒤에 생기는 일",
+   "art_title": "그 집을 [팔았다면]",
+   "art_en": "What If the House Is Sold?",
+   "source": "출처: 대법원 2024다260146 (2026.6.24)",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "an old korean redevelopment neighborhood alley with low brick houses and tall new apartment towers rising behind, golden evening light",
+     "voice": "그런데 다 채우고도 재판까지 간 집이 있습니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "자녀 네 명에게 [서로 다른] 비율로",
+     "note": "판결문의 1.75/5 · 1.75/5 · 0.95/5 · 0.55/5를 %로 바꾼 값",
+     "left": {
+      "title": "두 명",
+      "lines": [
+       "각각 {35%}"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "다른 두 명",
+      "lines": [
+       "19%",
+       "11%"
+      ],
+      "color": "navy"
+     },
+     "voice": "한 분이 땅과 집을 자녀 네 명에게 서로 다른 비율로 나눠 준다고 썼어요."
+    },
+    {
+     "kind": "timeline",
+     "heading": "그 뒤에 생긴 일",
+     "points": [
+      {
+       "date": "2016년 11월",
+       "label": "유언장을 씀",
+       "active": false,
+       "color": "navy"
+      },
+      {
+       "date": "2019년 3월",
+       "label": "8억 원에\n팔기로 계약",
+       "active": false,
+       "color": "gold"
+      },
+      {
+       "date": "19일 뒤",
+       "label": "세상을 떠남",
+       "active": true,
+       "color": "red"
+      }
+     ],
+     "voice": "그러고는 몇 년 뒤, 그 부동산을 8억 원에 팔기로 계약하고 19일 만에 세상을 떠났습니다."
+    },
+    {
+     "kind": "quiz",
+     "question": "적어 둔 집을 팔았다\n유언도 없던 일이 될까?",
+     "options": [
+      "없던 일이 된다",
+      "꼭 그렇지는 않다"
+     ],
+     "pause": 3,
+     "voice": "유언장에 적힌 집을 팔았습니다. 그럼 유언도 없던 일이 될까요?"
+    },
+    {
+     "kind": "compare",
+     "heading": "같은 사건, 다른 답",
+     "left": {
+      "title": "2심",
+      "lines": [
+       "집을 팔았으니",
+       "[거둔 것]"
+      ],
+      "color": "red"
+     },
+     "right": {
+      "title": "대법원",
+      "lines": [
+       "{다시 살펴보라}"
+      ],
+      "color": "green"
+     },
+     "voice": "2심은 그렇다고 봤습니다. 그런데 2026년 6월, 대법원은 다시 보라고 했어요."
+    },
+    {
+     "kind": "quote",
+     "heading": "판결문에 적힌 말",
+     "text": "\"목적물을 처분하였다는 사정만으로\n쉽게 유언의 철회를 {인정하여서는 아니 된다}\"",
+     "cite": "대법원 2024다260146",
+     "voice": "집을 판 돈도 같은 비율로 나누려는 뜻이었을 수 있다는 겁니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a fresh blank sheet of paper and a pen on a clean desk next to a small wooden house model, bright morning light",
+     "voice": "우리가 배울 건 하나예요. 유언장에 적은 재산을 팔았다면, 유언장도 그때 새로 쓰세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "four korean adult siblings sitting apart around a dining table in silence, one empty chair at the head, evening light",
+     "voice": "남은 가족이 뜻을 추측하게 만들지 않는 거죠."
+    }
+   ]
+  },
+  {
+   "title": "손으로 쓸 수 없을 만큼 아프다면",
+   "tag": "급할 때의 유언",
+   "art_title": "[말]로 남긴 유언",
+   "art_en": "A Spoken Will",
+   "source": "출처: 대법원 2024다309430 (2026.4.2) · 민법 제1070조",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a quiet hospital room at dusk with an empty clean bed beside a large window, medical monitor glowing softly, no people",
+     "voice": "손으로 쓸 힘이 없을 때도 있습니다. 2021년, 폐암 말기였던 한 분이 산소호흡기를 낀 채 말로 유언을 남겼어요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean person in a suit writing on a notepad beside a hospital bed while another person records with a phone, faces turned away, soft light",
+     "voice": "증인 한 사람이 받아 적어 읽었고, 다른 증인인 변호사가 그 모습을 촬영했습니다."
+    },
+    {
+     "kind": "timeline",
+     "heading": "2021년 4월",
+     "points": [
+      {
+       "date": "23일",
+       "label": "말로 유언을 남김",
+       "active": false,
+       "color": "gold"
+      },
+      {
+       "date": "26일",
+       "label": "세상을 떠남",
+       "active": true,
+       "color": "red"
+      }
+     ],
+     "voice": "그리고 사흘 뒤 세상을 떠났습니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "말로 남긴 유언",
+     "left": {
+      "title": "2심",
+      "lines": [
+       "녹음도 할 수 있었다",
+       "[인정 안 함]"
+      ],
+      "color": "red"
+     },
+     "right": {
+      "title": "대법원",
+      "lines": [
+       "단정할 수 없다",
+       "{다시 살펴보라}"
+      ],
+      "color": "green"
+     },
+     "voice": "2심은 인정하지 않았어요. 말을 할 수 있었으니 녹음으로 남길 수도 있지 않았냐는 거였죠. 2026년 4월 대법원은 그렇게 단정할 수 없다며 사건을 돌려보냈습니다."
+    },
+    {
+     "kind": "number",
+     "heading": "유언을 남기고 대법원 판결까지",
+     "amount": 5,
+     "unit": "년",
+     "label": "2021년 4월 → 2026년 4월",
+     "note": "이 판결 뒤에도 재판은 다시 이어집니다",
+     "color": "red",
+     "voice": "유언을 남기고 5년이 지난 때였어요."
+    },
+    {
+     "kind": "quote",
+     "heading": "마지막 방법",
+     "text": "손으로 쓰기 · 녹음 · 공증 같은\n[다른 방법을 쓸 수 없을 때]만",
+     "cite": "민법 제1070조 제1항",
+     "voice": "말로 남기는 유언은 다른 방법을 쓸 수 없을 때의 마지막 방법입니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "조건도 까다롭다",
+     "left": {
+      "title": "증인",
+      "lines": [
+       "{2명 이상}"
+      ],
+      "color": "navy"
+     },
+     "right": {
+      "title": "법원 확인 신청",
+      "lines": [
+       "급한 사정이 끝난 날부터",
+       "[7일 안에]"
+      ],
+      "color": "red"
+     },
+     "voice": "증인이 두 명 이상 필요하고, 급한 사정이 끝난 날부터 7일 안에 법원에 확인을 신청해야 해요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a healthy smiling korean elderly couple writing together at a sunny kitchen table with tea cups, seen from the side, warm morning light",
+     "voice": "그러니 건강하실 때 쓰시는 게 제일 좋습니다."
+    }
+   ]
+  },
+  {
+   "title": "유언장을 발견했다면",
+   "tag": "발견한 사람이 할 일",
+   "art_title": "서랍 속 [유언장]",
+   "art_en": "If You Find a Will",
+   "source": "출처: 민법 제1091조 · 제1004조 · 대법원 97다38510",
+   "scenes": [
+    {
+     "kind": "art",
+     "image_prompt": "a half-open wooden drawer in an old korean bedroom with a yellowed cream envelope inside, a hand reaching toward it, soft light",
+     "voice": "이번에는 반대로, 부모님 서랍에서 손으로 쓴 유언장을 찾았다면요?"
+    },
+    {
+     "kind": "art",
+     "image_prompt": "close-up of korean hands holding a smartphone taking a picture of an envelope on a table, cool light, uneasy mood",
+     "voice": "형제 단체 대화방에 사진부터 올리기 쉬운데, 먼저 할 일이 있어요."
+    },
+    {
+     "kind": "checklist",
+     "heading": "유언장을 찾았다면",
+     "items": [
+      {
+       "text": "종이는 {그대로} 둔다"
+      },
+      {
+       "text": "지체 없이 {법원에} 낸다"
+      },
+      {
+       "text": "확인을 받는다 = {검인}"
+      }
+     ],
+     "voice": "종이는 그대로 두고, 지체 없이 법원에 내서 확인을 받아야 합니다. 이걸 검인이라고 해요."
+    },
+    {
+     "kind": "compare",
+     "heading": "검인은 어떤 절차?",
+     "left": {
+      "title": "맞아요",
+      "lines": [
+       "지금 상태를",
+       "{확인해 두는} 절차"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "아니에요",
+      "lines": [
+       "유효 · 무효를",
+       "[정하는] 절차"
+      ],
+      "color": "red"
+     },
+     "voice": "많이 오해하시는 게 있어요. 검인을 받았다고 유효해지는 게 아닙니다. 위조를 막으려고 지금 상태를 확인해 두는 절차예요. 유효한지는 따로 다툽니다."
+    },
+    {
+     "kind": "quote",
+     "heading": "숨기거나 없애면",
+     "text": "유언서를 위조·변조·파기 또는 {은닉한 자}는\n[상속인이 되지 못한다]",
+     "cite": "민법 제1004조 제5호 요약",
+     "voice": "그리고 유언장을 숨기거나 없애면, 상속받을 자격을 잃을 수 있어요."
+    }
+   ]
+  },
+  {
+   "title": "완벽하게 써도 남는 두 가지",
+   "tag": "다 채워도 남는 것",
+   "art_title": "최소한의 [몫]",
+   "art_en": "The Reserved Share",
+   "source": "출처: 민법 제1112조·제1115조·제1117조·제1004조의2 (2026.3.17 개정)",
+   "scenes": [
+    {
+     "kind": "form",
+     "heading": "\"한 자녀에게 전부 준다\"",
+     "rows": [
+      {
+       "seal": true,
+       "v": ""
+      },
+      {
+       "v": "○○동 12-3, 101동 502호"
+      },
+      {
+       "v": "2027년 1월 3일"
+      },
+      {
+       "v": "○ ○ ○"
+      },
+      {
+       "v": "전부 큰아이에게 준다"
+      }
+     ],
+     "voice": "다섯 칸을 완벽하게 채우고, 한 자녀에게 전부 준다고 썼습니다. 그럼 끝일까요?"
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a wooden balance scale with a small house model on one side and a stack of gold coins on the other, dark background, dramatic light",
+     "voice": "다른 자녀에게도 법이 지켜 주는 최소한의 몫이 있습니다. 원래 받을 몫의 절반이에요."
+    },
+    {
+     "kind": "compare",
+     "heading": "[예시] 남긴 재산 4억 · 자녀 두 명",
+     "note": "배우자 · 빚 · 미리 준 재산이 없다고 가정",
+     "left": {
+      "title": "큰아이",
+      "lines": [
+       "유언으로",
+       "{4억 원}"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "작은아이",
+      "lines": [
+       "원래 몫 2억",
+       "유언으로 [0원]"
+      ],
+      "color": "red"
+     },
+     "voice": "예를 들어 볼게요. 배우자 없이 자녀가 둘, 남긴 재산이 4억 원. 빚도 없고 미리 준 재산도 없습니다. 원래 몫은 2억 원씩이죠."
+    },
+    {
+     "kind": "number",
+     "heading": "작은아이가 달라고 할 수 있는 돈",
+     "amount": 1,
+     "unit": "억 원",
+     "label": "원래 몫 2억 원의 절반",
+     "note": "배우자 · 빚 · 미리 준 재산이 없다고 가정",
+     "color": "green",
+     "voice": "한 사람이 다 받으면, 다른 한 사람은 1억 원을 달라고 할 수 있어요."
+    },
+    {
+     "kind": "compare",
+     "heading": "무엇으로 돌려받나?",
+     "left": {
+      "title": "바뀌기 전",
+      "lines": [
+       "집이면",
+       "집 {지분}으로도"
+      ],
+      "color": "navy"
+     },
+     "right": {
+      "title": "2026년 3월 17일 이후",
+      "lines": [
+       "돌아가신 경우부터",
+       "{돈}으로 청구"
+      ],
+      "color": "green"
+     },
+     "voice": "2026년 3월 17일 이후에 돌아가신 경우부터는, 집 지분이 아니라 돈으로 청구하도록 법이 바뀌었습니다."
+    },
+    {
+     "kind": "number",
+     "heading": "달라고 할 수 있는 기한",
+     "amount": 1,
+     "unit": "년",
+     "label": "돌아가신 것과 한쪽에 다 준 것을 안 날부터",
+     "note": "돌아가신 날부터 10년이 지나도 끝",
+     "color": "red",
+     "voice": "기한도 있어요. 돌아가신 것과 한쪽에 다 준 것을 안 날부터 1년입니다."
+    },
+    {
+     "kind": "quiz",
+     "question": "부양을 저버린 자녀의 상속을 막고 싶다\n손으로 쓴 유언장으로 될까?",
+     "options": [
+      "된다",
+      "안 된다"
+     ],
+     "pause": 3,
+     "voice": "하나 더요. 부양을 심하게 저버린 자녀에게는 상속을 막고 싶다. 손으로 쓴 유언장으로 될까요?"
+    },
+    {
+     "kind": "quote",
+     "heading": "손글씨로는 안 됩니다",
+     "text": "\"제1068조에 따른 {공정증서에 의한 유언}으로\n상속권 상실의 의사를 표시할 수 있다\"",
+     "cite": "민법 제1004조의2 제1항",
+     "voice": "안 됩니다. 이 뜻을 유언으로 남기려면 공증을 받아야 해요. 그리고 법원이 받아들여야 상속권을 잃습니다."
+    },
+    {
+     "kind": "compare",
+     "heading": "상속을 막는 두 길",
+     "left": {
+      "title": "유언이 있다면",
+      "lines": [
+       "{공증 유언}",
+       "+ 법원 결정"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "유언이 없다면",
+      "lines": [
+       "다른 상속인이 법원에",
+       "안 날부터 [6개월 안]"
+      ],
+      "color": "red"
+     },
+     "voice": "유언이 없었다면 다른 상속인이 법원에 청구하는 길도 있는데, 안 날부터 6개월 안에 해야 합니다."
+    }
+   ]
+  },
+  {
+   "title": "우리 집은 손글씨? 공증?",
+   "tag": "우리 집의 선택",
+   "art_title": "손글씨 vs [공증]",
+   "art_en": "Handwritten or Notarized?",
+   "source": "출처: 민법 제1066조·제1068조·제1072조·제1091조",
+   "scenes": [
+    {
+     "kind": "compare",
+     "heading": "손으로 쓰기",
+     "left": {
+      "title": "좋은 점",
+      "lines": [
+       "비용 없음",
+       "{오늘 밤에도} 가능"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "나쁜 점",
+      "lines": [
+       "칸 하나만 비어도",
+       "[무효]"
+      ],
+      "color": "red"
+     },
+     "voice": "이제 고르실 차례예요. 손으로 쓰는 건 돈이 안 들고 오늘 밤에도 할 수 있습니다. 대신 칸 하나만 비어도 무너져요."
+    },
+    {
+     "kind": "compare",
+     "heading": "공증받기",
+     "left": {
+      "title": "좋은 점",
+      "lines": [
+       "공증인이 {방식}을 챙김",
+       "검인 필요 없음"
+      ],
+      "color": "green"
+     },
+     "right": {
+      "title": "나쁜 점",
+      "lines": [
+       "비용이 듦",
+       "[증인 2명] 필요"
+      ],
+      "color": "red"
+     },
+     "voice": "공증은 비용이 들고 증인 두 명이 필요합니다. 대신 공증인이 방식을 챙기고, 나중에 검인도 필요 없습니다."
+    },
+    {
+     "kind": "checklist",
+     "heading": "{공증}부터 알아볼 집",
+     "items": [
+      {
+       "text": "한 자녀에게 더 주고 싶다"
+      },
+      {
+       "text": "자녀 사이가 이미 안 좋다"
+      },
+      {
+       "text": "상속을 막고 싶은 사람이 있다"
+      }
+     ],
+     "voice": "저희 생각은 이래요. 한 자녀에게 더 주고 싶거나, 이미 자녀 사이가 안 좋거나, 상속을 막고 싶은 사람이 있다면 공증부터 알아보세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a content elderly korean man sitting at a small desk by a window at night, sealing a blank cream envelope, warm lamp light, side view",
+     "voice": "그렇지 않다면, 손으로 다섯 칸을 채워 두는 것만으로도 아무것도 없는 것보다 훨씬 낫습니다."
+    },
+    {
+     "kind": "quiz",
+     "question": "큰아들에게 집을 준다는 공증 유언\n큰며느리가 증인이 될 수 있을까?",
+     "options": [
+      "된다",
+      "안 된다"
+     ],
+     "pause": 3,
+     "voice": "마지막 퀴즈. 큰아들에게 집을 준다는 공증 유언에, 큰며느리가 증인으로 앉아도 될까요?"
+    },
+    {
+     "kind": "checklist",
+     "heading": "증인이 될 수 없는 사람",
+     "items": [
+      {
+       "text": "재산을 받는 사람",
+       "mark": "x",
+       "color": "red"
+      },
+      {
+       "text": "그 사람의 배우자",
+       "mark": "x",
+       "color": "red"
+      },
+      {
+       "text": "그 사람의 부모 · 자녀",
+       "mark": "x",
+       "color": "red"
+      }
+     ],
+     "voice": "안 됩니다. 재산을 받는 사람, 그 배우자, 부모와 자녀는 증인이 될 수 없어요. 가족끼리 해결하려다 여기서 많이 막힙니다."
+    }
+   ]
+  },
+  {
+   "title": "다섯 칸 정리와 무료 체크리스트",
+   "tag": "도장 찍기 전에",
+   "art_title": "도장 찍기 전에",
+   "art_en": "Before You Sign",
+   "source": "출처: 민법 제1066조",
+   "scenes": [
+    {
+     "kind": "checklist",
+     "heading": "유언장 다섯 칸, 마지막 확인",
+     "items": [
+      {
+       "text": "내용은 {전부 손으로}"
+      },
+      {
+       "text": "날짜는 {며칠까지}"
+      },
+      {
+       "text": "주소는 {호수까지}"
+      },
+      {
+       "text": "{이름}"
+      },
+      {
+       "text": "{도장}"
+      }
+     ],
+     "voice": "정리해 볼게요. 내용은 전부 손으로. 날짜는 며칠까지. 주소는 호수까지. 이름. 그리고 도장. 하나만 비어도, 123억 원의 주인이 바뀌었습니다."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean elderly mother and her adult daughter sitting close together at a dining table seen from behind, talking quietly, warm evening light",
+     "voice": "그리고 유언장을 어디에 뒀는지, 믿을 만한 한 사람에게는 꼭 알려 주세요. 아무도 못 찾으면 안 쓴 것과 같으니까요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "will checklist notice, own artwork made by _scene24.py, do not generate",
+     "voice": "약속드린 무료 체크리스트는 영상 설명란 맨 위에 있습니다.",
+     "title": "",
+     "en": ""
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a korean couple seen from behind walking up the steps of a plain office building in daylight, calm hopeful mood, no signs",
+     "voice": "재산이 여러 곳에 있거나 가족 사정이 복잡하면, 쓰기 전에 변호사나 공증 사무소에 꼭 확인하시고요."
+    },
+    {
+     "kind": "form",
+     "heading": "어느 칸이 제일 걱정되세요? {번호로}",
+     "rows": [
+      {
+       "seal": true,
+       "v": ""
+      },
+      {
+       "v": "○○동 12-3, 101동 502호"
+      },
+      {
+       "v": "2027년 1월 3일"
+      },
+      {
+       "v": "○ ○ ○"
+      },
+      {
+       "v": "모든 재산을 …에게 준다"
+      }
+     ],
+     "voice": "여러분 집에서는 다섯 칸 중 어느 칸이 제일 걱정되세요? 번호로 남겨 주세요."
+    },
+    {
+     "kind": "art",
+     "image_prompt": "a torn sheet of old cream paper and a red ink fingerprint pad on a dark table, two empty chairs facing each other, mysterious mood",
+     "title": "다음 이야기 · [상속 포기 각서]",
+     "en": "Next Story",
+     "voice": "다음에는 유언장이 아니라, 부모님 살아 계실 때 형제끼리 쓴 상속 포기 각서 이야기입니다. 재판에서 이긴 쪽은 뜻밖의 사람이었어요."
+    }
+   ]
+  }
+ ]
+}

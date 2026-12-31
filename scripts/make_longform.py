@@ -23,7 +23,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter  # noqa: E402
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont  # noqa: E402
 import base64  # noqa: E402
 import urllib.request  # noqa: E402
 import uuid  # noqa: E402
@@ -68,6 +68,7 @@ THUMB_STYLE_V7 = ("photorealistic youtube thumbnail photograph, {p}, sharp focus
                   "lower third of the image darker and simpler, no korean text, no watermark")
 HEAD_H = 96
 SUB_TOP = 880
+HAND = ("C:/Windows/Fonts/batang.ttc", 2)  # 궁서: 유언장 손글씨(24번 빈칸 종이)
 # 12/5 사장님 "a로 가자": 정보 카드 다크 테마(짙은 남색 바탕·흰 글자·노란 숫자). meta "card_theme": "dark"면 main()이 켠다.
 DARK = False
 YEL = (255, 214, 0)
@@ -524,6 +525,56 @@ def draw_quiz(sc, ctx, t, reveal):
     return im
 
 
+FORM_ROWS = ["도장", "주소", "날짜", "이름", "내용 전부"]
+
+
+def draw_form(sc, ctx, t, reveal):
+    """2027-01 롱폼 24: 유언장 빈칸 종이. rows = 칸마다 {v: 손글씨, s: ok|bad|empty}, now = 이번에 채우는 칸(1단계엔 비어 있다가 2단계에 채워짐)."""
+    im = frame_base(ctx)
+    d = ImageDraw.Draw(im)
+    top = heading(d, sc["heading"]) if sc.get("heading") else 150
+    x0, x1, y0, y1 = 330, W - 330, top + 6, SUB_TOP - 24
+    shadow_card(im, (x0, y0, x1, y1), radius=14, fill=(247, 241, 226))
+    d = ImageDraw.Draw(im)
+    now = sc.get("now")
+    now = now if isinstance(now, list) else [now]
+    rows, names = sc["rows"], sc.get("names", FORM_ROWS)
+    rh = (y1 - y0 - 36) / len(rows)
+    red, green, ink, grey = (214, 44, 44), (24, 150, 88), (34, 32, 40), (168, 158, 140)
+    for i, r in enumerate(rows):
+        y, st = y0 + 18 + i * rh, r.get("s", "ok")
+        mid = y + rh / 2
+        wait = i in now and reveal < 2
+        if i in now:
+            d.rounded_rectangle([x0 + 16, y + 4, x1 - 16, y + rh - 4], radius=14, fill=(255, 236, 170) if st != "bad" else (252, 218, 212))
+        elif i:
+            d.line([(x0 + 40, y), (x1 - 40, y)], fill=(222, 212, 190), width=2)
+        off = wait or st == "empty"
+        col = grey if off else red if st == "bad" else green
+        cx, rr = x0 + 78, 31
+        d.ellipse([cx - rr, mid - rr, cx + rr, mid + rr], fill=col)
+        d.text((cx, mid), str(i + 1), font=gfx.font(38), fill=(255, 255, 255), anchor="mm")
+        d.text((x0 + 134, mid), names[i], font=gfx.font(46), fill=ink if not off or i in now else grey, anchor="lm")
+        vx = x0 + 400
+        if off:
+            for k in range(int((x1 - 150 - vx) // 30)):
+                d.line([(vx + k * 30, mid + 24), (vx + k * 30 + 16, mid + 24)], fill=grey, width=3)
+        elif r.get("seal"):
+            q = min(rh * 0.40, 50)
+            d.ellipse([vx + 10, mid - q, vx + 10 + 2 * q, mid + q], outline=red, width=6)
+            d.text((vx + 10 + q, mid), "인", font=ImageFont.truetype(HAND[0], int(q * 1.15), index=HAND[1]), fill=red, anchor="mm")
+            if r.get("v"):
+                d.text((vx + 40 + 2 * q, mid), r["v"], font=ImageFont.truetype(HAND[0], 42, index=HAND[1]), fill=ink, anchor="lm")
+        else:
+            sz = 50
+            while sz > 30 and d.textlength(r["v"], font=ImageFont.truetype(HAND[0], sz, index=HAND[1])) > x1 - 150 - vx:
+                sz -= 2
+            d.text((vx, mid), r["v"], font=ImageFont.truetype(HAND[0], sz, index=HAND[1]), fill=red if st == "bad" else ink, anchor="lm")
+        if not off:
+            check_mark(d, x1 - 84, mid, 32, True, col, "x" if st == "bad" else "check")
+    return im
+
+
 def draw_blocks(sc, ctx, t, reveal):
     """12/26: "열 덩어리 중 네 덩어리" — total개 중 on개만 켜서 비율을 보여 준다. 처음엔 전부 회색, 그다음 on개가 켜진다."""
     im = frame_base(ctx)
@@ -553,6 +604,8 @@ def n_steps(sc):
     k = sc["kind"]
     if k == "blocks":
         return 2
+    if k == "form":
+        return 2 if sc.get("now") is not None else 1
     if k == "signal":
         return len(sc["lamps"])
     if k == "quiz":
@@ -590,6 +643,8 @@ def draw(sc, ctx, t, reveal, img_path):
         return draw_quiz(sc, ctx, t, reveal)
     if k == "blocks":
         return draw_blocks(sc, ctx, t, reveal)
+    if k == "form":
+        return draw_form(sc, ctx, t, reveal)
     return draw_quote(sc, ctx, t)
 
 

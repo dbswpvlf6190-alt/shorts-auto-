@@ -223,7 +223,7 @@ def render(job):
 def main():
     import make_longform as L
     import make_video_v2 as V
-    ap = argparse.ArgumentParser(); ap.add_argument("--meta", required=True); ap.add_argument("--out-dir", required=True); ap.add_argument("--still", action="store_true", help="영상 없이 장면 그림만(빠른 확인)"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--meta", required=True); ap.add_argument("--out-dir", required=True); ap.add_argument("--still", action="store_true", help="영상 없이 장면 그림만(빠른 확인)"); ap.add_argument("--audio-only", action="store_true", help="화면은 그대로 두고 소리만 다시 입힌다"); a = ap.parse_args()
     m = json.load(open(a.meta, encoding="utf-8")); folder = os.path.dirname(os.path.abspath(a.meta)); out = os.path.abspath(a.out_dir); work = os.path.join(out, "_work"); os.makedirs(work, exist_ok=True)
     say = lambda s: " ".join(m["say"].get(w, w) for w in s.split(" ")); sc = m["scenes"]
     cut = [0] + [i + 1 for i, x in enumerate(sc) if x.get("pause")] + [len(sc)]; track, words, starts, sr, t0 = [], [], [], None, 0.0
@@ -240,16 +240,14 @@ def main():
     def put(sig, t):
         i = int(t * sr); sig = sig[:len(fx) - i]; fx[i:i + len(sig)] += sig.astype("float32")
     for x, s in zip(sc, starts):
-        if x["kind"] in ("photo", "write", "tug", "ruling"): put(V.whoosh(sr, amp=0.05), max(s - 0.08, 0))
+        # 2026-12-31 사장님: "띵띵띵 이런 소리 별로야" → 알림음·휙 소리는 쓰지 않는다. 도장 찍힐 때 쿵만
         if x["kind"] == "verdict": put(V.impact(sr, amp=0.55), s + 0.18)
         if x["kind"] == "next": put(V.impact(sr, amp=0.35), s + (ends[-1] - s) * 0.36 + 0.2)
-        if x["kind"] == "hook": put(V.impact(sr, amp=0.25), 0)
-        if x.get("pause"):
-            e = ends[starts.index(s)]
-            for q in (1.3, 0.9, 0.5): put(V.ding(sr, dur=0.12, amp=0.07), e - q)
     mixed = os.path.join(work, "mixed.wav"); sf.write(mixed, np.clip(fx, -0.98, 0.98), sr)
     jobs = [(i, x, m, s, e, w, words[-1][-1][1], folder, work, a.still) for i, (x, s, e, w) in enumerate(zip(sc, starts, ends, words))]
-    with ProcessPoolExecutor(4) as ex: clips = list(ex.map(render, sorted(jobs, key=lambda j: j[3] - j[4])))
+    if a.audio_only: clips = [os.path.join(work, f"s{i:02d}.mp4") for i in range(len(sc))]
+    else:
+        with ProcessPoolExecutor(4) as ex: clips = list(ex.map(render, sorted(jobs, key=lambda j: j[3] - j[4])))
     if a.still: return print("장면 그림만 저장", work)
     open(os.path.join(work, "l.txt"), "w", encoding="utf-8").write("".join(f"file '{os.path.basename(c)}'\n" for c in sorted(clips)))
     mp4 = os.path.join(out, "sample.mp4")

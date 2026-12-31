@@ -313,5 +313,74 @@
   "fit": "낮음",
   "videos": [],
   "note": "원문을 읽기 전에는 상품에 쓰지 않는다"
+ },
+ {
+  "case_no": "2022다247187",
+  "court": "대법원",
+  "decided": "2022-09-29",
+  "case_name": "임차보증가계약금반환",
+  "title": "스스로 포기한 가계약금",
+  "field": "부동산 계약",
+  "point": "가계약금을 포기하거나 두 배로 돌려주기로 한 약속은 명백하게 인정되어야 한다",
+  "source_url": "https://www.law.go.kr/판례/(2022다247187)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [],
+  "paid_products": [
+   "cases-deposit",
+   "pack-realestate"
+  ],
+  "fit": "높음",
+  "videos": [],
+  "note": "파기환송. 환송 뒤 결과는 확인하지 못함. 금액은 판결문에 없음"
+ },
+ {
+  "case_no": "2005다39594",
+  "court": "대법원",
+  "decided": "2006-11-24",
+  "case_name": "소유권이전등기",
+  "title": "가계약서였는데 계약이었다",
+  "field": "부동산 계약",
+  "point": "목적물·대금이 정해지고 중도금 방법에 합의했다면 정식 계약서가 없어도 매매계약이 성립할 수 있다",
+  "source_url": "https://www.law.go.kr/판례/(2005다39594)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [],
+  "paid_products": [
+   "cases-deposit",
+   "pack-realestate"
+  ],
+  "fit": "높음",
+  "videos": [],
+  "note": "원문에 실명이 있으므로 이름을 쓰지 않는다"
+ },
+ {
+  "case_no": "2021나6726",
+  "court": "전주지법",
+  "decided": "2022-04-21",
+  "case_name": "손해배상(기)",
+  "title": "가계약금 1,000만 원을 보냈지만",
+  "field": "부동산 계약",
+  "point": "계약서를 쓰기로 미뤄 둔 경우 값과 날짜에 합의했어도 매매계약이 성립하지 않았다고 본 사례",
+  "source_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=228365",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [],
+  "paid_products": [
+   "cases-deposit",
+   "pack-realestate"
+  ],
+  "fit": "높음",
+  "videos": [],
+  "note": "확정. 하급심 판결"
  }
 ]

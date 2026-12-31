@@ -9,7 +9,7 @@
 - 예상 길이 약 8분 / 대상 50대 이상과 그 자녀 / 썸네일 "123억 유언장 / 빠진 건 하나" / 키워드 자필 유언장 효력, 유언장 쓰는 법, 유언장 공증
 - 쇼츠로 쓸 질문: "도장까지 찍은 유언장이 왜 무효?" → 답은 2장(앞쪽 절반)
 - 함께 줄 것: 유언장 빈칸 점검표(만들고 나서 주소를 넣는다. 만들기 전에는 영상에서 말하지 않는다)
-- 출처: https://www.law.go.kr/판례/(2006다25103) , https://www.law.go.kr/판례/(2012다71688) , https://www.lawtimes.co.kr/news/articleView.html?idxno=21950 , https://www.hankyung.com/article/202605043447i , 2026년 6월 판결(2024다260146): https://www.lawtimes.co.kr/news/articleView.html?idxno=222986 , https://www.segye.com/newsView/20260712513965 , 민법 제1065조~제1070조·제1091조·제1108조·제1109조·제1112조·제1117조 https://www.law.go.kr/법령/민법
+- 출처: https://www.law.go.kr/판례/(2006다25103) , https://www.law.go.kr/판례/(2012다71688) , https://www.lawtimes.co.kr/news/articleView.html?idxno=21950 , 1심(금고·사망일 2003-11-05·자필 이름): https://law.go.kr/LSW/precInfoP.do?precSeq=70087 , https://www.hankyung.com/article/202605043447i , 2026년 6월 판결(2024다260146): https://www.lawtimes.co.kr/news/articleView.html?idxno=222986 , https://www.segye.com/newsView/20260712513965 , 민법 제1065조~제1070조·제1091조·제1108조·제1109조·제1112조·제1117조 https://www.law.go.kr/법령/민법
 
 ### 24번 대본
 ```대본

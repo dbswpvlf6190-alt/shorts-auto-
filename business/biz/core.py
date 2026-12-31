@@ -128,7 +128,7 @@ def missing(p, state=None):
     if not good(s, "pdf"):
         m.append("PDF를 새로 만들어야 합니다")
     elif s["pdf"].get("draft"):
-        m.append("PDF에 '확인 전' 표시가 있습니다. 사실 확인 뒤 'PDF 만들기'를 눌러 주세요")
+        m.append("PDF에 '확인 전' 표시가 있습니다. 사실 확인을 누르면 저절로 빠집니다")
     return m
 
 

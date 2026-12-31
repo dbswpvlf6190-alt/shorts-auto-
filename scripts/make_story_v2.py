@@ -217,7 +217,8 @@ def main():
             words.append([(t0 + w[0], t0 + w[1], s) for w, s in zip(seg, shown)])
         gap = part[-1].get("pause", 0) + part[-1].get("tail", 0); track += [v, np.zeros(int(gap * sr), "float32")]; t0 += len(v) / sr + gap
         if part[-1].get("hush"): quiet = (t0 - gap - 0.15, t0 + 0.9)
-    voice = np.concatenate(track); total = len(voice) / sr; shots = []
+    voice = np.concatenate(track); voice = voice * float(10 ** (-21.5 / 20) / np.sqrt((voice[np.abs(voice) > 0.01] ** 2).mean()))  # 목소리마다 녹음 크기가 달라 같은 크기로 맞춘다
+    total = len(voice) / sr; shots = []
     for x, ws in zip(sc, words):
         for s in x["shots"]:
             st = ws[0][0] if not s.get("at") else next(w[0] for w in ws if w[2] == s["at"]); shots.append({**s, "start": max(st - 0.05, 0), "em": x["em"], "caps": chunks(ws), "said": ws[-1][1]})

@@ -1,5 +1,7 @@
 """구글 목소리(Gemini TTS)로 나레이션 만들기 (2026-12-31, 사장님이 구글 2번 = Enceladus를 고름).
   python scripts/google_voice.py --check                열쇠가 들어 있는지만 본다(내용은 출력하지 않는다)
+  python scripts/google_voice.py --wav <AI Studio에서 받은 소리> --meta <이야기형 meta.json> --out-dir <폴더>   열쇠 없이 크롬으로 만든 소리를 쓴다
+    (한 번에 읽힌 소리를 긴 쉼만 줄이고 토막으로 잘라 넣는다. 이어서 make_story_v2.py --voice google:Enceladus 를 같은 --out-dir로 돌린다)
   다른 스크립트: meta의 "voice_style": "google:Enceladus" → make_longform.chapter_voice가 synth()를 부른다.
 열쇠는 credentials/gemini_key.txt(깃에 안 올라감). 결제를 연결하지 않은 무료 이용이면 요금이 나가지 않고, 한도를 넘으면 429로 멈춘다.
 구글은 낱말 시간을 주지 않아서 faster-whisper로 받아 적은 시간을 대본 글자에 맞춘다.
@@ -76,5 +78,42 @@ def synth(text, voice, wav, style=STYLE):
     return words
 
 
+def tighten(v, sr, longest=0.42, keep=0.32):
+    """문장 사이 긴 쉼만 줄인다. 말소리는 건드리지 않는다"""
+    h = int(sr * 0.01); n = len(v) // h; loud = np.sqrt((v[:n * h].reshape(n, h) ** 2).mean(axis=1)) > 0.006; out, i = [], 0; k = int(keep * 100 / 2)
+    on = np.where(loud)[0]; v = v[max(on[0] - 3, 0) * h:(on[-1] + 12) * h]; n = len(v) // h; loud = np.sqrt((v[:n * h].reshape(n, h) ** 2).mean(axis=1)) > 0.006; cut = 0
+    while i < n:
+        j = i
+        while j < n and not loud[j]: j += 1
+        if j - i > longest * 100 and j < n: out += [v[cut:(i + k) * h]]; cut = (j - k) * h
+        i = max(j, i) + 1
+    out.append(v[cut:]); f = int(sr * 0.004)
+    for a, b in zip(out, out[1:]): a[-f:] = a[-f:] * np.linspace(1, 0, f); b[:f] = b[:f] * np.linspace(0, 1, f)
+    return np.concatenate(out)
+
+
+def story_from_wav(wav, meta, out_dir, voice="Enceladus"):
+    import json
+    m = json.load(open(meta, encoding="utf-8")); say = lambda s: " ".join(m["say"].get(w, w) for w in s.split(" ")); sc = m["scenes"]
+    cut = [0] + [i + 1 for i, x in enumerate(sc) if x.get("pause")] + [len(sc)]; parts = [" ".join(say(x["voice"]) for x in sc[a:b]) for a, b in zip(cut, cut[1:]) if a < b]
+    v, sr = sf.read(wav, dtype="float32"); v = v.mean(axis=1) if v.ndim > 1 else v; t0 = len(v) / sr; v = tighten(v.copy(), sr); total = len(v) / sr
+    hw = heard(v, sr); words, rate = align(" ".join(parts), hw, total); print("들린 말:", "".join(w[2] for w in hw)); print(f"{t0:.1f}초 → {total:.1f}초, 일치 {rate:.0%}")
+    if rate < 0.8: raise RuntimeError("대본과 다르게 읽었을 수 있음. 소리를 확인할 것")
+    i, st = 0, 0.0
+    for c, text in enumerate(parts):
+        n = len(text.split()); ws = words[i:i + n]; i += n; en = total if i >= len(words) else quiet_point(v, sr, ws[-1][1] - 0.15, words[i][0] + 0.15)
+        on = np.where(np.abs(v[int(st * sr):int(en * sr)]) > 0.012)[0]; st = max(st, st + on[0] / sr - 0.06)  # 토막 앞의 빈 소리는 뺀다(쉼은 meta의 pause가 정한다)
+        d = os.path.join(out_dir, "_work", f"voice_ch{c:02d}"); os.makedirs(d, exist_ok=True); sf.write(os.path.join(d, "voice.wav"), v[int(st * sr):int(en * sr)], sr)
+        json.dump([(max(a - st, 0), min(b, en) - st, w) for a, b, w in ws], open(os.path.join(d, "words.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        open(os.path.join(d, "source.txt"), "w", encoding="utf-8").write(f'{text}|{m["rate"]}|google:{voice}|{m.get("voice_steps", 16)}'); print(f"토막 {c}: {st:.2f}~{en:.2f}초"); st = en
+
+
+def quiet_point(v, sr, a, b):
+    """a~b초 사이에서 가장 조용한 곳(초)"""
+    h = int(sr * 0.02); xs = range(int(a * sr), max(int(b * sr), int(a * sr) + 1), h); return min(xs, key=lambda x: float((v[max(x - 2 * h, 0):x + 2 * h] ** 2).mean())) / sr
+
+
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8"); ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.parse_args(); read_key(); print("열쇠 파일 있음(내용은 출력하지 않음)")
+    sys.stdout.reconfigure(encoding="utf-8"); ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.add_argument("--wav"); ap.add_argument("--meta"); ap.add_argument("--out-dir"); a = ap.parse_args()
+    if a.wav: story_from_wav(a.wav, a.meta, a.out_dir)
+    else: read_key(); print("열쇠 파일 있음(내용은 출력하지 않음)")

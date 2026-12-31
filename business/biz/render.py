@@ -7,9 +7,9 @@ from . import core, store
 FONT = (store.ROOT / "assets/fonts/NotoSansKR-VF.ttf").as_uri()
 INK, RED, LINE = "#1f2a37", "#a4262c", "#d9dde3"
 CSS = f"""@font-face{{font-family:N;src:url({FONT});font-weight:100 900}}
-@page{{size:110mm 196mm;margin:13mm 10mm 14mm;@bottom-center{{content:counter(page);font:8.5pt N;color:#8a93a0}}}}
+@page{{size:110mm 196mm;margin:11mm 10mm 12mm;@bottom-center{{content:counter(page);font:8.5pt N;color:#8a93a0}}}}
 @page:first{{margin:0;@bottom-center{{content:none}}}}
-*{{box-sizing:border-box}}body{{margin:0;font:400 11.3pt/1.78 N,"Malgun Gothic",sans-serif;color:{INK};word-break:keep-all;overflow-wrap:anywhere}}
+*{{box-sizing:border-box}}body{{margin:0;font:400 11.2pt/1.66 N,"Malgun Gothic",sans-serif;color:{INK};word-break:keep-all;overflow-wrap:anywhere}}
 .cover{{height:196mm;padding:24mm 11mm 14mm;display:flex;flex-direction:column;background:#f6f4ef;page-break-after:always;border-left:3mm solid {RED}}}
 .brand{{font-weight:800;font-size:11pt;letter-spacing:.02em}}.cover h1{{font-size:25pt;line-height:1.32;font-weight:800;margin:30mm 0 7mm}}.cover p{{margin:0;font-size:11.5pt;color:#48525f}}
 .seal{{margin-top:auto;align-self:flex-end;width:21mm;height:21mm;border:1.1mm solid {RED};border-radius:50%;color:{RED};font-weight:900;font-size:10pt;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-9deg)}}
@@ -20,7 +20,7 @@ blockquote{{margin:4.5mm 0;padding:3.6mm 4.4mm;background:#f6f4ef;border-left:1m
 table{{border-collapse:collapse;width:100%;margin:2mm 0 5mm;font-size:9.6pt;line-height:1.55}}th{{text-align:left;border-bottom:.5mm solid {INK};padding:1.6mm 1.4mm}}td{{border-bottom:.2mm solid {LINE};padding:2mm 1.4mm;vertical-align:top}}tr{{page-break-inside:avoid}}td:first-child{{font-weight:700;white-space:nowrap}}
 ul.check{{list-style:none;padding:0}}ul.check li{{position:relative;padding-left:7.6mm;margin-bottom:2.6mm;page-break-inside:avoid}}ul.check li:before{{content:"";position:absolute;left:0;top:1.3mm;width:4.2mm;height:4.2mm;border:.4mm solid {INK};border-radius:.6mm}}
 .todo{{border:.4mm dashed {RED};color:{RED};padding:2.6mm 3.4mm;font-size:9.4pt;line-height:1.6;margin:0 0 4mm;page-break-inside:avoid}}
-.toc{{page-break-after:auto}}.toc ol{{padding-left:6mm}}.toc a{{color:inherit;text-decoration:none}}.src{{font-size:9.4pt;line-height:1.6}}.src a{{color:#2b5a9b;word-break:break-all}}"""
+.toc{{page-break-after:auto}}.toc ol{{padding-left:6mm}}.toc a{{color:inherit;text-decoration:none}}.nb{{white-space:nowrap}}.src{{font-size:9pt;line-height:1.5}}.src li{{margin-bottom:.9mm}}.src h3{{margin-top:4mm}}.src p{{margin-bottom:1.5mm}}.src a{{color:#2b5a9b;word-break:break-all}}"""
 
 NOTICE = ("이 자료는 공개된 법령과 판결을 바탕으로 한 일반 정보입니다. 개별 사건에 대한 법률 자문이 아니며, 사정이 다르면 결론도 달라질 수 있습니다. "
           "실제 결정을 하기 전에 변호사 등 전문가에게 확인해 주세요.")
@@ -47,6 +47,7 @@ def body_html(p, draft=True):
         raise ValueError("검수 표시가 남아 있어 완성본을 만들 수 없습니다")
     h = markdown.markdown(text, extensions=["tables", "sane_lists"])
     h = re.sub(r"<ul>(\s*<li>\[ \].*?)</ul>", lambda m: '<ul class="check">' + m.group(1).replace("<li>[ ] ", "<li>") + "</ul>", h, flags=re.S)
+    h = re.sub(r"([가-힣]+법 제\d+조(?:의\d+)?)", r'<span class="nb">\1</span>', h)  # "민법 제1000조"가 줄 끝에서 쪼개지지 않게
     n = iter(range(1, 99))
     return re.sub(r"<h2>", lambda m: f'<h2 id="s{next(n)}">', h)
 
@@ -58,9 +59,9 @@ def day_kr(d):
 
 def sources_html(p):
     cs = core.cases()
-    li = "".join(f'<li>{html.escape(c["court"])} {day_kr(c["decided"])} 선고 {c["case_no"]}<br><a href="{c["source_url"]}">{c["source_url"]}</a><br>원문 확인일 {c["checked_on"]}</li>' for c in (cs[x] for x in p["cases"]))
-    laws = " · ".join(f'<a href="{law_url(x)}">{html.escape(x)}</a>' for x in p.get("laws", []))
-    return f'<h2>출처</h2><div class="src"><h3>판결</h3><ul>{li}</ul><h3>법 조항</h3><p>{laws}</p><h3>안내</h3><p>{NOTICE}</p><p>법과 판결은 바뀔 수 있습니다. 위 주소에서 최신 내용을 확인해 주세요.</p></div>'
+    li = "".join(f'<li>{html.escape(c["court"])} {day_kr(c["decided"])} 선고 {c["case_no"]}<br><a href="{c["source_url"]}">{c["source_url"]}</a></li>' for c in (cs[x] for x in p["cases"]))
+    laws = " · ".join(f'<a class="nb" href="{law_url(x)}">{html.escape(x)}</a>' for x in p.get("laws", []))
+    return f'<h2>출처</h2><div class="src"><h3>판결</h3><ul>{li}</ul><p>원문 확인일 {max((cs[x]["checked_on"] for x in p["cases"]), default="")}</p><h3>법 조항</h3><p>{laws}</p><h3>안내</h3><p>{NOTICE} 법과 판결은 바뀔 수 있으니 위 주소에서 최신 내용을 확인해 주세요.</p></div>'
 
 
 def document(p, draft):

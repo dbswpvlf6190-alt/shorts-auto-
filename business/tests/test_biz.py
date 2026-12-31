@@ -79,6 +79,10 @@ class Gates(Base):
 
 
 class Pages(Base):
+    def test_law_name_kept_on_one_line_without_swallowing_the_paragraph(self):
+        # "<p>민법 제1066조" 전체를 묶어 버려 글자가 잘린 적이 있다(12/31)
+        h = render.body_html(core.product("guide-will"))
+        self.assertIn('<p><span class="nb">민법 제1066조</span>를', h)
     def test_every_required_part(self):
         pages.build(); h = (store.OUT / "site/guide-will/index.html").read_text(encoding="utf-8")
         for x in ("유언장 법률정보 가이드", "받는 자료", "이런 분께", "차례", "9,900원", "받기 전에", "환불과 교환", "법률정보 안내", "출처와 참고자료", "미리보기", "준비 중", "noindex", "law.go.kr"): self.assertIn(x, h)

@@ -1,0 +1,51 @@
+"""사장님이 한 번에 읽는 묶음 PDF. 판매용이 아니다: python -X utf8 -m business.biz.bundle"""
+import html
+import pymupdf
+from . import core, render, store
+
+SELL_HTML = "input/longform/23_*/점검표/점검표.html"
+
+
+def cover(rows, ideas):
+    e = html.escape
+    def table(tier):
+        return "<table><tr><th>자료</th><th>값</th><th>쪽</th></tr>" + "".join(
+            f'<tr><td style="white-space:normal">{e(n)}<br><span style="font-weight:400;color:#6a7480">{e(s)}</span></td><td class="nb">{e(t)}</td><td>{pg}</td></tr>' for n, t, s, pg in rows if (t == "무료") == tier) + "</table>"
+    return (f'<!doctype html><html lang="ko"><meta charset="utf-8"><title>무료·유료 자료 모음</title><style>{render.CSS}@page:first{{margin:13mm 10mm 14mm}}h2{{font-size:13pt;margin:2mm 0 1mm}}p{{margin-bottom:1mm}}table{{font-size:8.8pt;line-height:1.4;margin:0 0 2mm}}td{{padding:1.2mm 1.4mm}}</style>'
+            f'<div class="draft">사장님 확인용 · 배포 금지</div><h1 style="font-size:18pt;line-height:1.35;margin:0 0 2mm">무료·유료 자료 모음</h1><p>{store.now()[:10]} 기준</p>'
+            f'<h2>무료</h2>{table(True)}<h2>유료</h2>{table(False)}<p style="font-size:8.8pt;line-height:1.5"><strong>아직 원고가 없는 상품:</strong> {e(", ".join(ideas))}</p></html>')
+
+
+def main():
+    tmp = store.OUT / "bundle"; tmp.mkdir(parents=True, exist_ok=True)
+    sell = next(store.ROOT.glob(SELL_HTML)); a4 = core.pdf_path("free-sell-check")
+    doc = sell.read_text(encoding="utf-8").replace("<head>", f'<head><base href="{sell.as_uri()}">', 1)
+    render.print_pdf(doc, a4)
+    items, ideas = [], []
+    for p in core.products():
+        f = core.pdf_path(p["id"])
+        if p["id"] == "free-sell-check": items.append((p, a4, "이미 공개된 점검표"))
+        elif core.manuscript(p):
+            made = store.load("state", {}).get(p["id"], {}).get("pdf", {})  # 원고가 그대로면 다시 만들지 않는다
+            if not (f.exists() and made.get("fp") == core.fingerprint(p) and made.get("sha") == core.file_hash(f)): render.build(p["id"])
+            items.append((p, f, "초안, 확인 전" if p["tier"] == "무료" else "초안, 법률 검수 전"))
+        else: ideas.append(f'{p["name"]} ({p["price"]:,}원)')
+    out = pymupdf.open(); at = 2; rows = []
+    for p, f, s in items:
+        with pymupdf.open(f) as d: n = d.page_count
+        rows.append((p["name"], p["tier"], s, at)); at += n
+    front = tmp / "cover.pdf"; render.print_pdf(cover(rows, ideas), front)
+    with pymupdf.open(front) as d:
+        assert d.page_count == 1, "앞장이 한 쪽을 넘었습니다"
+        out.insert_pdf(d)
+    for p, f, s in items:
+        with pymupdf.open(f) as d: out.insert_pdf(d)
+    out.set_toc([[1, "모음 차례", 1]] + [[1, n, pg] for n, _, _, pg in rows])
+    for n, r in enumerate(rows):  # 앞장의 이름을 누르면 그 자료로 간다
+        for box in out[0].search_for(r[0]): out[0].insert_link({"kind": pymupdf.LINK_GOTO, "from": box, "page": r[3] - 1, "to": pymupdf.Point(0, 0)})
+    dest = core.pdf_path("x").parent / "전체모음_사장님확인용.pdf"; out.save(dest, garbage=4, deflate=True)
+    print(dest, out.page_count, [(r[0], r[3]) for r in rows])
+
+
+if __name__ == "__main__":
+    main()

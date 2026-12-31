@@ -1,0 +1,85 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!--ROBOTS-->
+<title>유언장 다섯 칸 확인 | 도장찍기전에</title>
+<meta name="description" content="직접 쓴 유언장에 꼭 있어야 하는 다섯 칸을 하나씩 확인합니다. 무료 체크리스트도 받을 수 있어요.">
+<meta property="og:type" content="website"><meta property="og:title" content="유언장 다섯 칸, 다 채웠나요?"><meta property="og:description" content="질문 5개로 빈칸을 찾아 봅니다. 1분이면 됩니다.">
+<style>
+/*FONT*/
+:root{--ink:#1d2636;--navy:#1f3560;--sub:#525c6c;--desk:#e4e8ef;--line:#c9d0db;--red:#b2292e;--rb:#fbeeee;--ok:#1d6b4a;--y:#7d5600;--yb:#fdf5dd}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:500 1.125rem/1.6 'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:34rem;margin:0 auto;padding:0 1.15rem}
+.desk{background:var(--desk);overflow:hidden}.brand{font-weight:800;font-size:1rem;color:var(--navy);padding:.8rem 0 .7rem}
+.paper{position:relative;background:#fff;box-shadow:0 1px 10px #1f356026;padding:.95rem 1.1rem 1.3rem;margin:0 .6rem;list-style:none}
+.paper li{display:grid;grid-template-columns:3.1rem 1fr 1.7rem;gap:.6rem;align-items:center;height:2.05rem;border-bottom:1px solid var(--line);font-size:1rem;color:var(--sub)}
+.paper li:last-child{border:0}
+.paper li b{font-weight:700}.paper .now b{color:var(--ink);font-weight:800}
+.slot{display:block;height:1.35rem;border:1.5px dashed #a4aebd}.now .slot{border:2px solid var(--navy);background:#eef2f9}
+.r .slot{border:2px dashed var(--red)}.y .slot{border:2px dashed #b98500}
+.g .slot{border:0}.slot svg{display:block;height:100%;max-width:100%}
+.mk{font-weight:800;text-align:center}.g .mk{color:var(--ok)}.r .mk{color:var(--red)}.y .mk{color:var(--y)}
+.w path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;animation:wr .5s ease-out}@keyframes wr{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.seal{display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;margin-top:-.55rem;border:2.5px solid var(--red);border-radius:50%;color:var(--red);font:700 1.1rem/1 S,serif;transform:rotate(-7deg);animation:st .22s ease-in}@keyframes st{from{transform:rotate(-7deg) scale(1.8);opacity:0}}
+main{padding-top:1.5rem!important;padding-bottom:3rem!important}
+h1,h2{font-family:S,'Apple SD Gothic Neo',serif;font-weight:700;line-height:1.35;text-wrap:balance;outline:none}h1{font-size:2rem}h2{font-size:1.6rem}h3{font-size:1.15rem;font-weight:800}
+p{margin-top:.7rem}.sub{color:var(--sub)}.num{font-weight:800;color:var(--navy);margin:0 0 .3rem}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}h1:focus-visible,h2:focus-visible{outline:none}
+.opts{display:grid;gap:.65rem;margin-top:1.2rem}
+.opt{width:100%;min-height:4rem;text-align:left;border:1.5px solid #8f9bad;border-radius:.4rem;background:#fff;padding:.75rem 1rem;font-weight:800;font-size:1.18rem;line-height:1.4}
+.opt small{display:block;font-size:1rem;font-weight:500;color:var(--sub)}.opt.on{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}.opt.idk{min-height:3.3rem;font-weight:600;font-size:1.1rem;border-color:var(--line)}
+.back{background:none;border:0;padding:.8rem .2rem;margin:.6rem 1rem 0 0;color:var(--sub);font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+.go{display:block;width:100%;text-align:center;text-decoration:none;border:2px solid var(--navy);border-radius:.4rem;background:var(--navy);color:#fff;font-weight:800;font-size:1.2rem;padding:.95rem;margin-top:.7rem}.go.w2{background:#fff;color:var(--navy)}
+.box{padding:1rem 1.1rem 1.1rem;margin-top:.9rem;background:var(--rb)}.box h3{color:var(--red)}.box.y{background:var(--yb)}.box.y h3{color:var(--y)}.box p{margin-top:.35rem}
+section{margin-top:2.1rem}section h2{font-size:1.35rem}
+.how{list-style:none;padding:0;margin-top:.9rem}.how li{padding:1rem 0;border-top:1px solid var(--line)}.how p{margin-top:.35rem}.how s{text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--sub)}.how em{font-style:normal;font-weight:800;color:var(--ok)}
+.todo{list-style:none;padding:0;margin-top:.5rem}.todo label{display:flex;gap:.8rem;padding:.85rem 0;border-bottom:1px solid var(--line);cursor:pointer}.todo input{flex:none;width:1.6rem;height:1.6rem;margin-top:.1rem;accent-color:var(--navy)}
+.note{font-size:1rem;color:var(--sub);margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}.msg:empty{display:none}.msg{font-weight:700;color:var(--ok);margin-top:.5rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="desk"><div class="in"><div class="brand">도장찍기전에</div><ol class="paper" id="paper" aria-label="유언장 다섯 칸"></ol></div></div>
+<main class="in" id="app"></main>
+<script>
+'use strict';
+var VIDEO=''; // 24번 공개 뒤 영상 주소를 넣으면 결과 화면에 단추가 생긴다
+var N=['내용','날짜','주소','이름','도장'];
+var Q=[
+ {q:'내용을 전부 손으로 썼나요?',h:'제목부터 마지막 줄까지 모두 본인 글씨여야 해요.',o:[['g','전부 손으로 썼다'],['r','컴퓨터로 친 부분이 있다','복사한 종이도 여기예요'],['y','잘 모르겠어요']],
+  r:'컴퓨터로 친 글이나 복사한 종이는 손으로 쓴 유언장으로 인정되지 않습니다. 이름만 손으로 쓴 것도 마찬가지예요.',y:'처음부터 끝까지 본인 글씨인지, 복사본이 아닌 원본인지 다시 보세요.'},
+ {q:'날짜에 며칠까지 있나요?',h:'몇 년, 몇 월, 며칠. 셋 다 있어야 해요.',o:[['g','연, 월, 일이 다 있다'],['r','빠진 것이 있다','예: 2002년 12월'],['y','잘 모르겠어요']],
+  r:'‘2002년 12월’이라고만 쓴 유언장은 며칠인지가 없어서 무효가 됐습니다.',y:'연도, 달, 날이 모두 적혀 있는지 다시 보세요.'},
+ {q:'주소는 어디까지 썼나요?',h:'다른 집과 구별이 될 만큼 적어야 해요. 주민등록에 적힌 주소가 아니어도 됩니다.',o:[['g','번지나 동, 호수까지'],['r','동네 이름까지만','주소가 아예 없는 것도 여기예요'],['e','종이에는 없고 봉투에 썼다'],['y','잘 모르겠어요']],
+  r:'‘암사동에서’라고만 쓴 유언장은 주소를 안 쓴 것으로 보아 무효가 됐습니다.',e:'봉투에 직접 쓴 주소를 재판에서 인정받은 적이 있어요. 하지만 늘 인정된다는 뜻은 아닙니다. 봉투를 버리지 말고 종이와 함께 두세요.',y:'번지나 동, 호수까지 있는지 다시 보세요.'},
+ {q:'이름을 손으로 썼나요?',h:'도장에 새겨진 이름 말고, 직접 쓴 이름이에요.',o:[['g','손으로 썼다'],['r','없다'],['y','잘 모르겠어요']],
+  r:'도장에 이름이 새겨져 있어도, 이름은 손으로 따로 써야 합니다.',y:'직접 쓴 이름이 있는지 다시 보세요.'},
+ {q:'도장을 찍었나요?',h:'도장이 없으면 손도장도 됩니다. 서명만 한 것은 도장이 아니에요.',o:[['g','도장이나 손도장이 있다'],['r','없다','서명만 있는 것도 여기예요'],['y','잘 모르겠어요']],
+  r:'손으로 쓴 123억 원 유언장이 도장 하나가 없어서 무효가 됐습니다.',y:'도장이나 손도장이 찍혀 있는지 다시 보세요.'}];
+var HOW=[['내용','컴퓨터로 치고 이름만 쓰기','제목부터 끝까지 전부 손으로'],['날짜','2027년 1월','2027년 1월 15일처럼 며칠까지'],['주소','○○동에서','번지, 동, 호수까지'],['이름','도장에 새긴 이름만','이름을 손으로 쓰기'],['도장','서명만 하기','도장이나 손도장 찍기']];
+var A=[],i=-1,who='me',app=document.getElementById('app'),pap=document.getElementById('paper');
+var W=[30,17,24,8];
+function squig(n){var s='M4 15',k;for(k=0;k<n;k++)s+=' q2-9 4 0 t4-'+(k%3)+' t2 '+(k%3);return'<svg class="w" viewBox="0 0 '+(n*10+8)+' 24" aria-hidden="true"><path pathLength="100" d="'+s+'"/></svg>'}
+var last=-1;
+function paper(all){pap.innerHTML=N.map(function(n,k){var a=all?'g':A[k],c=a==='e'?'y':a||'',t={g:'있음',r:'빈칸',y:'다시 보기'}[c]||'아직 답 안 함';
+ return'<li class="'+c+(k===i?' now':'')+'"'+(k===i?' aria-current="step"':'')+'><b>'+n+'</b><span class="slot">'+(c==='g'?(k===4?'<i class="seal" style="font-style:normal">印</i>':squig(W[k])):'')+'</span><span class="mk" role="img" aria-label="'+t+'">'+({g:'○',r:'✕',y:'?'}[c]||'')+'</span></li>'}).join('');
+ if(last>=0)[].forEach.call(pap.children,function(li,k){if(k!==last)[].forEach.call(li.querySelectorAll('.w path,.seal'),function(x){x.style.animation='none'})})}
+function show(h){app.innerHTML=h;paper(i===8);window.scrollTo(0,0);var t=app.querySelector('h1,h2');t.tabIndex=-1;t.focus({preventScroll:true})}
+function start(){i=-1;A=[];last=-1;show('<h1>유언장 다섯 칸,<br>다 채웠나요?</h1><p>손으로 쓴 유언장은 다섯 칸 중 하나만 비어도 효력이 없을 수 있어요. 1분이면 확인합니다.</p><div class="opts"><button class="opt" data-w="me">내가 쓴 유언장을 볼게요</button><button class="opt" data-w="fam">가족의 유언장을 볼게요</button><button class="opt" data-w="new">아직 안 썼어요<small>쓰는 법부터 볼게요</small></button></div><p class="sub">고른 답은 이 화면에서만 쓰이고, 어디에도 보내거나 저장하지 않습니다.</p><p class="note">공증 사무소에서 만든 유언장은 방식이 달라서 이 표로 확인하지 않습니다.</p>');
+ [].forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){who=b.dataset.w;if(who==='new'){i=8;how()}else{i=0;ask()}}})}
+function ask(){var x=Q[i];show('<p class="num">'+(i+1)+'번째 칸, '+N[i]+'</p><h2>'+x.q+'</h2><p class="sub">'+x.h+'</p><div class="opts">'+x.o.map(function(o){return'<button class="opt'+(o[0]==='y'?' idk':'')+(A[i]===o[0]?' on':'')+'" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>'}).join('')+'</div><button class="back">'+(i?'이전 칸':'처음으로')+'</button>');
+ [].forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){A[i]=b.dataset.v;[].forEach.call(app.querySelectorAll('.opt'),function(c){c.classList.toggle('on',c===b);c.disabled=true});last=i;paper();setTimeout(function(){last=9;i++;i>4?result():ask()},560)}});
+ app.querySelector('.back').onclick=function(){last=9;if(i){i--;ask()}else start()}}
+function todo(t,a){return'<section><h2>'+t+'</h2><ul class="todo">'+a.map(function(x){return'<li><label><input type="checkbox"><span>'+x+'</span></label></li>'}).join('')+'</ul></section>'}
+var MINE=['고친 글자가 있으면, 고친 자리도 직접 쓰고 도장을 찍었다','예전에 쓴 유언장이 있는지 확인했다','믿을 수 있는 사람이 보관 장소를 안다','적어 둔 집이나 땅을 팔았다면 유언장도 새로 썼다'];
+var FAM=['종이와 봉투를 고치거나 버리지 않고 그대로 두었다','돌아가셨다면, 지체 없이 법원에 내고 검인을 청구한다','다른 유언장이 더 있는지 찾아보았다','효력이 있는지는 변호사에게 확인한다'];
+function foot(){return'<section><h2>종이로 챙겨 두세요</h2>'+(VIDEO?'<a class="go" href="'+VIDEO+'">영상으로 자세히 보기</a>':'')+'<a class="go'+(VIDEO?' w2':'')+'" href="checklist.pdf" download="유언장_작성_전_체크리스트.pdf">무료 체크리스트 받기 (PDF)</a><button class="go w2" id="sh">가족에게 보내기</button><p class="msg" id="m" role="status"></p><button class="back" id="re">처음부터 다시</button></section><p class="note">2026년 12월 31일에 확인한 법과 판결 기준입니다. 민법 제1066조, 제1091조, 대법원 2006다25103, 2012다71688, 2009다9768, 97다38510 판결을 참고했습니다. 변호사가 쓰거나 검수한 자료가 아니며, 내 유언장이 유효한지 판단해 드리지 않습니다. 재산이 여러 곳에 있거나 가족 사정이 복잡하면 변호사나 공증 사무소에 확인하세요.</p>'}
+function wire(){document.getElementById('re').onclick=start;document.getElementById('sh').onclick=function(){var u=location.href.split('#')[0],m=document.getElementById('m');if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){m.textContent='주소를 복사했어요. 문자나 카톡에 붙여 넣으세요.'},function(){m.textContent='주소를 복사하지 못했어요. 주소창의 주소를 보내 주세요.'});else m.textContent='주소창의 주소를 복사해서 보내 주세요.'}}
+function result(){i=7;var red=[],yel=[];A.forEach(function(a,k){if(a==='r')red.push(k);else if(a!=='g')yel.push(k)});
+ var nm=function(a){return a.map(function(k){return N[k]}).join(', ')};
+ var s='<h2>'+(red.length?'빈칸이 보여요: '+nm(red):yel.length?'다시 볼 칸이 있어요: '+nm(yel):'다섯 칸이 다 있어요')+'</h2>';
+ s+=red.length?(who==='me'?'<p>이대로 두면 효력이 없을 수 있어요. <b>새 종이에 처음부터 다시 쓰는 편</b>이 안전합니다.</p>':'<p>살아 계시면 새로 쓰실 수 있어요. 이미 돌아가셨다면 <b>빈칸이 보여도 버리거나 채워 넣지 마세요.</b> 효력이 있는지는 변호사에게 확인하세요.</p>')
+  :yel.length?'<p>종이를 꺼내 놓고 다시 보세요. 확인한 뒤에 다시 답하면 됩니다.</p>'
+  :'<p>꼭 있어야 하는 칸은 다 보입니다. 다만 유언장이 유효하다는 확인은 아니에요. 아래도 함께 챙기세요.</p>';
+ s+=red.concat(yel).map(function(k){var c=A[k];return'<div class="box'+(c==='r'?'':' y')+'"><h3>'+N[k]+'</h3><p>'+Q[k][c]+'</p></div>'}).join('');
+ s+=who==='me'?todo('다 쓴 뒤에 볼 것',MINE):todo('가족이 할 일',FAM);
+ show(s+foot());wire()}
+function how(){show('<h2>다섯 칸, 이렇게 채우세요</h2><p>줄 그은 쪽처럼 쓰면 문제가 됩니다. 초록 글씨처럼 쓰세요.</p><ul class="how">'+HOW.map(function(h){return'<li><h3>'+h[0]+'</h3><p><s>'+h[1]+'</s></p><p><em>'+h[2]+'</em></p></li>'}).join('')+'</ul>'+todo('다 쓴 뒤에 볼 것',MINE)+foot());wire()}
+start();
+</script></body></html>

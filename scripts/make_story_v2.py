@@ -141,7 +141,6 @@ def draw(sh, m, t, dur, folder):
         for i, (s, c) in enumerate(zip(sh["choice"], (GREEN, RED))):
             a = ease((t - 0.35 - i * 0.18) / 0.22); y = 330 + 0 * i; x0, x1 = (60, 500) if i == 0 else (530, 1010)
             if a > 0: cx = (x0 + x1) / 2; hw = (x1 - x0) / 2 * a; d.rounded_rectangle((cx - hw, y - 80 * a, cx + hw, y + 80 * a), 24, fill=c, outline=WHITE, width=6); (a > 0.85) and d.text((cx, y - 4), s, font=font(72), fill=WHITE, anchor="mm")
-    if k == "img": d.text((RIGHT, 1545), "AI 그림", font=font(24, 500), fill=(190, 184, 176), anchor="rm")
     if sh.get("stamp") and 0.18 < t < 0.6: q2 = 26 * math.exp(-(t - 0.18) * 11); im = im.transform((W, H), Image.AFFINE, (1, 0, q2 * math.sin(t * 95), 0, 1, q2 * math.cos(t * 80)), Image.NEAREST, fillcolor=(10, 9, 10))
     return im
 

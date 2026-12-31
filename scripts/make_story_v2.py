@@ -3,7 +3,7 @@
 scenes[].voice = 말, shots[] = 그 말 동안 나올 장면들. shot["at"] = 이 낱말이 나올 때 바뀐다(없으면 말 시작).
 shot kind: img(사진) · will(종이) · split(유족/대학 대립) · doc(판결문 실제 화면). in = 들어오는 방식(cut/punch/whip).
 cam = [시작 x, y, 확대, 끝 x, y, 확대] (x·y는 0~1). title 표시: {노랑} [빨강]. 자세한 규칙은 docs/growth/STORY_SHORT_TEMPLATE_V2.md.
-띵 소리(알림음)와 휙 소리는 쓰지 않는다(2026-12-31 사장님). 낮은 배경음과 쿵만."""
+효과음은 하나도 쓰지 않는다(띵·휙·틱·쿵, 2026-12-31 사장님 "넘어갈때 특수 음향 틱 이런거 빼자"). 목소리와 박자 없는 낮은 배경음만."""
 import argparse, json, math, os, re, subprocess, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
@@ -200,13 +200,12 @@ def bed(n, sr, quiet, warm):
     t = np.arange(n) / sr; y = np.zeros(n)
     for notes, on in (((55, 82.4, 110, 130.8), t < warm), ((58.3, 87.3, 116.5, 146.8), t >= warm)):
         e = np.convolve(on.astype(float), np.ones(sr // 4) / (sr // 4), "same"); y += e * sum(np.sin(2 * np.pi * f * t + i) * (0.6 + 0.4 * np.sin(2 * np.pi * (0.11 + 0.03 * i) * t + i)) / (1 + 0.5 * i) for i, f in enumerate(notes))
-    ph = t % 1.12; y = y * 0.020 + 0.075 * np.sin(2 * np.pi * 50 * ph) * np.exp(-ph * 9) + 0.045 * np.sin(2 * np.pi * 50 * np.clip(ph - 0.26, 0, None)) * np.exp(-np.clip(ph - 0.26, 0, None) * 9) * (ph > 0.26)
+    y = y * 0.020  # 심장 박동 같은 박자는 폰에서 "틱"으로 들려 뺐다
     g = np.ones(n); g[int(quiet[0] * sr):int(quiet[1] * sr)] = 0; g = np.convolve(g, np.ones(sr // 12) / (sr // 12), "same"); return (0.5 * y * g * np.clip(t / 0.3, 0, 1) * np.clip((t[-1] - t) / 0.5, 0, 1)).astype("float32")
 
 
 def main():
     import make_longform as L
-    import make_video_v2 as V
     ap = argparse.ArgumentParser(); ap.add_argument("--meta", required=True); ap.add_argument("--out-dir", required=True); ap.add_argument("--still", action="store_true"); ap.add_argument("--audio-only", action="store_true"); a = ap.parse_args()
     T0 = time.time(); m = json.load(open(a.meta, encoding="utf-8")); folder = os.path.dirname(os.path.abspath(a.meta)); out = os.path.abspath(a.out_dir); work = os.path.join(out, "_work"); os.makedirs(work, exist_ok=True); sc = m["scenes"]
     say = lambda s: " ".join(m["say"].get(w, w) for w in s.split(" ")); cut = [0] + [i + 1 for i, x in enumerate(sc) if x.get("pause")] + [len(sc)]; track, words, t0, quiet = [], [], 0.0, (0, 0)
@@ -226,10 +225,7 @@ def main():
     for s, e in zip(shots, [s["start"] for s in shots[1:]] + [total]): s["dur"] = e - s["start"]
     fx = voice.copy(); stamp = next(s["start"] for s in shots if s.get("stamp"))
 
-    def put(sig, t): i = int(t * sr); sig = sig[:len(fx) - i]; fx[i:i + len(sig)] += sig.astype("float32")
-    fx += bed(len(fx), sr, (quiet[0], stamp), stamp + 0.4); put(V.impact(sr, amp=0.6), stamp + 0.12); put(V.impact(sr, amp=0.22), 0.0)
-    for x, ws in zip(sc, words):
-        if "boom" in x: put(V.impact(sr, amp=0.26), ws[0][0] + x["boom"])
+    fx += bed(len(fx), sr, (quiet[0], stamp), stamp + 0.4)
     mixed = os.path.join(work, "mixed.wav"); sf.write(mixed, np.clip(fx, -0.98, 0.98), sr); sf.write(os.path.join(work, "voice_only.wav"), voice, sr); jobs = [(i, shots, m, folder, work, a.still) for i in range(len(shots))]; clips = [os.path.join(work, f"v{i:02d}.mp4") for i in range(len(shots))]
     print(f'소리 준비 {time.time() - T0:.0f}초', flush=True)
     if not a.audio_only:

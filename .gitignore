@@ -11,3 +11,6 @@ input/voice/
 __pycache__/
 *.pyc
 vendor/
+
+# 유료 원고·매출·손님 정보·승인 기록. 이 저장소는 공개라서 절대 올리지 않는다 (2026-12-31)
+business_private/

@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><title>구매하기 | 도장찍기전에</title></head><body><main><div class="brand">도장찍기전에</div>
+<h1 id="name">자료를 불러오는 중입니다</h1>
+<form id="f" hidden><div class="box"><b id="price"></b><br>PDF 파일 1개. 결제하면 바로 받을 수 있습니다.</div>
+<label>메일 주소<input type="email" name="email" required maxlength="100" autocomplete="email"></label><p class="note">구매 확인과 환불 처리에만 씁니다. 이름과 전화번호는 받지 않습니다.</p>
+<label class="ck"><input type="checkbox" name="terms" required><span>일반 법률정보 자료이며 법률상담이 아니라는 것과 <a href="privacy.html" target="_blank" rel="noopener">개인정보 안내</a>를 확인했습니다.</span></label>
+<label class="ck"><input type="checkbox" name="refund" required><span>미리보기를 봤습니다. 내려받기를 시작하면 단순히 마음이 바뀐 이유로는 환불이 제한되는 것에 동의합니다. 내용이 설명과 다르면 환불받을 수 있습니다.</span></label>
+<button>결제하기</button></form><p id="msg" role="status" aria-live="polite"></p></main>
+<script type="module">
+import { $, api, say, won } from './common.js';
+const id = new URLSearchParams(location.search).get('p');
+try {
+  const d = await api('/api/products'), p = d.products.find(x => x.id === id);
+  if (!p) { $('#name').textContent = d.open ? '지금 살 수 없는 자료입니다' : '아직 판매를 시작하지 않았습니다'; }
+  else { $('#name').textContent = p.name; $('#price').textContent = won(p.price); $('#f').hidden = false; }
+} catch (e) { $('#name').textContent = '자료를 불러오지 못했습니다'; say(e.message, true); }
+$('#f').onsubmit = async ev => {
+  ev.preventDefault(); const f = ev.target, b = f.querySelector('button'); b.disabled = true; say('결제창을 여는 중입니다');
+  try {
+    const o = await api('/api/orders', { product_id: id, email: f.email.value, agree_terms: f.terms.checked, agree_refund: f.refund.checked });
+    await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://js.tosspayments.com/v2/standard'; s.onload = ok; s.onerror = () => no(new Error('결제창을 열지 못했습니다')); document.head.append(s); });
+    await TossPayments(o.client_key).payment({ customerKey: TossPayments.ANONYMOUS || 'ANONYMOUS' }).requestPayment({ method: 'CARD', amount: { currency: 'KRW', value: o.amount }, orderId: o.order_id, orderName: o.name, successUrl: location.origin + '/success.html', failUrl: location.origin + '/fail.html' });
+  } catch (e) { say(e.message || '결제를 시작하지 못했습니다', true); b.disabled = false; }
+};
+</script></body></html>

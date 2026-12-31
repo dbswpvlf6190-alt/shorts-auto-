@@ -1,0 +1,18 @@
+# 올리는 순서는 README.md. 기본이 꺼짐(MODE=off)이라 그대로 올려도 결제가 열리지 않는다.
+name = "dojang-shop"
+main = "src/app.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false          # workers.dev 주소에는 계정 이름이 드러나서 쓰지 않는다
+assets = { directory = "./public", binding = "ASSETS" }
+[vars]
+MODE = "off"                 # off | test | live
+LIVE_APPROVED = "no"         # 실제 결제는 사장님이 승인한 뒤 "yes"
+TOSS_CLIENT_KEY = ""         # 화면에 보여도 되는 열쇠
+# 비밀 열쇠는 이 파일에 적지 않는다: wrangler secret put TOSS_SECRET_KEY / TOSS_SECURITY_KEY / ADMIN_TOKEN
+[[d1_databases]]
+binding = "DB"
+database_name = "dojang-shop"
+database_id = "만든-뒤-채우기"
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "dojang-files"

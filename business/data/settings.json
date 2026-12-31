@@ -1,0 +1,28 @@
+{
+ "brand": "도장찍기전에",
+ "monthly_goal": 3000000,
+ "scenario": [
+  {
+   "price": 9900,
+   "count": 100
+  },
+  {
+   "price": 29900,
+   "count": 70
+  }
+ ],
+ "fees": {
+  "card_rate": 0.034,
+  "fee_vat": 0.1,
+  "signup": 220000,
+  "yearly": 110000,
+  "source": "https://www.tosspayments.com/about/fee",
+  "checked_on": "2026-12-31",
+  "note": "일반 요율. 영세·중소 우대율은 확인하지 못함. 부가세 별도"
+ },
+ "download": {
+  "days": 7,
+  "max_count": 5
+ },
+ "shop_open": false
+}

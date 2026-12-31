@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><title>구매 내역 | 도장찍기전에</title></head><body><main><div class="brand">도장찍기전에</div>
+<h1>구매 내역</h1><form id="f"><label>주문번호<input type="text" name="no" required maxlength="64" autocomplete="off"></label><label>메일 주소<input type="email" name="email" required maxlength="100" autocomplete="email"></label><button>찾기</button></form><p id="msg" role="status" aria-live="polite"></p>
+<div id="ok" hidden><div class="box"><b id="name"></b><br><span id="st"></span></div><a class="btn" id="dl">PDF 받기</a>
+<form id="r"><h2>환불 신청</h2><label>이유<textarea name="reason" rows="3" maxlength="500" required></textarea></label><button class="sub">환불 신청하기</button></form></div>
+<form id="q"><h2>문의하기</h2><p class="note">파일과 결제에 관한 문의를 받습니다. 개별 사건에 대한 법률상담은 답해 드릴 수 없습니다.</p><label>메일 주소<input type="email" name="email" required maxlength="100"></label><label>내용<textarea name="message" rows="4" maxlength="1000" required></textarea></label><button class="sub">문의 보내기</button></form></main>
+<script type="module">
+import { $, api, say, won, day } from './common.js';
+const S = { PAID: '결제 완료', REFUND_REQUESTED: '환불 확인 중', REFUNDED: '환불 완료' }; let me;
+const go = (sel, fn) => $(sel).onsubmit = async e => { e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; try { await fn(e.target); } catch (x) { say(x.message, true); } b.disabled = false; };
+const show = o => { $('#name').textContent = o.product; $('#st').textContent = `${won(o.amount)} · ${S[o.status]} · ${day(o.paid_at)}`; const can = !!o.download && o.downloads_left > 0; $('#dl').hidden = !can; if (can) $('#dl').href = o.download; $('#r').hidden = o.status !== 'PAID'; $('#ok').hidden = false; };
+go('#f', async f => { me = { order_id: f.no.value.trim(), email: f.email.value }; show(await api('/api/order', me)); say(''); });
+go('#r', async f => { const r = await api('/api/refund-request', { ...me, reason: f.reason.value }); show(await api('/api/order', me)); say(r.message); });
+go('#q', async f => { const r = await api('/api/inquiries', { order_id: me?.order_id, email: f.email.value, message: f.message.value }); f.reset(); say(r.message); });
+</script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><title>결제 확인 | 도장찍기전에</title></head><body><main><div class="brand">도장찍기전에</div>
+<h1 id="h">결제를 확인하고 있습니다</h1><p id="msg" role="status" aria-live="polite"></p>
+<div id="ok" hidden><a class="btn" id="dl">PDF 받기</a><div class="box">주문번호<br><b id="no"></b><br><span class="note">다시 받거나 환불할 때 필요합니다. 적어 두거나 화면을 저장해 주세요.</span></div><p class="note" id="left"></p><a href="order.html">구매 내역 보기</a></div></main>
+<script type="module">
+import { $, api, say, day } from './common.js';
+const q = new URLSearchParams(location.search);
+try {
+  const o = await api('/api/pay/confirm', { paymentKey: q.get('paymentKey'), orderId: q.get('orderId'), amount: Number(q.get('amount')) });
+  $('#h').textContent = '결제가 끝났습니다'; $('#dl').href = o.download; $('#no').textContent = o.order_id; $('#left').textContent = `${day(o.download_until)}까지 ${o.downloads_left}번 받을 수 있습니다.`; $('#ok').hidden = false;
+} catch (e) { $('#h').textContent = '결제를 확인하지 못했습니다'; say(e.message, true); }
+</script></body></html>

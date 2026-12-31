@@ -1,0 +1,317 @@
+[
+ {
+  "case_no": "2006다25103",
+  "court": "대법원",
+  "decided": "2006-09-08",
+  "case_name": "예금반환·예금",
+  "title": "도장이 없는 123억 유언장",
+  "field": "유언",
+  "point": "날인이 없는 자필 유언장은 효력이 없다",
+  "source_url": "https://www.law.go.kr/판례/(2006다25103)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [
+   "free-will-checklist"
+  ],
+  "paid_products": [
+   "guide-will",
+   "pack-inherit"
+  ],
+  "fit": "높음",
+  "videos": [
+   "story-01"
+  ],
+  "note": "1심 서울중앙지법 2003가합86119도 원문 확인. 2심은 못 읽음"
+ },
+ {
+  "case_no": "2003가합86119",
+  "court": "서울중앙지법",
+  "decided": "2005-07-05",
+  "case_name": "예금반환·예금",
+  "title": "도장이 없는 123억 유언장(1심)",
+  "field": "유언",
+  "point": "날인이 빠진 자필 유언장은 무효이고, 금고에 넣어 둔 채 떠났다면 증여 약속으로도 인정되지 않았다",
+  "source_url": "https://law.go.kr/LSW/precInfoP.do?precSeq=70087",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [
+   "free-will-checklist"
+  ],
+  "paid_products": [
+   "guide-will"
+  ],
+  "fit": "높음",
+  "videos": [
+   "story-01"
+  ],
+  "note": ""
+ },
+ {
+  "case_no": "2012다71688",
+  "court": "대법원",
+  "decided": "2014-09-26",
+  "case_name": "",
+  "title": "'암사동에서' 다섯 글자",
+  "field": "유언",
+  "point": "주소를 다른 곳과 구별되게 직접 써야 한다",
+  "source_url": "https://www.law.go.kr/판례/(2012다71688)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [
+   "free-will-checklist"
+  ],
+  "paid_products": [
+   "guide-will",
+   "pack-inherit"
+  ],
+  "fit": "높음",
+  "videos": [
+   "story-02"
+  ],
+  "note": ""
+ },
+ {
+  "case_no": "98다9021",
+  "court": "대법원",
+  "decided": "1998-07-24",
+  "case_name": "",
+  "title": "부모님 생전에 쓴 상속포기 각서",
+  "field": "상속",
+  "point": "상속이 시작되기 전에 한 포기 약속은 효력이 없다",
+  "source_url": "https://www.law.go.kr/판례/(98다9021)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [
+   "free-inherit-terms"
+  ],
+  "paid_products": [
+   "guide-inherit",
+   "pack-inherit"
+  ],
+  "fit": "높음",
+  "videos": [],
+  "note": ""
+ },
+ {
+  "case_no": "2013다73520",
+  "court": "대법원",
+  "decided": "2016-12-29",
+  "case_name": "",
+  "title": "포기 신고는 했는데, 결정 전에 재산을 처분했다",
+  "field": "상속",
+  "point": "상속포기 신고를 했어도 법원 결정을 고지받기 전에 상속재산을 처분하면 단순승인으로 본다",
+  "source_url": "https://www.law.go.kr/판례/(2013다73520)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [
+   "free-inherit-terms"
+  ],
+  "paid_products": [
+   "guide-inherit"
+  ],
+  "fit": "높음",
+  "videos": [],
+  "note": ""
+ },
+ {
+  "case_no": "2000다31502",
+  "court": "대법원",
+  "decided": "2001-12-28",
+  "case_name": "보험금",
+  "title": "상속인이 받는 사망보험금",
+  "field": "상속",
+  "point": "수익자를 '상속인'으로 정한 생명보험의 사망보험금은 상속인의 고유재산이다",
+  "source_url": "https://www.law.go.kr/판례/(2000다31502)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [
+   "free-inherit-terms"
+  ],
+  "paid_products": [
+   "guide-inherit"
+  ],
+  "fit": "높음",
+  "videos": [],
+  "note": ""
+ },
+ {
+  "case_no": "2014다231378",
+  "court": "대법원",
+  "decided": "2015-04-23",
+  "case_name": "",
+  "title": "계약금 일부만 받은 매도인",
+  "field": "부동산 계약",
+  "point": "해약금 기준은 실제 받은 돈이 아니라 약정한 계약금",
+  "source_url": "https://www.law.go.kr/판례/(2014다231378)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [
+   "free-contract-check"
+  ],
+  "paid_products": [
+   "cases-deposit",
+   "pack-realestate"
+  ],
+  "fit": "높음",
+  "videos": [],
+  "note": ""
+ },
+ {
+  "case_no": "2004다11599",
+  "court": "대법원",
+  "decided": "2006-02-10",
+  "case_name": "소유권이전등기",
+  "title": "집값이 오르자 매도인이 해제하려 했다",
+  "field": "부동산 계약",
+  "point": "특별한 사정이 없으면 약속한 날 전에도 이행에 착수할 수 있고, 그 뒤에는 계약금 배액으로 해제할 수 없다",
+  "source_url": "https://www.law.go.kr/판례/(2004다11599)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [
+   "free-contract-check"
+  ],
+  "paid_products": [
+   "cases-deposit",
+   "pack-realestate"
+  ],
+  "fit": "높음",
+  "videos": [],
+  "note": ""
+ },
+ {
+  "case_no": "97다43468",
+  "court": "대법원",
+  "decided": "1998-01-23",
+  "case_name": "배당이의",
+  "title": "잠깐 주소를 옮겼다가 돌아온 세입자",
+  "field": "전월세",
+  "point": "가족과 함께 잠시라도 전출하면 대항력이 없어지고, 돌아와도 소급해서 되살아나지 않는다",
+  "source_url": "https://www.law.go.kr/판례/(97다43468)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [
+   "free-contract-check"
+  ],
+  "paid_products": [
+   "pack-realestate"
+  ],
+  "fit": "보통",
+  "videos": [],
+  "note": "계약금 판결이 아니라 전세 대항력 판결"
+ },
+ {
+  "case_no": "2016다233576",
+  "court": "대법원",
+  "decided": "2017-12-13",
+  "case_name": "대여금",
+  "title": "남이 대신 써 준 보증인 이름",
+  "field": "가족·돈",
+  "point": "보증인 보호법(옛 법)의 '보증인의 서명'은 보증인이 직접 쓴 것이어야 한다",
+  "source_url": "https://www.law.go.kr/판례/(2016다233576)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [],
+  "paid_products": [
+   "pack-life"
+  ],
+  "fit": "보통",
+  "videos": [],
+  "note": "옛 법 기준이라 지금 법과 대조해야 한다"
+ },
+ {
+  "case_no": "2015스451",
+  "court": "대법원",
+  "decided": "2016-01-25",
+  "case_name": "재산분할",
+  "title": "이혼 전 재산분할 포기 각서",
+  "field": "가족·돈",
+  "point": "혼인 중 미리 한 재산분할 포기는 허용되지 않는다",
+  "source_url": "https://www.law.go.kr/판례/(2015스451)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [],
+  "paid_products": [
+   "pack-life"
+  ],
+  "fit": "보통",
+  "videos": [],
+  "note": ""
+ },
+ {
+  "case_no": "2020그42",
+  "court": "대법원",
+  "decided": "2023-03-23",
+  "case_name": "승계집행문부여에대한이의",
+  "title": "자녀가 모두 상속을 포기하면",
+  "field": "상속",
+  "point": "배우자와 자녀 중 자녀 전부가 포기하면 배우자가 단독상속인이 된다",
+  "source_url": "https://www.law.go.kr/판례/(2020그42)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [
+   "free-inherit-terms"
+  ],
+  "paid_products": [
+   "guide-inherit"
+  ],
+  "fit": "높음",
+  "videos": [],
+  "note": "전원합의체 결정"
+ },
+ {
+  "case_no": "2015다236141",
+  "court": "대법원",
+  "decided": "",
+  "case_name": "",
+  "title": "효도 각서",
+  "field": "가족·돈",
+  "point": "원문을 열지 못함",
+  "source_url": "https://www.law.go.kr/판례/(2015다236141)",
+  "source_status": "원문 미확인",
+  "checked_on": "",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [],
+  "paid_products": [],
+  "fit": "낮음",
+  "videos": [],
+  "note": "원문을 읽기 전에는 상품에 쓰지 않는다"
+ }
+]

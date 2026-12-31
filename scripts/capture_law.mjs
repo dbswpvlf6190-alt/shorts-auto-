@@ -1,6 +1,6 @@
 // 증거형 카드용: 국가법령정보센터(law.go.kr) 실제 화면에서 조문 몇 줄만 찍는다(Node 22+, 설치된 크롬을 따로 띄운 빈 창으로 씀).
 // 사용: node scripts/capture_law.mjs '{"url":"https://www.law.go.kr/법령/상속세및증여세법/제53조","article":"제53조(증여재산 공제)","from":"4. 제2호","to":"1천만원","mask":"1천만원","underline":"3촌 이내의 인척"}' <항목 폴더>
-// 판결문도 된다(url 끝을 /판례/(2006다25103), article을 "【이"로). 글씨를 크게 하려면 "vw":300 처럼 화면을 좁힌다(기본 390).
+// 판결문도 된다(url 끝을 /판례/(2006다25103), article을 "【이"로). 글씨를 크게 하려면 "vw":300 처럼 화면을 좁힌다(기본 390). 하급심 화면(precInfoP.do?precSeq=…)은 안쪽 칸이 스크롤되므로 "inner":true 를 붙인다.
 // 결과: <항목 폴더>/evidence.png 와 meta의 card.evidence에 넣을 값(mask·underline 좌표)을 출력한다. 글자를 못 찾으면 멈춘다(지어내지 않는다).
 import { spawn } from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path';
 const o = JSON.parse(process.argv[2]), out = process.argv[3], port = 9400 + (process.pid % 500);
@@ -16,6 +16,7 @@ const find = o => {
     const at = (t, i0) => { const i = s.indexOf(t, i0); if (i < 0) return null; const j = i + t.length, A = ns.findLast(z => z[1] <= i), B = ns.findLast(z => z[1] < j), r = d.createRange(); r.setStart(A[0], i - A[1]); r.setEnd(B[0], j - B[1]); return { r, i, j }; };
     const f = at(o.from, a); if (!f) continue; const t = at(o.to, f.i), m = at(o.mask, f.i), u = at(o.underline, f.i); if (!t || !m || !u) return { err: '글자를 못 찾음', t: !!t, m: !!m, u: !!u };
     if (o.scroll) f.r.startContainer.parentElement.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (o.scroll && o.inner) { const y = f.r.getClientRects()[0].top - 500; let e = f.r.startContainer.parentElement; while (e && !(e.scrollHeight > e.clientHeight + 50 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; (e || document.scrollingElement).scrollTop += y; }
     const q = z => [...z.r.getClientRects()].map(b => [b.left + ox, b.top + oy, b.right + ox, b.bottom + oy]);
     return { sx: scrollX, sy: scrollY, from: q(f), to: q(t), mask: q(m), under: q(u), text: s.slice(f.i, t.j) };
   } return { err: '조문 없음' };

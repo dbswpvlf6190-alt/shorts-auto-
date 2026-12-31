@@ -10,6 +10,8 @@
 | 90_DAY_PLAN / WEEKLY_CONTENT_CALENDAR | 언제 무엇을, 언제 그만둘지 |
 | MONETIZATION_PLAN | 월 300만 원에 필요한 양 (원칙은 `docs/monetization.md`) |
 | SHORTS_ / LONGFORM_SCRIPT_TEMPLATE | 이야기형 대본 틀 |
+| STORY_SHORT_TEMPLATE_V2 | 이야기형 쇼츠 화면·소리까지 정한 제작 틀(견본 v2) |
+| shorts01_v2/ | 쇼츠 1번 개선 대본·콘티·비교 보고서 |
 | AI_VIDEO_WORKFLOW | 만드는 순서와 도구 |
 | PERFORMANCE_TRACKER | 매주 자동으로 채우는 숫자 |
 

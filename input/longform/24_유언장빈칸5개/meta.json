@@ -10,6 +10,7 @@
  "thumbnail": {
   "style": "v8",
   "scene_prompt": "close-up of a hand holding a small round wooden name stamp paused in midair just above a blank sheet of cream paper on a dark wooden desk, red ink pad beside it, dramatic warm lamp light, tense mood",
+  "image_path": "C:/Users/dbswp/ShortsAutoRender/longform/24_유언장빈칸5개/thumb_src_a.png",
   "lines": [
    "123억 유언장",
    "빠진 건 {하나}"
@@ -49,6 +50,7 @@
    "민법 제1004조·제1004조의2·제1066조·제1068조·제1070조·제1072조·제1091조·제1109조·제1112조·제1115조·제1117조",
    "※ 실제 판결을 바탕으로 정리했습니다. 비슷해 보여도 사건마다 결과가 다를 수 있으니, 쓰기 전에 변호사나 공증 사무소에 확인하세요."
   ],
+  "disclaimer": "⚠️ 유의사항\n이 영상은 정보 제공을 목적으로 하며 법률 자문이 아닙니다. 법은 바뀔 수 있고 사정에 따라 결과가 달라지니, 유언장을 쓰거나 재판을 준비할 때는 변호사나 공증 사무소에 꼭 확인하세요. 영상 속 상속 금액 예시와 유언장 화면은 이해를 돕기 위해 만든 것입니다.",
   "comment_question": "다섯 칸 중 어느 칸이 제일 걱정되세요? 1 도장 · 2 주소 · 3 날짜 · 4 이름 · 5 내용 전부. 번호로 남겨 주세요.",
   "hashtags": [
    "#유언장",
@@ -458,7 +460,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "aerial view of a dense hillside korean neighborhood with hundreds of similar low-rise houses at dusk, warm window lights",
+     "image_prompt": "aerial view of a dense residential district in seoul, hundreds of similar four-story red brick villa apartments with flat green waterproof rooftops packed along narrow alleys, golden evening light, modern south korea",
      "voice": "실제로 그 동네에 살았다고 해도, 동네 이름만으로는 다른 집과 구별이 안 된다."
     },
     {
@@ -542,7 +544,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "a long empty courthouse corridor with wooden benches and tall windows, cool light, waiting mood",
+     "image_prompt": "a clean modern korean courthouse hallway with polished marble floor, a row of simple wooden benches along one wall and large bright windows, one korean person in a coat sitting alone waiting, daylight",
      "voice": "그렇다고 봉투를 믿지는 마세요. 재판까지 가서야 인정받은 거니까요."
     },
     {
@@ -1023,7 +1025,7 @@
     },
     {
      "kind": "art",
-     "image_prompt": "close-up of korean hands holding a smartphone taking a picture of an envelope on a table, cool light, uneasy mood",
+     "image_prompt": "a single smartphone lying face up with a softly glowing blank screen next to a closed cream envelope on a wooden dining table at night, no people, uneasy mood",
      "voice": "형제 단체 대화방에 사진부터 올리기 쉬운데, 먼저 할 일이 있어요."
     },
     {

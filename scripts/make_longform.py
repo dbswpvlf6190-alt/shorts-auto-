@@ -49,7 +49,7 @@ RED = (214, 48, 49)      # 밝은 배경용 경고 […]
 GOLD = gfx.ACCENT
 GREEN = (34, 150, 90)
 COLORS = {"orange": ORANGE, "red": RED, "green": GREEN, "navy": NAVY, "gold": GOLD}
-KINDS = ("art", "title", "cards", "number", "checklist", "compare", "timeline", "photo", "quote", "signal", "quiz", "blocks")
+KINDS = ("art", "title", "cards", "number", "checklist", "compare", "timeline", "photo", "quote", "signal", "quiz", "blocks", "form")
 ART_W, ART_H = 1280, 720
 KLEIN = "@cf/black-forest-labs/flux-2-klein-4b"
 ART_STYLE = ("dark cinematic digital illustration, dramatic moody lighting, rich detail, epic composition, "
@@ -1369,7 +1369,7 @@ def validate(meta):
                 raise ValueError(f"{where}: voice 누락")
             need = {"art": ["image_prompt"], "title": ["title"], "cards": ["cards"], "number": ["amount"], "checklist": ["items"],
                     "compare": ["left", "right"], "timeline": ["points"], "photo": ["caption"], "quote": ["text"], "signal": ["lamps"],
-                    "quiz": ["question", "options"], "blocks": ["total", "on", "on_label", "off_label"]}[sc["kind"]]
+                    "quiz": ["question", "options"], "blocks": ["total", "on", "on_label", "off_label"], "form": ["rows"]}[sc["kind"]]
             for k in need:
                 if k not in sc:
                     raise ValueError(f"{where}: {k} 누락")
@@ -1405,7 +1405,7 @@ def build_upload(meta, out_dir):
     if up.get("sources"):
         parts.append("📚 출처\n" + "\n".join(f"· {x}" for x in up["sources"]))
     money = meta.get("field") == "money"
-    parts.append(MONEY_DISCLAIMER if money else DISCLAIMER)
+    parts.append(up.get("disclaimer") or (MONEY_DISCLAIMER if money else DISCLAIMER))
     if up.get("comment_question"):
         parts.append(f"💬 {up['comment_question']}\n댓글로 남겨 주시면 하나하나 읽어 보겠습니다." if v3 else
                      f"💬 {up['comment_question']}\n댓글로 남겨 주시면 다음 영상 주제에 반영할게요.")

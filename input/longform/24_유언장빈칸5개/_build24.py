@@ -60,7 +60,7 @@ CH = [
   S(FORM('거의 다 채운 유언장', 5, r2=E0, r3=dict(v='2005년 11월 2일'), r5=dict(v='모든 재산을 아들에게')), '문제였습니다.',
     FORM('주소 칸에 적힌 [다섯 글자]', 5, 2, r2=BAD('암사동에서'), r3=dict(v='2005년 11월 2일'), r5=dict(v='모든 재산을 아들에게'))),
   S(CMP('같은 유언장, 다른 답', ('2심', ['{유효}'], 'green'), ('대법원', ['[무효]'], 'red')), '뒤집어요.',
-    A('aerial view of a dense hillside korean neighborhood with hundreds of similar low-rise houses at dusk, warm window lights'), '구별이 안 된다.',
+    A('aerial view of a dense residential district in seoul, hundreds of similar four-story red brick villa apartments with flat green waterproof rooftops packed along narrow alleys, golden evening light, modern south korea'), '구별이 안 된다.',
     QT('판결문에 적힌 기준', '주소는 "{다른 장소와 구별되는 정도}의\n표시를 갖추어야 한다"', '대법원 2012다71688')),
   S(A('an old korean desk from the late 1980s with a brown envelope, an ink brush and a small desk clock without numerals, nostalgic warm light'), '유언장입니다.',
     QZ('"서울에서"라고만 적은 유언장', ['유효', '무효'], pause=3)),
@@ -68,7 +68,7 @@ CH = [
     A('a hand holding a pen over the back of a plain blank cream envelope on a wooden desk, warm light, no writing', clip='5_봉투'), '직접 썼어요.',
     CMP('법원은 하나로 봤다', ('종이', ['내용 · 날짜 · 이름', '손도장'], 'navy'), ('봉투', ['직접 쓴', '{집 주소}'], 'green'))),
   S(CMP('비슷한데 결과는 반대', ('"암사동에서"', ['[무효]'], 'red'), ('"서울에서" + 봉투 주소', ['{유효}'], 'green')), '반대였어요.',
-    A('a long empty courthouse corridor with wooden benches and tall windows, cool light, waiting mood'), '인정받은 거니까요.',
+    A('a clean modern korean courthouse hallway with polished marble floor, a row of simple wooden benches along one wall and large bright windows, one korean person in a coat sitting alone waiting, daylight'), '인정받은 거니까요.',
     FORM('두 번째 칸, {주소}', 2, 2))]),
  dict(title='세 번째 칸: 날짜', tag='빈칸 3 / 5', art_title='세 번째 칸 · [날짜]', art_en='Blank No. 3', source='출처: 대법원 2009다9768 · 민법 제1109조', v=[
   QZ('"2002년 12월"\n이 날짜, 괜찮을까?', ['괜찮다', '안 된다'], pause=3),
@@ -105,7 +105,7 @@ CH = [
     A('a healthy smiling korean elderly couple writing together at a sunny kitchen table with tea cups, seen from the side, warm morning light'))]),
  dict(title='유언장을 발견했다면', tag='발견한 사람이 할 일', art_title='서랍 속 [유언장]', art_en='If You Find a Will', source='출처: 민법 제1091조 · 제1004조 · 대법원 97다38510', v=[
   S(A('a half-open wooden drawer in an old korean bedroom with a yellowed cream envelope inside, a hand reaching toward it, soft light'), '찾았다면요?',
-    A('close-up of korean hands holding a smartphone taking a picture of an envelope on a table, cool light, uneasy mood'), '할 일이 있어요.',
+    A('a single smartphone lying face up with a softly glowing blank screen next to a closed cream envelope on a wooden dining table at night, no people, uneasy mood'), '할 일이 있어요.',
     CL('유언장을 찾았다면', ['종이는 {그대로} 둔다', '지체 없이 {법원에} 낸다', '확인을 받는다 = {검인}'])),
   S(CMP('검인은 어떤 절차?', ('맞아요', ['지금 상태를', '{확인해 두는} 절차'], 'green'), ('아니에요', ['유효 · 무효를', '[정하는] 절차'], 'red')), '따로 다툽니다.',
     QT('숨기거나 없애면', '유언서를 위조·변조·파기 또는 {은닉한 자}는\n[상속인이 되지 못한다]', '민법 제1004조 제5호 요약'))]),
@@ -162,7 +162,7 @@ fc = '2026-12-31 확인. ' + notes[notes.index('## 사실 확인'):].replace('\n
 ENV = next(s['image_prompt'] for c in chapters for s in c['scenes'] if 'safe deposit box' in s.get('image_prompt', ''))
 meta = {'format': 'long', 'rate': '+30%', 'voice_style': 'M1', 'field': 'realestate', 'card_theme': 'dark',
         'script_version': 'v10 빈칸 채우기형 — 12/31 사장님 "대본 이대로 만들고"', 'privacy': 'private', 'fact_check': fc,
-        'thumbnail': {'style': 'v8', 'scene_prompt': STAMP, 'lines': ['123억 유언장', '빠진 건 {하나}'], 'tag': '실제 대법원 판결', 'line2_color': 'white'},
+        'thumbnail': {'style': 'v8', 'scene_prompt': STAMP, 'image_path': os.path.expanduser('~/ShortsAutoRender/longform/24_유언장빈칸5개/thumb_src_a.png').replace(os.sep, '/'), 'lines': ['123억 유언장', '빠진 건 {하나}'], 'tag': '실제 대법원 판결', 'line2_color': 'white'},
         'thumbnail_b': {'style': 'v8', 'scene_prompt': ENV, 'lines': ['직접 쓴 유언장인데', '123억이 [무효]?'], 'tag': '실제 대법원 판결'},
         'upload': {
             'title': '자필 유언장 효력, 직접 쓴 123억 유언장이 왜 무효? (유언장 쓰는 법·주소·날짜·도장·공증)',
@@ -173,6 +173,7 @@ meta = {'format': 'long', 'rate': '+30%', 'voice_style': 'M1', 'field': 'realest
             'sources': ['대법원 2006다25103(날인 없는 유언장) · 2012다71688("암사동에서") · 2009다9768(날짜) · 97다38510(봉투 주소·손도장·검인)', '대법원 2024다260146(2026.6.24, 유언 뒤 부동산 매매) · 2024다309430(2026.4.2, 말로 남긴 유언)',
                         '민법 제1004조·제1004조의2·제1066조·제1068조·제1070조·제1072조·제1091조·제1109조·제1112조·제1115조·제1117조',
                         '※ 실제 판결을 바탕으로 정리했습니다. 비슷해 보여도 사건마다 결과가 다를 수 있으니, 쓰기 전에 변호사나 공증 사무소에 확인하세요.'],
+            'disclaimer': '⚠️ 유의사항\n이 영상은 정보 제공을 목적으로 하며 법률 자문이 아닙니다. 법은 바뀔 수 있고 사정에 따라 결과가 달라지니, 유언장을 쓰거나 재판을 준비할 때는 변호사나 공증 사무소에 꼭 확인하세요. 영상 속 상속 금액 예시와 유언장 화면은 이해를 돕기 위해 만든 것입니다.',
             'comment_question': '다섯 칸 중 어느 칸이 제일 걱정되세요? 1 도장 · 2 주소 · 3 날짜 · 4 이름 · 5 내용 전부. 번호로 남겨 주세요.',
             'hashtags': ['#유언장', '#자필유언장', '#유언장쓰는법', '#유언장효력', '#유언장공증', '#상속', '#유류분', '#상속분쟁', '#5060', '#도장찍기전에'],
             'tags': ['유언장', '자필 유언장', '자필 유언장 효력', '유언장 쓰는 법', '유언장 공증', '유언장 주소', '유언장 도장', '유언장 날짜', '유언장 검인', '유류분', '유류분 청구', '상속', '상속 분쟁', '상속권 상실', '유언 공증 증인', '5060', '도장찍기전에'],

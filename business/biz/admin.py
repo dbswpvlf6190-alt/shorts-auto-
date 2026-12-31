@@ -104,8 +104,8 @@ def v_products(q):
         links = [f'<a href="/site/{p["id"]}/index.html" target="_blank">판매 페이지 미리보기</a>'] if (store.OUT / "site" / p["id"]).exists() else []
         if s["pdf"]: links.insert(0, f'<a href="/pdf/{p["id"]}" target="_blank">PDF 보기 ({s["pdf"]["pages"]}쪽{", 초안" if s["pdf"].get("draft") else ""})</a>')
         b.append(f'<div class="item"><h3>{E(p["name"])}</h3><p class="sub">{E(p["tier"])} · {core.stage(p, st)} · 판매 {v.get("sales", 0)}건 · 환불 {v.get("refunds", 0)}건 · 매출 {won(v.get("revenue", 0))}</p><p>{E(p["description"])}</p><p>{" · ".join(links)}</p>'
-                 + f'<details><summary>확인과 승인 ({len(m)}개 남음)</summary>{ul(m)}<p class="sub">대상: {E(p["audience"])}<br>해결하려는 것: {E(p["need"])}<br>차례: {E(" / ".join(p["toc"]))}<br>근거 판결: {E(", ".join(p["cases"]) or "없음")}<br>연결 영상: {E(", ".join(p["videos"]) or "없음")}<br>판매 주소: {E(p["sales_url"] or "아직 없음")}</p>'
-                 + (table(["확인", "상태", ""], [[t, mark(k), form("stamp", WHO() + field("note", "메모" if k != "legal" else "변호사 이름·날짜", size=22, maxlength=300), t + "하기", k == "approve", k == "approve" and bool(m), id=p["id"], kind=k) + (form("unstamp", WHO(), "취소", id=p["id"], kind=k) if s[k] else "")] for k, t in core.STAMPS.items()]) + form("pdf", "", "PDF 만들기", id=p["id"]) if has else '<p class="sub">원고를 쓰면 확인 단추가 나옵니다.</p>')
+                 + f'<details><summary>확인과 승인 ({len(m)}개 남음)</summary>{ul(m)}<p class="sub">원문 대조: {(st.get(p["id"], {}).get("source") or {}).get("at", "")[:10] + " Claude (변호사 검수 아님)" if core.source_ok(p, st) else "아직"}<br>대상: {E(p["audience"])}<br>해결하려는 것: {E(p["need"])}<br>차례: {E(" / ".join(p["toc"]))}<br>근거 판결: {E(", ".join(p["cases"]) or "없음")}<br>연결 영상: {E(", ".join(p["videos"]) or "없음")}<br>판매 주소: {E(p["sales_url"] or "아직 없음")}</p>'
+                 + (table(["확인", "상태", ""], [[t, mark(k), form("stamp", WHO() + field("note", "메모", size=22, maxlength=300), t + "하기", k == "approve", k == "approve" and bool(m), id=p["id"], kind=k) + (form("unstamp", WHO(), "취소", id=p["id"], kind=k) if s[k] else "")] for k, t in core.STAMPS.items()]) + form("pdf", "", "PDF 만들기", id=p["id"]) if has else '<p class="sub">원고를 쓰면 확인 단추가 나옵니다.</p>')
                  + (f'<p class="sub">공개까지 남은 것: {E(" / ".join(pub))}</p>' if pub else '<p class="good">공개할 수 있습니다</p>') + "</details></div>")
     return "".join(b)
 
@@ -132,7 +132,7 @@ def v_money(q):
 
 def v_risks(q):
     rs = core.risks(); s = core.seller(); n = sum(not r["done"] for r in rs); op = store.load("shop", {}).get("open")
-    b = [f'<h1>출시 점검</h1><p>유료 상품은 아래가 모두 끝나야 팔 수 있습니다. 남은 것 {n}개.</p><p class="sub">법률정보라고 적어 두는 것만으로 책임이 없어지지 않습니다. 변호사와 세무사에게 직접 확인해 주세요.</p>']
+    b = [f'<h1>출시 점검</h1><p>유료 상품은 아래가 모두 끝나야 팔 수 있습니다. 남은 것 {n}개.</p><p class="sub">법률정보라고 적어 두는 것만으로 책임이 없어지지 않습니다. 유료 자료는 변호사 검수 대신 Claude가 법·판결 원문과 대조합니다. 책임은 판매자에게 있습니다.</p>']
     for r in rs:
         d = r["done"]
         b.append(f'<div class="item"><h3>{E(r["title"])}</h3><p class="sub">{E(r["area"])} · 확인할 사람: {E(r["who"])}' + (f' · <a href="{E(r["source"])}" target="_blank" rel="noreferrer">근거</a>' if r["source"] else "") + f'</p><p>{E(r["why"])}</p>' + (f'<p class="good">끝남: {E(d["by"])} {d["at"][:10]} · {E(d["note"])}</p>' + form("risk", WHO(), "되돌리기", id=r["id"], undo=1) if d else form("risk", field("note", "어떻게 확인했나", size=34, maxlength=300, required="") + WHO(), "확인 끝", id=r["id"])) + "</div>")
@@ -157,9 +157,12 @@ def act(f):
     if a == "ai":
         tri = {"yes": True, "no": False}
         r = ai_label.approve(g("id"), g("who"), g("final"), {k: tri.get(g("f_" + k)) for k in ai_label.FACTS}); return f"AI 표시 {r['final']}로 승인했습니다. Studio에서도 같은지 확인해 주세요"
-    if a == "stamp": core.stamp(g("id"), g("kind"), g("who"), g("note")); return "기록했습니다"
+    if a == "stamp":
+        core.stamp(g("id"), g("kind"), g("who"), g("note"))
+        if g("kind") != "fact" or not core.source_ok(core.product(g("id"))): return "기록했습니다"
+        r = render.build(g("id")); pages.build(); return f"사실 확인을 기록하고 '초안' 표시를 뺀 PDF {r['pages']}쪽을 만들었습니다. PDF를 열어 본 뒤 승인해 주세요"
     if a == "unstamp": core.unstamp(g("id"), g("kind"), g("who")); return "취소했습니다"
-    if a == "pdf": r = render.build(g("id")); pages.build(); return f"PDF {r['pages']}쪽을 만들었습니다" + (" (검수 전 초안)" if r["draft"] else "")
+    if a == "pdf": r = render.build(g("id")); pages.build(); return f"PDF {r['pages']}쪽을 만들었습니다" + (" (확인 전 초안)" if r["draft"] else "")
     if a == "site": return f"미리보기 {len(pages.build())}개를 만들었습니다. 인터넷에는 올리지 않았습니다"
     if a == "case":
         if g("id") not in core.cases(): raise ValueError("그런 판결이 없습니다")

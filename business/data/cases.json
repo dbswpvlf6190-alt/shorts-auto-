@@ -382,5 +382,93 @@
   "fit": "높음",
   "videos": [],
   "note": "확정. 하급심 판결"
+ },
+ {
+  "case_no": "2009다9768",
+  "court": "대법원",
+  "decided": "2009-05-14",
+  "case_name": "소유권이전등기말소",
+  "title": "날짜에서 '일'이 빠진 유언장",
+  "field": "유언",
+  "point": "연·월만 적고 일을 적지 않은 자필 유언장은 효력이 없다",
+  "source_url": "https://www.law.go.kr/판례/(2009다9768)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [],
+  "paid_products": [
+   "guide-will"
+  ],
+  "fit": "보통",
+  "videos": [],
+  "note": ""
+ },
+ {
+  "case_no": "97다38510",
+  "court": "대법원",
+  "decided": "1998-06-12",
+  "case_name": "주주명의개서절차이행",
+  "title": "봉투에 주소, 도장 대신 손도장",
+  "field": "유언",
+  "point": "손도장도 날인으로 유효하고 주소는 유언장의 일부로 볼 수 있는 봉투에 적어도 되며, 검인은 유언의 유효를 판단하는 절차가 아니다",
+  "source_url": "https://www.law.go.kr/판례/(97다38510)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [],
+  "paid_products": [
+   "guide-will"
+  ],
+  "fit": "보통",
+  "videos": [],
+  "note": ""
+ },
+ {
+  "case_no": "2010다7904",
+  "court": "대법원",
+  "decided": "2010-06-10",
+  "case_name": "대여금",
+  "title": "나중에 뒤집힌 재판으로 생긴 빚",
+  "field": "상속",
+  "point": "중대한 과실은 조금만 주의했다면 알 수 있었는데 게을리해 몰랐던 것이고, 없었다는 증명은 상속인이 한다",
+  "source_url": "https://www.law.go.kr/판례/(2010다7904)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [],
+  "paid_products": [
+   "guide-inherit"
+  ],
+  "fit": "보통",
+  "videos": [],
+  "note": ""
+ },
+ {
+  "case_no": "2013두1041",
+  "court": "대법원",
+  "decided": "2013-05-23",
+  "case_name": "양도소득세 부과처분 취소",
+  "title": "상속을 포기한 아내의 보험금 3억 원",
+  "field": "상속",
+  "point": "상속을 포기한 사람은 고인의 밀린 세금을 이어받지 않고 사망보험금은 상속으로 받은 재산이 아니다",
+  "source_url": "https://www.law.go.kr/판례/(2013두1041)",
+  "source_status": "원문 확인",
+  "checked_on": "2026-12-31",
+  "viewer_interest": null,
+  "comment_questions": [],
+  "info_needs": [],
+  "free_products": [],
+  "paid_products": [
+   "guide-inherit"
+  ],
+  "fit": "보통",
+  "videos": [],
+  "note": "그 뒤 2014-12-23 국세기본법 제24조 제2항이 생겨 세금을 피하려는 보험은 상속받은 재산으로 본다. 이 판결만 따로 소개하지 않는다"
  }
 ]

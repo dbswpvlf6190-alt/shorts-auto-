@@ -4,7 +4,7 @@ from pathlib import Path
 from . import core, store
 
 FONT = (store.ROOT / "assets/fonts/NotoSansKR-VF.ttf").as_uri()
-NOTICE = ("이 자료는 공개된 법령과 판결을 바탕으로 한 일반 정보입니다. 개별 사건에 대한 법률 자문이 아니며, 사정이 다르면 결론도 달라질 수 있습니다. "
+NOTICE = ("이 자료는 공개된 법령과 판결을 바탕으로 한 일반 정보입니다. 변호사가 쓰거나 검수한 자료가 아니고, 개별 사건에 대한 법률 자문도 아닙니다. 사정이 다르면 결론도 달라질 수 있습니다. "
           "실제 결정을 하기 전에 변호사 등 전문가에게 확인해 주세요.")
 
 
@@ -46,12 +46,12 @@ def print_pdf(doc, out):
 
 
 def build(pid):
-    """확인이 다 끝났으면 완성본, 아니면 '검수 전' 초안을 만든다. 판매 승인은 하지 않는다."""
+    """확인이 다 끝났으면 완성본, 아니면 '확인 전' 초안을 만든다. 판매 승인은 하지 않는다."""
     p, st = core.product(pid), store.load("state", {})
     if not core.manuscript(p):
         raise ValueError("원고가 아직 없습니다")
     s = core.stamps(p, st)
-    draft = not (core.good(s, "fact") and (p["tier"] == "무료" or core.good(s, "legal")) and not core.todos(p) and not core.problems(p))
+    draft = not (core.good(s, "fact") and core.source_ok(p, st) and not core.todos(p) and not core.problems(p))
     import pymupdf
     from . import design
     out = core.pdf_path(pid); design.make(p, draft, out)

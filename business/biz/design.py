@@ -56,7 +56,7 @@ def cover(p, draft):
     svg = (f'<svg viewBox="0 0 110 196" preserveAspectRatio="none"><defs><pattern id="d" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M6.5 0 13 6.5 6.5 13 0 6.5ZM6.5 3.2 9.8 6.5 6.5 9.8 3.2 6.5Z" fill="none" stroke="{s}" stroke-opacity="{t}" stroke-width=".35"/></pattern></defs>'
            f'<rect width="110" height="196" fill="url(#d)"/><g stroke="{RED if free else "#e9e4d6"}" stroke-width=".8" fill="none"><path d="M97 0V196"/>{sew}</g></svg>')
     return (f'<section class="cover" style="margin:0">{svg}<div class="slip"><div class="serif" style="font-size:{size}pt">{e(p["name"])}</div></div><div class="seal"><span>도장<br>찍기<br>전에</span></div>'
-            + (f'<div class="draft">초안 · 법률 검수 전<br>판매·배포 금지</div>' if draft else "")
+            + (f'<div class="draft">초안 · 확인 전<br>판매·배포 금지</div>' if draft else "")
             + f'<div class="cd">{e(p["description"])}</div><div class="cf">{"판결문을 원문으로 확인했습니다<br>" if p["cases"] else ""}{store.now()[:10].replace("-", ". ")} 기준 · 법률 자문이 아닙니다</div></section>')
 
 

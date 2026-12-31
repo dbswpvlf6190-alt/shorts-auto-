@@ -23,7 +23,7 @@ class Base(unittest.TestCase):
         core.pdf_path(pid).parent.mkdir(exist_ok=True); core.pdf_path(pid).write_bytes(body); st = store.load("state", {})
         st.setdefault(pid, {})["pdf"] = {"at": "", "fp": core.fingerprint(core.product(pid)), "sha": core.file_hash(core.pdf_path(pid)), "pages": 3, "draft": draft}; store.save("state", st)
     def approve(self, pid="guide-will"):
-        core.stamp(pid, "fact", W); core.stamp(pid, "legal", W, "김변호사 2027-01-10"); core.stamp(pid, "approve", W)
+        core.record_source(pid, "시험"); core.stamp(pid, "fact", W); core.stamp(pid, "approve", W)
     def ready(self):
         self.approve(); store.save("seller", dict.fromkeys(core.SELLER, "값")); store.save("shop", {"open": True})
         for r in core.risks(): core.check_risk(r["id"], W, "확인했습니다")
@@ -53,17 +53,17 @@ class Gates(Base):
         with self.assertRaises(ValueError): core.stamp("guide-will", "approve", W)
         core.stamp("guide-will", "fact", W)
         with self.assertRaises(ValueError): core.stamp("guide-will", "approve", W)
-        with self.assertRaises(ValueError): core.stamp("guide-will", "legal", W, "")
-        core.stamp("guide-will", "legal", W, "김변호사 2027-01-10"); core.stamp("guide-will", "approve", W); self.assertEqual(core.stage(core.product("guide-will")), "승인됨")
+        core.record_source("guide-will", "시험"); core.stamp("guide-will", "approve", W); self.assertEqual(core.stage(core.product("guide-will")), "승인됨")
     def test_any_change_cancels(self):
-        self.approve(); p = core.product("guide-will"); good = core.manuscript(p); self.write(good + "."); self.assertFalse(core.stamps(p)["approve"]["valid"]); self.assertFalse(core.stamps(p)["legal"]["valid"])
+        self.approve(); p = core.product("guide-will"); good = core.manuscript(p); self.write(good + "."); self.assertFalse(core.stamps(p)["approve"]["valid"]); self.assertFalse(core.source_ok(p))
         self.write(good); self.assertTrue(core.stamps(p)["approve"]["valid"]); core.pdf_path("guide-will").write_bytes(b"other"); self.assertFalse(core.stamps(p)["approve"]["valid"])
         self.fake_pdf("guide-will", False, b"new pdf"); self.assertFalse(core.stamps(p)["approve"]["valid"])  # 새 PDF는 다시 승인
         self.fake_pdf("guide-will", False); self.assertFalse(core.stamps({**p, "price": 29900})["approve"]["valid"])
     def test_draft_pdf_or_todo_blocks(self):
-        core.stamp("guide-will", "fact", W); core.stamp("guide-will", "legal", W, "김변호사 확인"); self.fake_pdf("guide-will", True)
+        core.stamp("guide-will", "fact", W); core.record_source("guide-will", "시험"); self.fake_pdf("guide-will", True)
         with self.assertRaises(ValueError): core.stamp("guide-will", "approve", W)
         self.write("## 가\n\n[검수필요: 확인]\n"); self.assertTrue(any("검수 표시" in x for x in core.missing(core.product("guide-will"))))
+        with self.assertRaises(ValueError): core.record_source("guide-will", "시험")
     def test_unread_case_and_bad_words(self):
         p = core.product("guide-will"); self.assertIn("원문을 읽지 않은 판결: 2015다236141", core.problems({**p, "cases": p["cases"] + ["2015다236141"]})); self.assertTrue(core.problems({**p, "cases": ["2099다1"]}))
         for t in ("이것만 알면 무조건 됩니다", "대법원 2099다12345 판결", "상법 제730조", "신년운세"):
@@ -93,7 +93,7 @@ class Pages(Base):
     def test_foreign_folder_is_kept(self):
         d = store.OUT / "site"; d.mkdir(parents=True); (d / "남의파일.txt").write_text("x"); pages.build(); self.assertTrue((d / "남의파일.txt").exists())
     def test_draft_cover_and_html_is_escaped(self):
-        p = core.product("guide-will"); self.assertIn("검수 전", design.document(p, True)); self.assertNotIn("검수 전", design.document(p, False)); self.assertIn("&lt;script&gt;", pages.page({**p, "name": "<script>"}, False, []))
+        p = core.product("guide-will"); self.assertIn("확인 전<br>", design.document(p, True)); self.assertNotIn("확인 전<br>", design.document(p, False)); self.assertIn("&lt;script&gt;", pages.page({**p, "name": "<script>"}, False, []))
         self.write("[검수필요: 가]")
         with self.assertRaises(ValueError): design.document(p, False)
 

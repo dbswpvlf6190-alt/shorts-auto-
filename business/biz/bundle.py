@@ -31,7 +31,7 @@ def main():
         elif core.manuscript(p):
             made = store.load("state", {}).get(p["id"], {}).get("pdf", {})  # 원고가 그대로면 다시 만들지 않는다
             if not (f.exists() and made.get("fp") == core.fingerprint(p) and made.get("sha") == core.file_hash(f)): render.build(p["id"])
-            items.append((p, f, "초안, 확인 전" if p["tier"] == "무료" else "초안, 법률 검수 전"))
+            items.append((p, f, "초안, 확인 전" if store.load("state", {})[p["id"]]["pdf"]["draft"] else "완성본"))
         else: ideas.append(f'{p["name"]} ({p["price"]:,}원)')
     out = pymupdf.open(); at = 2; rows = []
     for p, f, s in items:

@@ -3,7 +3,7 @@
  "version": 2,
  "status": "개선판 견본 — 사장님 확인 전, 업로드 금지",
  "rate": "+12%",
- "voice_style": "M3",
+ "voice_style": "google:Enceladus",
  "say": {
   "123억을": "백이십삼억을",
   "123억은": "백이십삼억은"

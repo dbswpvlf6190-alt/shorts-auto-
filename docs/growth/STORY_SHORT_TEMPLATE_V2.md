@@ -43,14 +43,14 @@
 - 10편이 모두 1,000회가 안 되면 접는다(`90_DAY_PLAN.md`, 2/14).
 
 ## 목소리 후보 (12/31 사장님 "나레이션 목소리 마음에 안드는데 변경할 내용 찾아보자")
-견본에 쓴 것은 Supertonic M3(+12%, 음질 6단계). 고르시기 전에는 새 이야기형을 만들지 않는다.
+견본에 쓴 것은 Supertonic M3(+12%, 음질 6단계). (12/31 구글 2번으로 결정, 아래 '목소리 결정' 참고)
 비교 영상 번호: 1=M5, 2=M2, 3=M3, 4=M4, 5=M1, 6=F5, 7=F3, 8=F1, 9=F4, 10=F2 (모두 +5%, 음질 16단계, 무료).
 마음에 드는 것이 없으면: 구글 Chirp 3 HD(한국어 됨, 목소리 30개, 매달 100만 글자까지 무료, 결제수단 등록 필요) → 타입캐스트 베이직(월 9,900원, 약 60분, 상업 이용 됨). 가격은 12/31 공식 페이지 기준. 가입·결제수단 등록은 사장님 몫.
 
 ## 목소리 결정 진행 (12/31 밤)
-- **사장님이 구글 2번(Enceladus, 남자)을 고르셨다.** 견본 영상을 들어 보신 뒤 확정한다. 확정 전에는 새 이야기형을 만들지 않는다.
+- **사장님이 구글 2번(Enceladus, 남자)을 고르셨다.** **12/31 견본을 보시고 "이 목소리로 가자" → 이야기형 쇼츠의 기본 목소리로 확정.** 롱폼 목소리는 정하지 않았다(그대로).
 - 연결: `scripts/google_voice.py`(Gemini TTS `gemini-3.8-flash-tts`). `make_story_v2.py --voice google:Enceladus` 또는 meta `"voice_style": "google:Enceladus"`. 열쇠는 `credentials/gemini_key.txt`(사장님이 AI Studio에서 만들어 저장, 깃·채팅에 남기지 않는다).
 - 결제를 연결하지 않은 무료 이용으로 쓴다(공식 요금표에 무료 이용 가능 표시, 하루 한도는 문서에 없음). 무료 이용에서는 보낸 글을 구글이 서비스 개선에 쓸 수 있으니 공개할 대본만 보낸다(유료 원고·고객 정보 금지). 견본 30개는 Chirp 3 HD라 같은 이름이라도 느낌이 조금 다를 수 있다.
 - 구글 견본 번호: 남자 1 Algieba, 2 Enceladus, 3 Charon, 4 Sadaltager, 5 Alnilam, 6 Algenib, 7 Zubenelgenubi, 8 Sadachbia, 9 Umbriel, 10 Orus, 11 Iapetus, 12 Achird, 13 Puck, 14 Schedar, 15 Fenrir, 16 Rasalgethi / 여자 17 Gacrux, 18 Laomedeia, 19 Autonoe, 20 Pulcherrima, 21 Kore, 22 Aoede, 23 Vindemiatrix, 24 Despina, 25 Sulafat, 26 Zephyr, 27 Erinome, 28 Callirrhoe, 29 Leda, 30 Achernar.
 - 출처(12/31 확인): https://aistudio.google.com/docs/pricing , https://aistudio.google.com/docs/speech-generation , https://aistudio.google.com/docs/terms
-- **12/31 밤 견본 완성(42.1초, -16.8 LUFS):** 사장님이 AI Studio 약관에 동의하시고 크롬 화면(aistudio.google.com/generate-speech)에서 만들었다. 열쇠 파일 없이 된다: 느낌 칸에 `google_voice.py`의 STYLE 문장, 대본은 `say`를 바꾼 글 그대로 한 번에 넣고 받은 소리를 `google_voice.py --wav … --meta … --out-dir …` → `make_story_v2.py --voice google:Enceladus`. 내려받기는 그때마다 사장님께 여쭙는다. 견본: 데스크톱 `도장찍기전에_견본영상/이야기형_구글2번목소리_123억유언장.mp4`. **사장님 확인 전.**
+- **12/31 밤 견본 완성(42.1초, -16.8 LUFS):** 사장님이 AI Studio 약관에 동의하시고 크롬 화면(aistudio.google.com/generate-speech)에서 만들었다. 열쇠 파일 없이 된다: 느낌 칸에 `google_voice.py`의 STYLE 문장, 대본은 `say`를 바꾼 글 그대로 한 번에 넣고 받은 소리를 `google_voice.py --wav … --meta … --out-dir …` → `make_story_v2.py --voice google:Enceladus`. 내려받기는 그때마다 사장님께 여쭙는다. 견본: 데스크톱 `도장찍기전에_견본영상/이야기형_구글2번목소리_123억유언장.mp4`. 목소리는 사장님이 확정. 업로드·예약 허락은 아직 받지 않았다.

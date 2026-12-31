@@ -158,6 +158,7 @@ def act(f):
         tri = {"yes": True, "no": False}
         r = ai_label.approve(g("id"), g("who"), g("final"), {k: tri.get(g("f_" + k)) for k in ai_label.FACTS}); return f"AI 표시 {r['final']}로 승인했습니다. Studio에서도 같은지 확인해 주세요"
     if a == "stamp":
+        if g("kind") == "fact" and not core.missing(core.product(g("id"))): return "이미 확인됐습니다. PDF를 열어 본 뒤 승인해 주세요"  # 여러 번 눌러도 다시 만들지 않는다
         core.stamp(g("id"), g("kind"), g("who"), g("note"))
         if g("kind") != "fact" or not core.source_ok(core.product(g("id"))): return "기록했습니다"
         r = render.build(g("id")); pages.build(); return f"사실 확인을 기록하고 '초안' 표시를 뺀 PDF {r['pages']}쪽을 만들었습니다. PDF를 열어 본 뒤 승인해 주세요"
@@ -210,7 +211,7 @@ class H(BaseHTTPRequestHandler):
         except Exception: traceback.print_exc(); body = '<p class="flash bad">화면을 만들지 못했습니다. 검은 창의 글을 Claude에게 보여 주세요.</p>'
         fl = f'<p class="flash {"bad" if q.get("bad") else ""}" role="status">{E(q["m"])}</p>' if q.get("m") else ""
         nav = "".join(f'<a href="/{k}"{" class=on aria-current=page" if k == path else ""}>{t}</a>' for k, t in TABS)
-        self.send(200, f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{dict(TABS)[path]} | 도장찍기전에 관리</title><style>{CSS}</style></head><body><header><div><b>도장찍기전에 관리</b><nav>{nav}</nav></div></header><main>{fl}{body}</main></body></html>')
+        self.send(200, f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{dict(TABS)[path]} | 도장찍기전에 관리</title><style>{CSS}</style></head><body><header><div><b>도장찍기전에 관리</b><nav>{nav}</nav></div></header><main>{fl}{body}</main><script>document.addEventListener("submit",e=>{{const b=e.target.querySelector("button");if(b)setTimeout(()=>{{b.disabled=true;b.textContent="하는 중… 10초쯤 기다려 주세요"}})}})</script></body></html>')
 
     def do_POST(self):
         n = int(self.headers.get("Content-Length") or 0); path = urlparse(self.path).path

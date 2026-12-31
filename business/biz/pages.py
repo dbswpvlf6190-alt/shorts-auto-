@@ -1,7 +1,7 @@
 """상품별 판매 페이지. 인터넷에 올리지 않는다. 내 컴퓨터 output/business/site 에만 만든다.
 
 preview = 사장님이 보는 미리보기(전 상품, '준비 중' 표시). public = 공개해도 되는 상품만 골라 담은 폴더."""
-import html, shutil
+import html, shutil, time
 from . import core, render, store
 
 E = html.escape
@@ -61,7 +61,12 @@ def build(public=False):
     """public=True 면 공개 조건을 모두 채운 상품만 담는다. 하나도 없으면 빈 목록을 돌려준다."""
     root = store.OUT / ("public" if public else "site"); st = store.load("state", {}); made = []
     if root.exists() and (root / ".made_by_biz").exists():
-        shutil.rmtree(root)  # 이 도구가 만든 폴더만 지운다
+        for n in range(6):  # 이 도구가 만든 폴더만 지운다. 윈도우가 방금 만든 파일을 잡고 있으면 잠깐 뒤 다시
+            try:
+                shutil.rmtree(root); break
+            except OSError:
+                if n == 5: raise
+                time.sleep(.5)
     root.mkdir(parents=True, exist_ok=True); (root / ".made_by_biz").write_text("", encoding="utf-8")
     for p in core.products():
         if p["stage"] == "공개 중": continue

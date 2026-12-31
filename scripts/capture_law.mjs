@@ -33,6 +33,7 @@ try {
   if (!r || r.err) throw new Error(JSON.stringify(r));
   await sleep(1500); let s, same = false;  // 찍기 전후의 글자 위치가 같을 때만 쓴다(늦게 뜨는 화면 때문에 한 줄 밀린 적 있음)
   const shot = async r => { const all = [...r.from, ...r.to, ...r.mask, ...r.under], y0 = Math.min(...all.map(b => b[1])) - 6, y1 = Math.max(...all.map(b => b[3])) + 6, x0 = o.x0 ?? 58; return { y0, x0, x: x0 + r.sx, y: y0 + r.sy, width: (o.vw ?? 390) - 24 - x0, height: y1 - y0, scale: 1 }; };
+  if (o.hideFloat) await send('Runtime.evaluate', { expression: `(function h(d){for(const e of d.querySelectorAll('*')){const c=getComputedStyle(e),b=e.getBoundingClientRect();if((c.position==='fixed'||c.position==='sticky'||c.position==='absolute')&&b.width>0&&b.width<90&&b.height<90&&!e.innerText?.trim().match(/[가-힣]{12,}/))e.style.visibility='hidden';}for(const f of d.querySelectorAll('iframe'))try{h(f.contentDocument)}catch{}})(document)` });  // 글자를 가리는 떠 있는 단추만 숨긴다(본문은 그대로)
   let c; await run(true); for (let i = 0; i < 10 && !same; i++) { await sleep(700); const a = await run(); c = await shot(a); const { x, y, width, height, scale } = c; s = await send('Page.captureScreenshot', { format: 'png', clip: { x, y, width, height, scale } }); r = await run(); same = JSON.stringify(a) === JSON.stringify(r); if (!same) console.error('다시 찍음', a.sy, r.sy, a.from[0][1], r.from[0][1]); }
   if (!same) throw new Error('화면이 계속 움직임');
   const { x0, y0 } = c, clip = c;

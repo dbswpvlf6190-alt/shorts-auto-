@@ -47,7 +47,8 @@ SEAL = (1120, 1745); PBOX = (240, 760, 1380, 1930)
 
 @lru_cache(6)
 def will(js, folder, written, nchk, stamp):
-    m = json.loads(js); bg = photo(os.path.join(folder, "seal_b.jpg"), 0.62).resize((CW, CH)).filter(ImageFilter.GaussianBlur(26))
+    """종이. lines = 큰 글씨, checks = 아랫줄, seal = 이미 찍힌 도장, hide = [x, 줄 번호] 자리에 빨간 빈칸 다섯 개, bg = 뒤 배경 그림"""
+    m = json.loads(js); bg = photo(os.path.join(folder, m.get("bg", "seal_b.jpg")), 0.62).resize((CW, CH)).filter(ImageFilter.GaussianBlur(26))
     lay = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); x0, y0, x1, y1 = PBOX; d.rectangle(PBOX, fill=PAPER + (255,))
     n = np.random.default_rng(4).normal(0, 1.0, (18, 18)); tex = Image.fromarray(np.clip(240 + n * 1.6, 0, 255).astype("uint8")).resize((x1 - x0, y1 - y0), Image.BICUBIC)
     lay.paste(Image.merge("RGB", [tex, tex.point(lambda v: v - 4), tex.point(lambda v: v - 16)]), (x0, y0))
@@ -55,12 +56,19 @@ def will(js, folder, written, nchk, stamp):
     for i, ln in enumerate(m["lines"]):
         k = min(max(written * len(m["lines"]) - i, 0), 1)
         if k > 0:
-            t = Image.new("RGBA", (1100, 190), (0, 0, 0, 0)); ImageDraw.Draw(t).text((10, 130), ln, font=brush(118), fill=INK + (255,), anchor="ls"); wd = ImageDraw.Draw(t).textlength(ln, font=brush(118))
+            sz = 118
+            while brush(sz).getlength(ln) > 1010: sz -= 2
+            t = Image.new("RGBA", (1100, 190), (0, 0, 0, 0)); ImageDraw.Draw(t).text((10, 130), ln, font=brush(sz), fill=INK + (255,), anchor="ls"); wd = ImageDraw.Draw(t).textlength(ln, font=brush(sz))
             t = t.crop((0, 0, int(10 + wd * k) + 1, 190)); lay.alpha_composite(t, (x0 + 60, y0 + 172 - 120 + i * 150))
     if written >= 1:
-        for i, ln in enumerate(m["checks"]): d.text((x0 + 90, y0 + 520 + i * 188), ln, font=brush(76), fill=INK + (255,), anchor="lm")
+        for i, ln in enumerate(m["checks"]): d.text((x0 + m.get("check_x", 90), y0 + 520 + i * 188), ln, font=brush(m.get("check_size", 76)), fill=INK + (255,), anchor="lm")
+        if m.get("hide"):
+            hx, row = m["hide"]; hy = y0 + 520 + row * 188
+            for k in range(5): d.rounded_rectangle((hx + k * 78, hy - 36, hx + k * 78 + 66, hy + 36), 10, outline=SR_RED + (255,), width=7)
+        if m.get("seal"):
+            c = seal("인", 170, True).rotate(-8, expand=True, resample=Image.BICUBIC); lay.alpha_composite(c, (int(SEAL[0] - c.width / 2), int(SEAL[1] - c.height / 2)))
     for i in range(nchk):
-        cx, cy = (x0 + 900, y0 + 520 + i * 188) if i < 2 else (x0 + 690, y0 + 520 + i * 188)
+        cx, cy = m["check_at"][i] if m.get("check_at") else (x0 + 900, y0 + 520 + i * 188) if i < 2 else (x0 + 690, y0 + 520 + i * 188)
         d.ellipse((cx - 52, cy - 52, cx + 52, cy + 52), fill=GREEN + (255,)); d.line((cx - 26, cy, cx - 6, cy + 22, cx + 28, cy - 24), fill=WHITE + (255,), width=13, joint="curve")
     d.text((x1 - 24, y1 - 26), "재현 그림", font=font(26, 500), fill=(140, 130, 112, 255), anchor="rm")
     sh = Image.new("L", (CW, CH), 0); ImageDraw.Draw(sh).rectangle((x0 + 14, y0 + 26, x1 + 18, y1 + 34), fill=200); out = bg.copy(); out.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(28)))
@@ -90,6 +98,7 @@ def stamp_at(im, c, t, z=1.0):
 def draw(sh, m, t, dur, folder):
     """장면 한 장(자막 빼고). 언제 불러도 같은 그림이 나온다"""
     k = sh["kind"]; q = min(max(t / max(dur, 0.1), 0), 1); im = None
+    if k == "will": paper = m["will"] if not sh.get("paper") else {**m["will"], **m["papers"][sh["paper"]]}
     if k in ("img", "will"):
         a = sh["cam"]; e = 0.55 * ease(q * 1.5) + 0.45 * q; cam = [a[i] + (a[i + 3] - a[i]) * e for i in range(3)]
     if k == "img":
@@ -97,14 +106,16 @@ def draw(sh, m, t, dur, folder):
     elif k == "will":
         w = sh.get("write"); wr = 1.0 if not w else round((w[0] + (w[1] - w[0]) * min(q * 1.25, 1)) * 30) / 30
         n = 0 if not sh.get("checks") else 3 if sh.get("choice") else min(int(max(t - 0.05, 0) / 0.28), 3)
-        im, to = crop(will(json.dumps(m["will"], ensure_ascii=False), folder, wr, n, False), *cam); im.paste((8, 7, 9), (0, 0), shade()); d = ImageDraw.Draw(im); c = to(SEAL); z = to((SEAL[0] + 100, 0))[0] - c[0]
+        im, to = crop(will(json.dumps(paper, ensure_ascii=False), folder, wr, n, False), *cam); im.paste((8, 7, 9), (0, 0), shade()); d = ImageDraw.Draw(im); c = to(SEAL); z = to((SEAL[0] + 100, 0))[0] - c[0]
+        if sh.get("box"):  # 종이 위 한 곳을 빨간 네모로 두른다 [x0, y0, x1, y1]
+            (bx0, by0), (bx1, by1) = to(sh["box"][:2]), to(sh["box"][2:]); g = 6 * math.sin(t * 7); d.rounded_rectangle((bx0 - g, by0 - g, bx1 + g, by1 + g), 26, outline=SR_RED, width=10)
         if sh.get("ring"): dashed(d, c, z * (0.88 + 0.07 * math.sin(t * 8)), SR_RED, max(int(z * 0.10), 8), t * 45)
         if sh.get("stamp"): stamp_at(im, (535, 850), t - 0.05)
     elif k == "split":
-        S0 = {"up": 1230, "down": 560, "mid": 900, "ask": 900}; frm = {"up": 900, "down": 1230, "mid": 560, "ask": 900}[sh["side"]]
+        sp = {"a": ["family_a.jpg", "유족", "도장 없으니 무효"], "b": ["campus_b.jpg", "대학", "직접 썼으니 유효"], "badge": "123억", "ask": "123억?", **m.get("split", {})}; S0 = {"up": 1230, "down": 560, "mid": 900, "ask": 900}; frm = {"up": 900, "down": 1230, "mid": 560, "ask": 900}[sh["side"]]
         b = frm + (S0[sh["side"]] - frm) * ease(t / 0.38); j = 14 * math.sin(t * 9) if sh["side"] in ("mid", "ask") else 0; b = int(b + j)
         up, dn = sh["side"] in ("up", "mid", "ask"), sh["side"] in ("down", "mid", "ask"); z = 1.06 + 0.10 * q
-        A, _ = crop(photo(os.path.join(folder, "family_a.jpg")), 0.5, 0.52, z * 1.02); B, _ = crop(photo(os.path.join(folder, "campus_b.jpg")), 0.5, 0.45, z)
+        A, _ = crop(photo(os.path.join(folder, sp["a"][0])), 0.5, 0.52, z * 1.02); B, _ = crop(photo(os.path.join(folder, sp["b"][0])), 0.5, 0.45, z)
         if not up: A = ImageEnhance.Brightness(A).enhance(0.35)
         if not dn: B = ImageEnhance.Brightness(B).enhance(0.35)
         im = Image.new("RGB", (W, H)); ay = min(0, b - 1500); im.paste(A, (0, int(ay))); mk = Image.new("L", (W, H), 0); ImageDraw.Draw(mk).polygon([(0, b + 46), (W, b - 46), (W, H), (0, H)], fill=255)
@@ -116,12 +127,14 @@ def draw(sh, m, t, dur, folder):
             if on and say and t > 0.28:
                 w2 = d.textlength(say, font=g); x2 = RIGHT - w2 if right else 66; d.text((x2, y + 146), say, font=g, fill=GOLD, anchor="lm", stroke_width=8, stroke_fill=(12, 11, 13))
         ask = sh["side"] == "ask"
-        if ask: tag(420, "유족", "", True, False); tag(1200, "대학", "", True, True)
-        else: tag(330 if up else 300, "유족", "도장 없으니 무효" if sh["side"] == "up" else "", up, False); dn and tag(b + 190 if sh["side"] == "down" else 1180, "대학", "직접 썼으니 유효" if sh["side"] == "down" else "", dn, True)
-        r = 1.0 + (0.06 * math.sin(t * 10) if ask else 0); f = font(int((150 if ask else 104) * r)); s = "123억" + ("?" if ask else ""); w = d.textlength(s, font=f); hh = int((112 if ask else 82) * r); cx = 535
+        if ask: tag(420, sp["a"][1], "", True, False); tag(1200, sp["b"][1], "", True, True)
+        else: tag(330 if up else 300, sp["a"][1], sp["a"][2] if sh["side"] == "up" else "", up, False); dn and tag(b + 190 if sh["side"] == "down" else 1180, sp["b"][1], sp["b"][2] if sh["side"] == "down" else "", dn, True)
+        r = 1.0 + (0.06 * math.sin(t * 10) if ask else 0); s = sp["ask"] if ask else sp["badge"]; big = 150 if ask else 104
+        while d.textlength(s, font=font(big)) > 780: big -= 2
+        f = font(int(big * r)); w = d.textlength(s, font=f); hh = int((112 if ask else 82) * r); cx = 535
         d.rounded_rectangle((cx - w / 2 - 44, b - hh, cx + w / 2 + 44, b + hh), 26, fill=GOLD, outline=INK, width=8); d.text((cx, b - 6), s, font=f, fill=INK, anchor="mm")
     elif k == "doc":
-        im = photo(os.path.join(folder, "court_a.jpg"), 0.4).copy(); im, _ = crop(im, 0.5, 0.5, 1.1 + 0.05 * q); src = Image.open(os.path.join(folder, sh["src"])).convert("RGB"); z0 = 950 / src.width
+        im = photo(os.path.join(folder, m.get("doc_bg", "court_a.jpg")), 0.4).copy(); im, _ = crop(im, 0.5, 0.5, 1.1 + 0.05 * q); src = Image.open(os.path.join(folder, sh["src"])).convert("RGB"); z0 = 950 / src.width
         big = src.resize((950 * 2, int(src.height * z0 * 2)), Image.LANCZOS); z = z0 * 2; lay = Image.new("RGB", big.size, WHITE); ld = ImageDraw.Draw(lay); tot = sum(b[2] - b[0] for b in sh["marks"]); go = tot * min(max((t - 0.35) / max(dur * 0.55, 0.6), 0), 1)
         for b in sh["marks"]:
             w = min(max(go, 0), b[2] - b[0]); go -= b[2] - b[0]

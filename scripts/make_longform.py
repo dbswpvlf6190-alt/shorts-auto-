@@ -974,7 +974,11 @@ def write_srt(words, path):
     return len(groups)
 
 
-def mix(voice, sr, scene_starts, chapter_starts, out, ticks=()):
+def mix(voice, sr, scene_starts, chapter_starts, out, ticks=(), sfx=True):
+    """sfx=False(meta "sfx": false): 장면 넘김·장 시작·퀴즈 소리를 하나도 넣지 않는다(12/31 사장님 "특수 음향 틱 이런거 빼자", 1/1 롱폼에도 적용)"""
+    if not sfx:
+        sf.write(out, voice * min(1.0, 0.95 / max(float(np.max(np.abs(voice))), 1e-6)), sr)
+        return
     track = np.zeros(len(voice) + sr)
     track[:len(voice)] += voice
 
@@ -999,16 +1003,23 @@ def mix(voice, sr, scene_starts, chapter_starts, out, ticks=()):
 TARGET_LUFS = -15.0
 
 
-def loudness(path):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-vn", "-af", "ebur128", "-f", "null", "-"],
+def loudness(path, af=""):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-vn", "-af", (af + "," if af else "") + "ebur128", "-f", "null", "-"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
 
 
 def level_filter(path):
-    """12/26: 우리 롱폼은 모두 약 -25.7 LUFS로 유튜브 기준(-14)보다 훨씬 작았다. 부드럽게 누르고 키운 뒤 최고점만 막는다."""
-    gain = TARGET_LUFS - loudness(path)
-    return f"acompressor=threshold=-22dB:ratio=2:attack=8:release=120,volume={gain + 1.5:.2f}dB,alimiter=limit=0.84:attack=4:release=60:level=false"
+    """12/26: 우리 롱폼은 모두 약 -25.7 LUFS로 유튜브 기준(-14)보다 훨씬 작았다. 부드럽게 누르고 키운 뒤 최고점만 막는다.
+    1/1: 구글 목소리는 높낮이 차가 커서 어림 계산으로는 -17.7에 그쳤다 → 실제로 재면서 맞춘다(최고점은 4배로 늘려서 막아야 -1dB를 넘지 않는다)."""
+    gain = TARGET_LUFS - loudness(path) + 1.5
+    for _ in range(4):
+        af = f"acompressor=threshold=-22dB:ratio=2:attack=8:release=120,volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.84:attack=4:release=60:level=false,aresample=48000"
+        miss = TARGET_LUFS - 1 - loudness(path, af)  # 실제 결과는 -16 안팎이 기준이었다
+        if abs(miss) < 0.3:
+            break
+        gain += miss
+    return af
 
 
 THUMB_FONT = os.path.join(base.BASE_DIR, "assets", "fonts", "BlackHanSans-Regular.ttf")  # 경제해적단식 굵은 제목 글꼴(OFL, 10/29)
@@ -1597,7 +1608,7 @@ def main():
 
     # 3) 소리·자막 합치기
     mixed = os.path.join(work, "mixed.wav")
-    mix(voice, sr, [s for s, _ in scene_spans], chapter_starts, mixed, ticks)
+    mix(voice, sr, [s for s, _ in scene_spans], chapter_starts, mixed, ticks, meta.get("sfx", True))
     ass = os.path.join(work, "subs.ass")
     n_subs = write_subs(all_words, ass)
     ass_esc = ass.replace("\\", "/").replace(":", "\\:")

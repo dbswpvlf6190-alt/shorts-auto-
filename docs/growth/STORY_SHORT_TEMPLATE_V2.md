@@ -48,7 +48,7 @@
 마음에 드는 것이 없으면: 구글 Chirp 3 HD(한국어 됨, 목소리 30개, 매달 100만 글자까지 무료, 결제수단 등록 필요) → 타입캐스트 베이직(월 9,900원, 약 60분, 상업 이용 됨). 가격은 12/31 공식 페이지 기준. 가입·결제수단 등록은 사장님 몫.
 
 ## 목소리 결정 진행 (12/31 밤)
-- **사장님이 구글 2번(Enceladus, 남자)을 고르셨다.** **12/31 견본을 보시고 "이 목소리로 가자" → 이야기형 쇼츠의 기본 목소리로 확정.** 롱폼 목소리는 정하지 않았다(그대로).
+- **사장님이 구글 2번(Enceladus, 남자)을 고르셨다.** **12/31 견본을 보시고 "이 목소리로 가자" → 이야기형 쇼츠의 기본 목소리로 확정.** **롱폼도 같은 목소리로 한다(1/1 사장님 "아니 나레이션 우리 변경했잖아", 방법은 `docs/script_template_longform.md`).**
 - 연결: `scripts/google_voice.py`(Gemini TTS `gemini-3.8-flash-tts`). `make_story_v2.py --voice google:Enceladus` 또는 meta `"voice_style": "google:Enceladus"`. 열쇠는 `credentials/gemini_key.txt`(사장님이 AI Studio에서 만들어 저장, 깃·채팅에 남기지 않는다).
 - 결제를 연결하지 않은 무료 이용으로 쓴다(공식 요금표에 무료 이용 가능 표시, 하루 한도는 문서에 없음). 무료 이용에서는 보낸 글을 구글이 서비스 개선에 쓸 수 있으니 공개할 대본만 보낸다(유료 원고·고객 정보 금지). 견본 30개는 Chirp 3 HD라 같은 이름이라도 느낌이 조금 다를 수 있다.
 - 구글 견본 번호: 남자 1 Algieba, 2 Enceladus, 3 Charon, 4 Sadaltager, 5 Alnilam, 6 Algenib, 7 Zubenelgenubi, 8 Sadachbia, 9 Umbriel, 10 Orus, 11 Iapetus, 12 Achird, 13 Puck, 14 Schedar, 15 Fenrir, 16 Rasalgethi / 여자 17 Gacrux, 18 Laomedeia, 19 Autonoe, 20 Pulcherrima, 21 Kore, 22 Aoede, 23 Vindemiatrix, 24 Despina, 25 Sulafat, 26 Zephyr, 27 Erinome, 28 Callirrhoe, 29 Leda, 30 Achernar.

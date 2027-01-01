@@ -160,7 +160,8 @@ assert ''.join(s['voice'] for c in chapters for s in c['scenes']).replace(' ', '
 notes = open(os.path.join(OUT, 'NOTES.md'), encoding='utf-8').read()
 fc = '2026-12-31 확인. ' + notes[notes.index('## 사실 확인'):].replace('\n', ' ')
 ENV = next(s['image_prompt'] for c in chapters for s in c['scenes'] if 'safe deposit box' in s.get('image_prompt', ''))
-meta = {'format': 'long', 'rate': '+30%', 'voice_style': 'M1', 'field': 'realestate', 'card_theme': 'dark',
+meta = {'format': 'long', 'rate': '+30%', 'voice_style': 'google:Enceladus', 'sfx': False,  # 목소리: 1/1 사장님 "나레이션 우리 변경했잖아"(구글 2번), 효과음 없음(12/31)
+        'say': {'123억': '백이십삼억', '2003년,': '이천삼년,', '2005년': '이천오년', '11월에': '십일월에', '2심은': '이심은', '1989년에': '천구백팔십구년에', '3초': '삼초', '2002년': '이천이년', '12월이라고': '십이월이라고', '8억': '팔억', '19일': '십구일', '2026년': '이천이십육년', '6월,': '유월,', '4월': '사월', '2021년,': '이천이십일년,', '5년이': '오년이', '7일': '칠일', '4억': '사억', '2억': '이억', '1억': '일억', '3월': '삼월', '17일': '십칠일', '1년입니다.': '일년입니다.', '6개월': '육개월'}, 'field': 'realestate', 'card_theme': 'dark',
         'script_version': 'v10 빈칸 채우기형 — 12/31 사장님 "대본 이대로 만들고"', 'privacy': 'private', 'fact_check': fc,
         'thumbnail': {'style': 'v8', 'scene_prompt': STAMP, 'image_path': os.path.expanduser('~/ShortsAutoRender/longform/24_유언장빈칸5개/thumb_src_a.png').replace(os.sep, '/'), 'lines': ['123억 유언장', '빠진 건 {하나}'], 'tag': '실제 대법원 판결', 'line2_color': 'white'},
         'thumbnail_b': {'style': 'v8', 'scene_prompt': ENV, 'lines': ['직접 쓴 유언장인데', '123억이 [무효]?'], 'tag': '실제 대법원 판결'},

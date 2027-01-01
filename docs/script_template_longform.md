@@ -4,6 +4,8 @@
 - 결과물: `long.mp4`, `thumb.png`(1280x720), `chapters.txt`, `long_report.json`, `frames/`(장면별 대표 프레임)
 - 대기열(`input/queue`)과 분리된 `input/longform/NN_이름/meta.json`에 둔다. 아직 자동 업로드는 없다(시제품 단계).
 - 장(chapter)별 음성은 `_work/voice_chXX`에 캐시된다. 화면만 고쳐 다시 렌더하면 음성은 다시 만들지 않는다. 강제로 다시 만들려면 `--fresh-voice`를 쓴다.
+- **⭐ 목소리는 구글 2번(Enceladus), 효과음 없음(1/1 사장님 확인: "아니 나레이션 우리 변경했잖아").** meta에 `"voice_style": "google:Enceladus"`, `"sfx": false`, 숫자를 한글로 바꾸는 `say` 표(낱말 대 낱말)를 넣는다. 만드는 순서: 크롬 AI Studio에서 2~3장씩 나눠 읽힌다(말투·누르는 법은 `docs/growth/STORY_SHORT_TEMPLATE_V2.md`) → 내려받기는 사장님 허락을 받고 → `python scripts/google_voice.py --wav 1.wav 2.wav … --chapters 0-2 3-5 … --meta … --out-dir …` → `make_longform.py`를 같은 `--out-dir`로.
+- **구글 목소리는 대본에 없는 이야기를 지어내 읽을 때가 있다**(1/1 24번 첫 녹음 4분 중 1분 38초가 가짜 판례였다). `google_voice.py`가 덧붙인 말을 찾으면 멈춘다. 그 검사를 끄지 말고, 다시 읽히거나 그 부분만 잘라낸다. 대본 글자 수 ÷ 7 = 예상 초보다 훨씬 길면 먼저 의심한다.
 
 ## v2 (2026-10-29 오후) — 경제해적단형으로 전환
 - v1(글자 카드 위주)은 사용자가 "보는 재미가 없고 텍스트만 있다"고 반려했다. 재조사(스토리보드로 영상 전체 확인) 결과 성적 좋은 채널은 모두 **그림이 10초 안팎마다 바뀌고 그림 위에 큰 제목·숫자**를 얹는다.

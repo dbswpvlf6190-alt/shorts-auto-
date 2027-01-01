@@ -5,6 +5,7 @@
 - 대기열(`input/queue`)과 분리된 `input/longform/NN_이름/meta.json`에 둔다. 아직 자동 업로드는 없다(시제품 단계).
 - 장(chapter)별 음성은 `_work/voice_chXX`에 캐시된다. 화면만 고쳐 다시 렌더하면 음성은 다시 만들지 않는다. 강제로 다시 만들려면 `--fresh-voice`를 쓴다.
 - **⭐ 목소리는 구글 2번(Enceladus), 효과음 없음(1/1 사장님 확인: "아니 나레이션 우리 변경했잖아").** meta에 `"voice_style": "google:Enceladus"`, `"sfx": false`, 숫자를 한글로 바꾸는 `say` 표(낱말 대 낱말)를 넣는다. 만드는 순서: 크롬 AI Studio에서 2~3장씩 나눠 읽힌다(말투·누르는 법은 `docs/growth/STORY_SHORT_TEMPLATE_V2.md`) → 내려받기는 사장님 허락을 받고 → `python scripts/google_voice.py --wav 1.wav 2.wav … --chapters 0-2 3-5 … --meta … --out-dir …` → `make_longform.py`를 같은 `--out-dir`로.
+- **자동 녹음(1/1 사장님이 열쇠를 넣어 주심, 데스크톱 `credentials/gemini_key.txt`):** 크롬에서 내려받지 않고 `python scripts/google_voice.py --record --chapters 0-1 2-2 … --meta … --out-dir …` 한 번이면 녹음·검사·다시 녹음·장별 나누기까지 된다(통과한 소리는 다시 부르지 않음). **무료 한도는 하루 10번(`gemini-3.8-flash-tts`, 1/1 실제 확인)** 이라 한 토막을 1,100자 안팎으로 묶고(롱폼 한 편 4~7번), 쇼츠와 같은 날 겹치지 않게 한다. 429가 나오면 기다린다. 결제는 연결하지 않는다.
 - **구글 목소리는 대본에 없는 이야기를 지어내 읽을 때가 있다**(1/1 24번 첫 녹음 4분 중 1분 38초가 가짜 판례였다). `google_voice.py`가 덧붙인 말을 찾으면 멈춘다. 그 검사를 끄지 말고, 다시 읽히거나 그 부분만 잘라낸다. 대본 글자 수 ÷ 7 = 예상 초보다 훨씬 길면 먼저 의심한다.
 
 ## v2 (2026-10-29 오후) — 경제해적단형으로 전환

@@ -153,7 +153,24 @@ for c, vs in zip(CH, VO):
 TH = next(s for v in CH[0]['v'] if isinstance(v, tuple) for s in v[2] if s.get('clip') == '1_손가락')['image_prompt']  # 사장님 승인(12/26): 좌우로 나뉜 화면 + 가운데 신호등
 notes = open(os.path.join(OUT, 'NOTES.md'), encoding='utf-8').read()
 fc = '2026-12-26 확인. ' + notes[notes.index('## 사실 확인'):notes.index('## 렌더 전')].replace('\n', ' ')
-meta = {'format': 'long', 'rate': '+30%', 'voice_style': 'M1', 'field': 'realestate', 'card_theme': 'dark',
+
+
+def sino(n):
+    o = ''
+    for u, k in ((1000, '천'), (100, '백'), (10, '십'), (1, '')):
+        d, n = divmod(n, u)
+        if d: o += ('' if d == 1 and k else '일이삼사오육칠팔구'[d - 1]) + k
+    return o or '영'
+
+
+def spoken(w):  # 구글 목소리에 보낼 때 숫자를 한글로 바꾼 낱말(화면 자막은 원래 글자)
+    w = {'6월': '유월', '6시에': '여섯시에', '0원인': '영원인'}.get(w, w)
+    return re.sub(r'\d+', lambda m: sino(int(m[0])), re.sub(r'(?<=\d),(?=\d)', '', w)).replace('%', '퍼센트')
+
+
+SAY = {w: spoken(w) for v in VO for l in v for w in l.split() if re.search(r'\d', w)}
+meta = {'format': 'long', 'rate': '+30%', 'voice_style': 'google:Enceladus', 'sfx': False, 'say': SAY,  # 1/1 사장님 "23번도 구글 2번 목소리로 다시 만들어", 효과음 없음
+        'field': 'realestate', 'card_theme': 'dark',
         'script_version': 'v10 참여형(질문 7개·신호등·3초 퀴즈) — 12/26 사장님 "시작하자"', 'privacy': 'private', 'fact_check': fc,
         'thumbnail': {'style': 'v8', 'scene_prompt': TH, 'layout': 'split', 'lines': ['지금 팔까?', '기다릴까?'], 'tag': '질문 7개로 확인'},
         'thumbnail_b': {'style': 'v8', 'scene_prompt': next(v for v in CH[0]['v'] if isinstance(v, dict) and 'two identical dark' in v.get('image_prompt', ''))['image_prompt'], 'lines': ['같은 20억 집인데', '세금 [약 8배] 차이?'], 'tag': '지금 팔까 기다릴까'},

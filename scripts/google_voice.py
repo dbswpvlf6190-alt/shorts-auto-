@@ -3,6 +3,7 @@
   python scripts/google_voice.py --wav <AI Studio에서 받은 소리> --meta <이야기형 meta.json> --out-dir <폴더>   열쇠 없이 크롬으로 만든 소리를 쓴다
     (한 번에 읽힌 소리를 긴 쉼만 줄이고 토막으로 잘라 넣는다. 이어서 make_story_v2.py --voice google:Enceladus 를 같은 --out-dir로 돌린다)
   롱폼: --wav 1.wav 2.wav … --chapters 0-2 3-5 … --meta <롱폼 meta.json> --out-dir <렌더 폴더> (이어서 make_longform.py를 같은 --out-dir로)
+  롱폼 자동(1/1~): --record --chapters 0-1 2-2 … --meta … --out-dir …  열쇠로 바로 녹음·검사·다시 녹음까지 하고 장별로 나눈다(크롬에서 내려받을 필요 없음)
   다른 스크립트: meta의 "voice_style": "google:Enceladus" → make_longform.chapter_voice가 synth()를 부른다.
 열쇠는 credentials/gemini_key.txt(깃에 안 올라감). 결제를 연결하지 않은 무료 이용이면 요금이 나가지 않고, 한도를 넘으면 429로 멈춘다.
 구글은 낱말 시간을 주지 않아서 faster-whisper로 받아 적은 시간을 대본 글자에 맞춘다.
@@ -48,11 +49,26 @@ def fetch(text, voice, style=STYLE):
         time.sleep(30 if r.status_code == 401 else 8)
 
 
+def sino(n):
+    """2027 → 이천이십칠"""
+    if n >= 10000: return (sino(n // 10000) if n // 10000 > 1 else "") + "만" + (sino(n % 10000) if n % 10000 else "")
+    o = ""
+    for u, k in ((1000, "천"), (100, "백"), (10, "십"), (1, "")):
+        d, n = divmod(n, u)
+        if d: o += ("" if d == 1 and k else "일이삼사오육칠팔구"[d - 1]) + k
+    return o or "영"
+
+
+def hangul(w):
+    """받아쓰기가 숫자로 적은 말을 읽은 소리대로 바꾼다. 안 바꾸면 숫자가 많은 대본이 '다르게 읽음'으로 잘못 걸린다(1/1 23번)"""
+    return re.sub(r"\d+", lambda m: sino(int(m[0])), re.sub(r"(?<=\d),(?=\d)", "", w)).replace("%", "퍼센트")
+
+
 def heard(v, sr):
     from faster_whisper import WhisperModel
     n = int(len(v) * 16000 / sr); x = np.interp(np.arange(n) * sr / 16000, np.arange(len(v)), v).astype("float32")
     segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(x, language="ko", word_timestamps=True, beam_size=5)
-    return [(w.start, w.end, w.word) for s in segs for w in s.words]
+    return [(w.start, w.end, hangul(w.word)) for s in segs for w in s.words]
 
 
 def align(text, hw, total):
@@ -90,6 +106,11 @@ def extras(text, hw, least=12):
         if (m.b - pb) - (m.a - pa) >= least: out.append((at[pb][0], at[m.b - 1][1], b[pb:m.b]))
         pa, pb = m.a + m.size, m.b + m.size
     return out
+
+
+def missing(text, hw, least=12):
+    """대본에 있는데 안 읽은 말(extras를 거꾸로)"""
+    return [z for _, _, z in extras("".join(w for _, _, w in hw), [(0, 0, w) for w in text.split()], least)]
 
 
 def tighten(v, sr, longest=0.42, keep=0.32):
@@ -153,13 +174,35 @@ def longform_from_wavs(wavs, meta, out_dir, groups, voice="Enceladus"):
     with ThreadPoolExecutor(2) as ex: print("\n".join(ex.map(one, jobs)))
 
 
+def record(meta, out_dir, groups, voice="Enceladus", only=None, tries=3):
+    """롱폼(1/1 자동화): 열쇠로 구글에서 바로 녹음한다 → google_raw/p1.wav …. 대본에 없는 말·다르게 읽은 말이 있으면 스스로 다시 녹음한다.
+    이미 통과한 소리는 다시 부르지 않는다(무료 횟수를 아낀다). 끝나면 longform_from_wavs에 그대로 넘긴다"""
+    import json
+    m = json.load(open(meta, encoding="utf-8")); sm = m.get("say", {}); raw = os.path.join(out_dir, "google_raw"); os.makedirs(raw, exist_ok=True); wavs = []
+    for n, g in enumerate(groups, 1):
+        a, b = (int(x) for x in g.split("-")); wav = os.path.join(raw, f"p{n}.wav"); done = os.path.join(raw, f"p{n}.ok.txt"); wavs.append(wav)
+        text = " ".join(sm.get(w, w) for c in range(a, b + 1) for s in m["chapters"][c]["scenes"] for w in s["voice"].split())
+        if re.search(r"[0-9%]", text): raise SystemExit(f"say 표에 없는 숫자가 있음: {re.findall(r'[^ ]*[0-9%][^ ]*', text)[:5]}")
+        if (only and n not in only) or (os.path.exists(wav) and os.path.exists(done) and open(done, encoding="utf-8").read() == text): continue
+        for k in range(1, tries + 1):
+            t = time.time(); v, sr = fetch(text, voice); sf.write(wav, v, sr); hw = heard(v, sr); _, rate = align(text, hw, len(v) / sr); more = extras(text, hw); lost = missing(text, hw)
+            print(f"{n}번 소리 {k}번째: {len(v) / sr:.1f}초, 일치 {rate:.0%}, 글자 {len(text) * sr / len(v):.1f}/초, 걸린 시간 {time.time() - t:.0f}초" + "".join(f"\n  없는 말 {x:.1f}~{y:.1f}초 {z[:40]}" for x, y, z in more) + "".join(f"\n  빠진 말 {z[:40]}" for z in lost), flush=True)
+            if rate >= 0.9 and not more and not lost: open(done, "w", encoding="utf-8").write(text); break
+            os.replace(wav, os.path.join(raw, f"p{n}_bad{k}.wav"))
+        else: raise SystemExit(f"{n}번 소리를 {tries}번 녹음했는데도 대본과 다름. 대본을 더 짧게 나눌 것")
+    return wavs
+
+
 def quiet_point(v, sr, a, b):
     """a~b초 사이에서 가장 조용한 곳(초)"""
     h = int(sr * 0.02); xs = range(int(a * sr), max(int(b * sr), int(a * sr) + 1), h); return min(xs, key=lambda x: float((v[max(x - 2 * h, 0):x + 2 * h] ** 2).mean())) / sr
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8"); ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.add_argument("--wav", nargs="+"); ap.add_argument("--chapters", nargs="+", help="롱폼: 소리마다 들어 있는 장(예: 0-2 3-5)"); ap.add_argument("--meta"); ap.add_argument("--out-dir"); a = ap.parse_args()
-    if a.wav and a.chapters: longform_from_wavs(a.wav, a.meta, a.out_dir, a.chapters)
+    sys.stdout.reconfigure(encoding="utf-8"); ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.add_argument("--wav", nargs="+"); ap.add_argument("--chapters", nargs="+", help="롱폼: 소리마다 들어 있는 장(예: 0-2 3-5)"); ap.add_argument("--record", action="store_true", help="열쇠로 바로 녹음(--chapters와 같이)"); ap.add_argument("--only", type=int, nargs="+", help="이 번호 소리만 녹음하고 끝냄"); ap.add_argument("--meta"); ap.add_argument("--out-dir"); a = ap.parse_args()
+    if a.record:
+        ws = record(a.meta, a.out_dir, a.chapters, only=a.only)
+        if not a.only: longform_from_wavs(ws, a.meta, a.out_dir, a.chapters)
+    elif a.wav and a.chapters: longform_from_wavs(a.wav, a.meta, a.out_dir, a.chapters)
     elif a.wav: story_from_wav(a.wav[0], a.meta, a.out_dir)
     else: read_key(); print("열쇠 파일 있음(내용은 출력하지 않음)")

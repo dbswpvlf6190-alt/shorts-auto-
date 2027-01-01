@@ -850,7 +850,7 @@ def voice_style_path(name):
     return path
 
 
-def chapter_voice(ci, ch, work, rate, fresh, style="M3"):
+def chapter_voice(ci, ch, work, rate, fresh, style="M3", fetch=True):
     cdir = os.path.join(work, f"voice_ch{ci:02d}")
     os.makedirs(cdir, exist_ok=True)
     wav = os.path.join(cdir, "voice.wav")
@@ -863,6 +863,8 @@ def chapter_voice(ci, ch, work, rate, fresh, style="M3"):
         with open(words_p, encoding="utf-8") as f:
             return wav, [tuple(w) for w in json.load(f)]
     if style.startswith("google:"):  # 구글 목소리(12/31). rate는 쓰지 않는다
+        if not fetch:  # 롱폼은 여기서 바로 녹음하지 않는다: 숫자 읽기(say)·소리 크기 맞추기가 빠지고 하루 10번 한도를 모르게 쓴다(1/1 23번)
+            raise SystemExit(f"{ci}장 구글 목소리가 없거나 대본이 바뀜 → google_voice.py --record … 를 먼저 돌릴 것")
         import google_voice
         words = google_voice.synth(text, style.split(":", 1)[1], wav)
     else:
@@ -1498,7 +1500,7 @@ def main():
     voices, all_words, chapter_starts, scene_spans, ticks = [], [], [], [], []
     cursor, sr = 0.0, None
     for ci, ch in enumerate(meta["chapters"]):
-        wav, words = chapter_voice(ci, ch, work, rate, args.fresh_voice, meta.get("voice_style", "M3"))
+        wav, words = chapter_voice(ci, ch, work, rate, args.fresh_voice, meta.get("voice_style", "M3"), fetch=False)
         y, sr_ = sf.read(wav, dtype="float32")
         if y.ndim > 1:
             y = y.mean(axis=1)

@@ -30,3 +30,5 @@
 - 다시 만들기: `python scripts/make_docu.py --shots input/longform/24_*/_docu24.py --src <원본 렌더 폴더> --out-dir <개선판 폴더>`. 일부만 고치면 `--redo <초>`, 그림만 보려면 `--still`.
 - 사장님이 개선판으로 바꾸자고 하시면 새로 올려야 한다(유튜브는 영상 파일을 바꿀 수 없음). 그때 기존 예약 `Y3hJkYgyuzs`를 어떻게 할지도 여쭌다.
 - 원본 끝 화면은 8:52:15부터 3개, 카드는 21번(6:20)·12번(7:25).
+
+- **1/2: 이 영상(`Y3hJkYgyuzs`)은 예약 취소, 비공개. 다큐판 `DCEhuwHIiT0`이 대신 공개됨 → `input/longform/24_유언장_다큐/NOTES.md`**

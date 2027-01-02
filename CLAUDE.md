@@ -19,6 +19,12 @@ Claude Code의 대화 세션·auto-memory는 각 컴퓨터의 로컬 사용자 �
 - 조회수·구독자보다 **구매전환**. 유행 챌린지는 하지 않는다. 주제·쇼츠·상품은 "보고 나서 무엇을 하게 되나"부터 정한다.
 - 첫 실험: 롱폼 23 무료 점검표 https://dojang-check.pages.dev (공개됨). 23번 공개(1/5) 전에는 다른 영상·SNS에 걸지 않는다.
 
+## 📌 2027-01-02(토) — 롱폼 24 다큐판 공개, 롱폼 기본 틀 확정 (아래 1/1 기록보다 이 섹션이 맞다)
+- **롱폼 24 다큐판 `DCEhuwHIiT0` 1/2(토) 12:00 공개**(사장님 "바로 올려"). 옛 24번 `Y3hJkYgyuzs`는 예약을 취소해 비공개로만 있다. **옛 주소는 어디에도 쓰지 않는다.**
+- 유언장 쇼츠 3편(`C2xmduNhffk` 1/2 18:00, `7jdzCjVGo0k` 1/4 18:00, 카드 160 `r0Ma6-C66Mw` 1/10 09:00)에 새 24번을 관련 동영상으로 연결함. 160 설명의 주소도 새 것으로 바꿈.
+- 24번이 공개됐으니 dojang-will.pages.dev를 걸어도 된다. 남은 일(SNS 세션): `business/web/will-check/page.html`의 `VIDEO`에 `https://youtu.be/DCEhuwHIiT0`를 넣고 다시 올리기(Cloudflare 로그인은 사장님).
+- **사장님 결정: 앞으로 모든 롱폼은 24번 다큐판 구조로 만든다** → `docs/script_template_longform.md` 맨 위 "다큐형" 섹션.
+
 ## 📌 2027-01-01(금) — 롱폼 24 유언장과 무료 체크리스트 페이지 (SNS 운영 AI 세션)
 - 롱폼 24 `Y3hJkYgyuzs` 1/8(금) 18:00 예약됨. 무료 체크리스트 페이지 https://dojang-will.pages.dev 공개됨(방문자 수 세기 켬). **24번 공개 전에는 다른 영상·SNS에 걸지 않는다.**
 - **1/8 18:00 공개 뒤:** ① `business/web/will-check/page.html`의 `VIDEO`에 `https://youtu.be/Y3hJkYgyuzs`를 넣고 make.py → test.py → Cloudflare Pages `dojang-will`에 다시 올린다(Cloudflare 로그인은 사장님) ② 카드 160(유언장 두 장)에 관련 동영상 연결.

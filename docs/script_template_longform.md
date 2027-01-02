@@ -1,5 +1,7 @@
 # 롱폼(가로 1920x1080) 정보 해설 영상 — 대본/메타 작성 규칙 (2026-10-29 시제품)
 
+> **⭐ 썸네일은 v11(2027-01-02)만 따른다.** `docs/thumbnail/4_전략엔진.md` 순서로 시안 5개 → 심사 → 사장님 확인. 모양은 `3_디자인가이드.md`. 아래에 있는 v3~v10 썸네일 규칙과 `make_thumb_v8`은 옛 기록이다.
+
 빌더: `scripts/make_longform.py --meta <meta.json> --out-dir <폴더>`
 - 결과물: `long.mp4`, `thumb.png`(1280x720), `chapters.txt`, `long_report.json`, `frames/`(장면별 대표 프레임)
 - 대기열(`input/queue`)과 분리된 `input/longform/NN_이름/meta.json`에 둔다. 아직 자동 업로드는 없다(시제품 단계).

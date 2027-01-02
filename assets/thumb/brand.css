@@ -1,0 +1,15 @@
+/* 도장찍기전에 썸네일 공통 디자인 (2027-01-02). 규칙: docs/thumbnail/3_디자인가이드.md */
+@font-face{font-family:NK;src:url("../fonts/NotoSansKR-VF.ttf");font-weight:100 900}
+:root{--ink:#0b0b0d;--paper:#f4efe4;--inju:#e0201b;--inju-deep:#8f0f0c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;width:1280px}
+.thumb{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--ink);font-family:NK,sans-serif;font-weight:900;color:#fff;word-break:keep-all}
+.thumb .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.thumb .shade{position:absolute;inset:0}
+.t{position:absolute;letter-spacing:-.065em;line-height:1.04;white-space:nowrap;filter:drop-shadow(0 4px 3px rgba(0,0,0,.85)) drop-shadow(0 0 26px rgba(0,0,0,.75))}
+.t .s{display:block}
+.red{color:#ff3a30}
+/* 인주 블록: 결정적 낱말 하나에만 쓴다 */
+.inju{display:inline-block;background:var(--inju);color:#fff;padding:.0em .16em .07em .12em;margin:0 .03em}
+.grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+body.notext .t, body.notext .txt{visibility:hidden!important}

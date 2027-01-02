@@ -193,14 +193,29 @@ def record(meta, out_dir, groups, voice="Enceladus", only=None, tries=3):
     return wavs
 
 
+def record_story(meta, out_dir, voice="Enceladus", tries=3):
+    """이야기형 쇼츠(1/2): 열쇠로 바로 녹음 → google_raw/p1.wav → story_from_wav. 대본과 다르게 읽으면 다시 녹음하고, 통과한 소리는 다시 부르지 않는다"""
+    import json
+    m = json.load(open(meta, encoding="utf-8")); text = " ".join(m["say"].get(w, w) for x in m["scenes"] for w in x["voice"].split()); raw = os.path.join(out_dir, "google_raw"); os.makedirs(raw, exist_ok=True); wav, done = os.path.join(raw, "p1.wav"), os.path.join(raw, "p1.ok.txt")
+    if re.search(r"[0-9%]", text): raise SystemExit("say 표에 없는 숫자가 있음")
+    if not (os.path.exists(wav) and os.path.exists(done) and open(done, encoding="utf-8").read() == text):
+        for k in range(1, tries + 1):
+            v, sr = fetch(text, voice); sf.write(wav, v, sr); hw = heard(v, sr); _, rate = align(text, hw, len(v) / sr); more, lost = extras(text, hw), missing(text, hw); print(f"{os.path.basename(out_dir)} {k}번째: {len(v) / sr:.1f}초, 일치 {rate:.0%}", [x[2][:30] for x in more], [x[:30] for x in lost], flush=True)
+            if rate >= 0.9 and not more and not lost: open(done, "w", encoding="utf-8").write(text); break
+            os.replace(wav, os.path.join(raw, f"p1_bad{k}.wav"))
+        else: raise SystemExit("세 번 녹음했는데도 대본과 다름")
+    story_from_wav(wav, meta, out_dir, voice)
+
+
 def quiet_point(v, sr, a, b):
     """a~b초 사이에서 가장 조용한 곳(초)"""
     h = int(sr * 0.02); xs = range(int(a * sr), max(int(b * sr), int(a * sr) + 1), h); return min(xs, key=lambda x: float((v[max(x - 2 * h, 0):x + 2 * h] ** 2).mean())) / sr
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8"); ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.add_argument("--wav", nargs="+"); ap.add_argument("--chapters", nargs="+", help="롱폼: 소리마다 들어 있는 장(예: 0-2 3-5)"); ap.add_argument("--record", action="store_true", help="열쇠로 바로 녹음(--chapters와 같이)"); ap.add_argument("--only", type=int, nargs="+", help="이 번호 소리만 녹음하고 끝냄"); ap.add_argument("--meta"); ap.add_argument("--out-dir"); a = ap.parse_args()
-    if a.record:
+    sys.stdout.reconfigure(encoding="utf-8"); ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.add_argument("--wav", nargs="+"); ap.add_argument("--chapters", nargs="+", help="롱폼: 소리마다 들어 있는 장(예: 0-2 3-5)"); ap.add_argument("--record", action="store_true", help="열쇠로 바로 녹음(--chapters와 같이)"); ap.add_argument("--record-story", action="store_true", help="쇼츠: 열쇠로 바로 녹음"); ap.add_argument("--only", type=int, nargs="+", help="이 번호 소리만 녹음하고 끝냄"); ap.add_argument("--meta"); ap.add_argument("--out-dir"); a = ap.parse_args()
+    if a.record_story: record_story(a.meta, a.out_dir)
+    elif a.record:
         ws = record(a.meta, a.out_dir, a.chapters, only=a.only)
         if not a.only: longform_from_wavs(ws, a.meta, a.out_dir, a.chapters)
     elif a.wav and a.chapters: longform_from_wavs(a.wav, a.meta, a.out_dir, a.chapters)

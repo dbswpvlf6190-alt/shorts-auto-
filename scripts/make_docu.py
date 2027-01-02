@@ -4,7 +4,7 @@
 --shots 파일에는 IMG(그림 이름 → 경로), DOC(판결문 캡처 폴더), SHOTS(장면 목록), HUD(다섯 칸이 채워지는 때), CHAP(장 이름)이 있다.
 장면 = (장면 번호, 바뀌는 낱말 또는 None, 종류, 설정). 종류: img(사진) · split(양쪽 대립) · paper(유언장 종이) · doc(판결문·법 조문 실제 화면)
 설정: src, cam=[x,y,확대, x,y,확대], src_l/src_r, rows/fill/focus, doc/hl/head, tag(화면 왼쪽 위 구분표), dark, tr(들어오는 방식: cut·fade·push·zoom), ov=[겹쳐 그릴 것]
-ov: big(큰 글자) · opt(퀴즈) · vs(양쪽 비교) · line(연표) · list(차례 목록) · coins(돈 나누기) · chap(장 이름) · case(판결 번호) · stamp(도장처럼 찍히는 글자)
+ov: big(큰 글자) · opt(퀴즈) · vs(양쪽 비교) · line(연표) · list(차례 목록) · coins(돈 나누기) · cal(한 주 달력) · homes(집 세기) · chap(장 이름) · case(판결 번호) · stamp(도장처럼 찍히는 글자)
 글자 표시: {노랑} [빨강] <초록>. at = 그 낱말이 들릴 때 나온다. 효과음은 넣지 않는다."""
 import argparse, glob, importlib.util, json, math, os, re, subprocess, sys, time, wave
 from concurrent.futures import ProcessPoolExecutor
@@ -194,7 +194,9 @@ def draw_doc(s, t):
         if w > 2:
             reg = (int(b[0]) - 4, int(b[1]) + 4, int(b[0] + w) + 4, int(b[3]) - 2); part = c.crop(reg); c.paste(Image.composite(part, Image.new("RGB", part.size, (255, 226, 60)), part.convert("L").point(lambda v: 255 if v < 150 else 0)), reg[:2])
     p = box(cw, ch, (248, 249, 252), 255, None, 0, 18).copy(); p.paste(c, (48, 104)); d = ImageDraw.Draw(p); d.rounded_rectangle((0, 0, cw - 1, 74), 18, fill=NAVY + (255,)); d.rectangle((0, 40, cw - 1, 74), fill=NAVY + (255,))
-    d.text((40, 37), s["head"], font=font(38, 800), fill=GOLD + (255,), anchor="lm"); d.text((cw - 36, 37), "국가법령정보센터 실제 화면", font=font(28, 600), fill=(200, 210, 230, 255), anchor="rm")
+    site = s.get("site", "국가법령정보센터") + " 실제 화면"; hs = 38
+    while font(hs, 800).getlength(s["head"]) > cw - 100 - font(28, 600).getlength(site): hs -= 1
+    d.text((40, 37), s["head"], font=font(hs, 800), fill=GOLD + (255,), anchor="lm"); d.text((cw - 36, 37), site, font=font(28, 600), fill=(200, 210, 230, 255), anchor="rm")
     q = ease(t / 0.45); sh = Image.new("RGBA", (cw + 80, ch + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((40, 50, cw + 40, ch + 50), 20, fill=(0, 0, 0, 190)); z = (0.94 + 0.06 * q) * (1 + 0.028 * t / s["dur"])
     cy = 470 + 50 * (1 - q); put(im, _blur(cw, ch), W / 2 + 6, cy + 14, q, z); put(im, p, W / 2, cy, q, z); return im
 
@@ -309,6 +311,44 @@ def ov_coins(im, o, q):
     cap = o["caps"][0 if s1 == 0 else 1 if s2 == 0 else 2 if s3 == 0 else 3]; lab(cap, W / 2, y + h + 72, 1, 60)
 
 
+def ov_cal(im, o, q):
+    """한 주 달력: days=[날짜…], head=위 글, marks=[{i: 몇째 칸, l: 글, c, at}], band={i: 시작 칸, l, c, at}(그날부터 끝까지 칠한다)"""
+    t = q + o["t0"]; n = len(o["days"]); w, h = 206, 250; x0 = W / 2 - n * w / 2; y0 = o.get("y", 290); e = ease(q / 0.35)
+    put(im, box(n * w + 60, 520, (246, 243, 234), 246, None, 0, 26), W / 2, y0 + 178, e)
+    if e < 0.95: return
+    d = ImageDraw.Draw(im); d.rounded_rectangle((x0 - 30, y0 - 82, x0 + n * w + 30, y0 - 6), 24, fill=SEAL); d.rectangle((x0 - 30, y0 - 40, x0 + n * w + 30, y0 - 6), fill=SEAL); d.text((W / 2, y0 - 44), o["head"], font=font(46, 800), fill=WHITE, anchor="mm")
+    b = o.get("band")
+    if b and t > b["at"]:
+        k = smooth((t - b["at"]) / 0.8); c = COL[b.get("c", "gold")]; xa = x0 + b["i"] * w + 8; xb = xa + (n - b["i"]) * w * k - 16
+        if xb > xa + 30: d.rounded_rectangle((xa, y0 + 12, xb, y0 + h - 8), 18, fill=tuple(int(v * 0.35 + 250 * 0.65) for v in c), outline=c, width=6)
+    for i, (day, wk) in enumerate(o["days"]):
+        x = x0 + (i + 0.5) * w
+        if i: d.line((x0 + i * w, y0 + 6, x0 + i * w, y0 + h), fill=(206, 198, 180), width=3)
+        d.text((x, y0 + 42), wk, font=font(34, 700), fill=(200, 60, 50) if wk == "일" else (110, 104, 96), anchor="mm"); d.text((x, y0 + 138), day, font=font(92 if len(day) < 3 else 72), fill=INK, anchor="mm")
+    for m in o.get("marks", []):
+        k = t - m["at"]
+        if k < 0: continue
+        x = x0 + (m["i"] + 0.5) * w; c = COL[m.get("c", "gold")]; z = 1 + 0.5 * (1 - clamp(k / 0.18)) ** 2; d.ellipse((x - 74, y0 + 66, x + 74, y0 + 210), outline=c if c != GOLD else (214, 150, 0), width=9); put(im, pill(m["l"], 46, NAVY, WHITE if c == GOLD else c, 14, 20, 10, 255), x, y0 + h + 52, clamp(k / 0.15), z)
+    if b and t > b["at"] + 0.5: put(im, pill(b["l"], 46, COL[b.get("c", "gold")] if b.get("c") != "gold" else (214, 150, 0), WHITE, 14, 24, 8, 255), min(x0 + (b["i"] + n) * w / 2, x0 + n * w - 120), y0 + h + 134, ease((t - b["at"] - 0.5) / 0.3))
+
+
+def ov_homes(im, o, q):
+    """집 세기: items=[{l: 이름, d: 날짜, at, out: 사라지는 때, ghost: 분양권처럼 아직 집이 아님}]. 집이 하나씩 생기고, 판 집은 꺼진다"""
+    t = q + o["t0"]; its = o["items"]; n = len(its); z = o.get("z", 1.0 if n <= 4 else 0.62); w = 400 * z; y = o.get("y", 430); x0 = W / 2 - (n - 1) * w / 2
+    put(im, box(int(min(n * w + 120, 1800)), int(470 * z), (8, 12, 24), 185, None, 0, 30), W / 2, y + 20 * z, ease(q / 0.3)); d = ImageDraw.Draw(im)
+    if o.get("title"): put(im, text_layer(o["title"], 76), W / 2, y - 235 * z - 66, ease(q / 0.3))
+    for i, h in enumerate(its):
+        k = ease((t - h["at"]) / 0.35)
+        if k <= 0: continue
+        off = smooth((t - h["out"]) / 0.4) if h.get("out") is not None and t > h["out"] else 0; c = tuple(int(a + (b - a) * off) for a, b in zip(COL[h.get("c", "gold")], (78, 84, 100))); x = x0 + i * w; r = 92 * z * (0.7 + 0.3 * k); cy = y - 20 * z
+        roof = [(x - r * 1.3, cy - r * 0.15), (x, cy - r * 1.25), (x + r * 1.3, cy - r * 0.15)]; body_ = (x - r, cy - r * 0.15, x + r, cy + r)
+        if h.get("ghost"): d.line(roof + [roof[0]], fill=c, width=int(9 * z), joint="curve"); d.rectangle(body_, outline=c, width=int(9 * z))
+        else: d.polygon(roof, fill=c); d.rectangle(body_, fill=tuple(int(v * 0.82) for v in c)); d.rectangle((x - r * 0.24, cy + r * 0.3, x + r * 0.24, cy + r), fill=NAVY)
+        if off > 0.5: put(im, text_layer("X", int(190 * z), RED), x, cy, (off - 0.5) * 2)
+        if h.get("l"): put(im, text_layer(h["l"], int(58 * z), WHITE if off < 0.5 else (150, 156, 170)), x, cy + r + 52 * z, k)
+        if h.get("d"): put(im, text_layer(h["d"], int(48 * z), GOLD if off < 0.5 else (150, 156, 170)), x, cy + r + 118 * z, k)
+
+
 def ov_chap(im, o, q):
     a = ease(q / 0.5) * (1 - ease((q - o.get("hold", 2.6)) / 0.4))
     if a <= 0: return
@@ -319,16 +359,16 @@ def ov_case(im, o, q):
     put(im, pill(o["text"], 40, (10, 14, 26), GOLD, 12, 24, 10, 215), W - 60, 150, ease(q / 0.4), 1, "r")
 
 
-OV = dict(big=ov_big, stamp=ov_stamp, opt=ov_opt, vs=ov_vs, line=ov_line, list=ov_list, coins=ov_coins, chap=ov_chap, case=ov_case)
+OV = dict(big=ov_big, stamp=ov_stamp, opt=ov_opt, vs=ov_vs, line=ov_line, list=ov_list, coins=ov_coins, cal=ov_cal, homes=ov_homes, chap=ov_chap, case=ov_case)
 TAG = {"재연": ("재연 그림", (70, 78, 98), WHITE), "판결": ("판결문 내용", (18, 104, 66), WHITE), "원문": ("판결문 원문", (18, 104, 66), WHITE), "법": ("법 조문", (28, 74, 140), WHITE), "예시": ("계산 예시(가정)", (150, 92, 10), WHITE), "설명": ("이해를 돕는 그림", (70, 78, 98), WHITE), "의견": ("제작진 의견", (112, 54, 130), WHITE)}
 
 
 def hud(im, T, H_):
-    """오른쪽 위: 다섯 칸이 얼마나 찼는지. 이야기 속에서 칸이 채워질 때 같이 켜진다"""
+    """오른쪽 위: 칸이 얼마나 찼는지(HUD["names"]가 없으면 유언장 다섯 칸). 이야기 속에서 칸이 채워질 때 같이 켜진다"""
     on = [i for i, a in enumerate(H_["at"]) if T >= a]
     if not any(a <= T <= b for a, b in H_["show"]): return
-    w, g = 92, 8; x0 = W - 60 - 5 * w - 4 * g; d = ImageDraw.Draw(im)
-    for i, nm in enumerate(("도장", "주소", "날짜", "이름", "내용")):
+    ns = H_.get("names") or ("도장", "주소", "날짜", "이름", "내용"); w, g = H_.get("w", 92), 8; x0 = W - 60 - len(ns) * w - (len(ns) - 1) * g
+    for i, nm in enumerate(ns):
         x = x0 + i * (w + g); k = i in on; z = 1 + 0.25 * math.exp(-(T - H_["at"][i]) * 4) if k and T - H_["at"][i] < 2 else 1
         put(im, pill(nm, 32, (24, 150, 88) if k else (34, 42, 62), WHITE if k else (150, 160, 182), 10, int((w - font(32, 800).getlength(nm)) / 2), 5, 240 if k else 190), x + w / 2, 66, 1, z)
 
@@ -426,9 +466,10 @@ def build(M, per, total):
         raise SystemExit(f"{sc}번 장면에 '{key}' 낱말이 없습니다: {' '.join(x for *_, x in per[sc])}")
     S = []
     for sc, at, kind, o in M.SHOTS: S.append({**json.loads(json.dumps(o)), "kind": kind, "sc": sc, "t": 0.0 if not S else max(0, when(sc, at) if at is not None else per[sc][0][0] - 0.12)})
+    ends = [x["t"] for x in S[1:]] + [total]; short = [f"{i}번({x['sc']} {x['kind']}) {e - x['t']:.2f}초" for i, (x, e) in enumerate(zip(S, ends)) if e - x["t"] < 0.7]
+    if short: raise SystemExit("너무 짧은 장면: " + ", ".join(short))
     for i, s in enumerate(S):
         s["dur"] = round((S[i + 1]["t"] if i + 1 < len(S) else total) - s["t"], 3)
-        if s["dur"] < 0.7: raise SystemExit(f"{i}번 장면이 너무 짧습니다({s['dur']}초): {s['sc']} {s['kind']}")
         rel = lambda key: max(0.0, when(s["sc"], key, s["t"]) - s["t"])
         for k in ("src", "src_l", "src_r", "bg"):
             if k in s: s[k] = M.IMG(s[k])
@@ -439,11 +480,13 @@ def build(M, per, total):
             o["t0"] = rel(o["at"]) if isinstance(o.get("at"), str) else o.get("at", 0.0)
             for k in ("l_at", "r_at", "end"):
                 if isinstance(o.get(k), str): o[k] = rel(o[k])
-            for it in o.get("items", []) + o.get("pts", []): it["at"] = rel(it["at"]) if isinstance(it["at"], str) else it["at"]
+            for it in o.get("items", []) + o.get("pts", []) + o.get("marks", []) + ([o["band"]] if o.get("band") else []):
+                for k in ("at", "out"):
+                    if isinstance(it.get(k), str): it[k] = rel(it[k])
             if "st" in o: o["st"] = [rel(v) if isinstance(v, str) else v for v in o["st"]]
             if o.get("wait"): e = max(b for _, b, _ in per[s["sc"]]) - s["t"] + 0.1; o["wait"] = [e, min(s["dur"], e + 3.1)] if s["dur"] - e > 1.8 else None
             if o["k"] == "opt" and isinstance(o.get("o_at"), str): o["o_at"] = rel(o["o_at"]) - o["t0"]
-    return S, {"at": [when(*a) for a in M.HUD["at"]], "show": [[per[a][0][0], per[b][-1][1]] for a, b in M.HUD["show"]]}
+    return S, {"at": [when(*a) for a in M.HUD["at"]], "show": [[per[a][0][0], per[b][-1][1]] for a, b in M.HUD["show"]], **{k: M.HUD[k] for k in ("names", "w") if k in M.HUD}}
 
 
 def kind_of(s):

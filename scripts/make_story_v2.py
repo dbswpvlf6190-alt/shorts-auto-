@@ -2,6 +2,7 @@
   python scripts/make_story_v2.py --meta input/story/NN_*/meta.json --out-dir <폴더> [--still | --audio-only]
 scenes[].voice = 말, shots[] = 그 말 동안 나올 장면들. shot["at"] = 이 낱말이 나올 때 바뀐다(없으면 말 시작).
 shot kind: img(사진) · will(종이) · split(유족/대학 대립) · doc(판결문 실제 화면). in = 들어오는 방식(cut/punch/whip).
+img 위에 겹쳐 그리기(2027-01-02): cal(한 주 달력) · homes(집 세기) · word(도장처럼 찍히는 낱말, word_c = green/red) · dim(배경 어둡게). 안쪽의 at은 초 또는 낱말.
 cam = [시작 x, y, 확대, 끝 x, y, 확대] (x·y는 0~1). title 표시: {노랑} [빨강]. 자세한 규칙은 docs/growth/STORY_SHORT_TEMPLATE_V2.md.
 효과음은 하나도 쓰지 않는다(띵·휙·틱·쿵, 2026-12-31 사장님 "넘어갈때 특수 음향 틱 이런거 빼자"). 목소리와 박자 없는 낮은 배경음만."""
 import argparse, json, math, os, re, subprocess, sys, time
@@ -95,6 +96,47 @@ def stamp_at(im, c, t, z=1.0):
     im.paste(s, (int(c[0] - s.width / 2), int(c[1] - s.height / 2)), s)
 
 
+def over_cal(im, o, t):
+    """한 주 달력. days=[[날짜, 요일]…], marks=[{i, l, c, at}], band={i, c, at, l}"""
+    n = len(o["days"]); w = 940 / n; x0, y0 = 65, o.get("y", 690); d = ImageDraw.Draw(im); C = {"gold": (214, 150, 0), "red": SR_RED, "green": GREEN}
+    d.rounded_rectangle((x0 - 14, y0 - 96, x0 + 954, y0 + 370), 26, fill=(246, 243, 234)); d.rounded_rectangle((x0 - 14, y0 - 96, x0 + 954, y0 - 10), 26, fill=RED); d.rectangle((x0 - 14, y0 - 44, x0 + 954, y0 - 10), fill=RED); d.text((535, y0 - 54), o["head"], font=font(50, 800), fill=WHITE, anchor="mm")
+    b = o.get("band")
+    if b and t > b["at"]:
+        c = C[b.get("c", "gold")]; xa = x0 + b["i"] * w + 3; xb = xa + (n - b["i"]) * w * smooth((t - b["at"]) / 0.7) - 6
+        if xb > xa + 24: d.rounded_rectangle((xa, y0 + 4, xb, y0 + 176), 14, fill=tuple(int(v * 0.3 + 176) for v in c), outline=c, width=5)
+    for i, (day, wk) in enumerate(o["days"]):
+        x = x0 + (i + 0.5) * w; d.text((x, y0 + 34), wk, font=font(34, 700), fill=(200, 60, 50) if wk == "일" else (110, 104, 96), anchor="mm"); d.text((x, y0 + 110), day, font=font(66), fill=INK, anchor="mm")
+    for k in o.get("marks", []):
+        q = t - k["at"]
+        if q < 0: continue
+        x = x0 + (k["i"] + 0.5) * w; c = C[k.get("c", "gold")]; d.ellipse((x - 54, y0 + 58, x + 54, y0 + 166), outline=c, width=8); f = font(44, 800); tw = d.textlength(k["l"], font=f); y = y0 + 222 + 74 * k.get("row", 0); bx = min(max(x - tw / 2 - 16, x0), x0 + 940 - tw - 32); z = 10 * (1 - min(q / 0.15, 1)); d.rounded_rectangle((bx - z, y - 34 - z, bx + tw + 32 + z, y + 34 + z), 12, fill=c); d.text((bx + tw / 2 + 16, y - 2), k["l"], font=f, fill=WHITE, anchor="mm")
+
+
+def over_homes(im, o, t):
+    """집 세기. items=[{l, d, at, out, ghost, c}]"""
+    its = o["items"]; n = len(its); per = min(n, 4); rows = (n + per - 1) // per; w = 940 / per; y0 = o.get("y", 760); d = ImageDraw.Draw(im); C = {"gold": GOLD, "red": SR_RED, "green": (60, 214, 130), "white": WHITE}; step = 210 if not its[0].get("l") else 400
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle((51, y0 - 190, 1019, y0 - 190 + step * rows + 30), 30, fill=(8, 12, 24, 190)); im.paste(lay, (0, 0), lay)
+    for i, h in enumerate(its):
+        q = ease((t - h["at"]) / 0.3) if t > h["at"] else 0
+        if q <= 0: continue
+        off = smooth((t - h["out"]) / 0.35) if h.get("out") is not None and t > h["out"] else 0; c = tuple(int(a + (b - a) * off) for a, b in zip(C[h.get("c", "gold")], (78, 84, 100))); x = 65 + (i % per + 0.5) * w; y = y0 + step * (i // per); r = (80 if step == 400 else 62) * (0.7 + 0.3 * q)
+        roof = [(x - r * 1.3, y - r * 0.15), (x, y - r * 1.25), (x + r * 1.3, y - r * 0.15)]; b = (x - r, y - r * 0.15, x + r, y + r)
+        if h.get("ghost"): d.line(roof + [roof[0]], fill=c, width=8, joint="curve"); d.rectangle(b, outline=c, width=8)
+        else: d.polygon(roof, fill=c); d.rectangle(b, fill=tuple(int(v * 0.82) for v in c)); d.rectangle((x - r * 0.24, y + r * 0.3, x + r * 0.24, y + r), fill=(20, 24, 40))
+        if off > 0.5: d.line((x - r, y - r, x + r, y + r), fill=SR_RED, width=20); d.line((x - r, y + r, x + r, y - r), fill=SR_RED, width=20)
+        if h.get("l"): d.text((x, y + r + 42), h["l"], font=font(54), fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=(12, 11, 13))
+        if h.get("d"): d.text((x, y + r + 100), h["d"], font=font(48), fill=GOLD, anchor="mm", stroke_width=6, stroke_fill=(12, 11, 13))
+
+
+def over_word(im, s, c, t, y):
+    p = min(t / 0.16, 1)
+    if p <= 0: return
+    size = 190
+    while font(size).getlength(s) > 760: size -= 4
+    w, h = int(font(size).getlength(s)) + 110, int(size * 1.55); k = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(k); d.rounded_rectangle((8, 8, w - 9, h - 9), 30, fill=(10, 12, 20, 165), outline=c + (255,), width=16); d.text((w / 2, h / 2 - size * 0.04), s, font=font(size), fill=c + (255,), anchor="mm")
+    z = 1 + 1.1 * (1 - p) ** 2; k = k.rotate(5, expand=True, resample=Image.BICUBIC); k = k.resize((int(k.width * z), int(k.height * z)), Image.BILINEAR); im.paste(k, (int(535 - k.width / 2), int(y - k.height / 2)), k)
+
+
 def draw(sh, m, t, dur, folder):
     """장면 한 장(자막 빼고). 언제 불러도 같은 그림이 나온다"""
     k = sh["kind"]; q = min(max(t / max(dur, 0.1), 0), 1); im = None
@@ -103,6 +145,10 @@ def draw(sh, m, t, dur, folder):
         a = sh["cam"]; e = 0.55 * ease(q * 1.5) + 0.45 * q; cam = [a[i] + (a[i + 3] - a[i]) * e for i in range(3)]
     if k == "img":
         im, _ = crop(photo(os.path.join(folder, sh["src"])), *cam); im.paste((8, 7, 9), (0, 0), shade())
+        if sh.get("dim"): im = ImageEnhance.Brightness(im).enhance(1 - sh["dim"])
+        if sh.get("cal"): over_cal(im, sh["cal"], t)
+        if sh.get("homes"): over_homes(im, sh["homes"], t)
+        if sh.get("word"): over_word(im, sh["word"], (60, 214, 130) if sh.get("word_c") == "green" else SR_RED, t - 0.05, sh.get("word_y", 820))
     elif k == "will":
         w = sh.get("write"); wr = 1.0 if not w else round((w[0] + (w[1] - w[0]) * min(q * 1.25, 1)) * 30) / 30
         n = 0 if not sh.get("checks") else 3 if sh.get("choice") else min(int(max(t - 0.05, 0) / 0.28), 3)
@@ -234,7 +280,11 @@ def main():
     total = len(voice) / sr; shots = []
     for x, ws in zip(sc, words):
         for s in x["shots"]:
-            st = ws[0][0] if not s.get("at") else next(w[0] for w in ws if w[2] == s["at"]); shots.append({**s, "start": max(st - 0.05, 0), "em": x["em"], "caps": chunks(ws), "said": ws[-1][1]})
+            st = ws[0][0] if not s.get("at") else next(w[0] for w in ws if w[2] == s["at"]); s = json.loads(json.dumps(s))
+            for it in s.get("cal", {}).get("marks", []) + s.get("homes", {}).get("items", []) + [b for b in [s.get("cal", {}).get("band")] if b]:
+                for kk in ("at", "out"):
+                    if isinstance(it.get(kk), str): it[kk] = max(next(w[0] for w in ws if w[2] == it[kk]) - st, 0)
+            shots.append({**s, "start": max(st - 0.05, 0), "em": x["em"], "caps": chunks(ws), "said": ws[-1][1]})
     shots[0]["start"] = 0.0
     for s, e in zip(shots, [s["start"] for s in shots[1:]] + [total]): s["dur"] = e - s["start"]
     fx = voice.copy(); stamp = next(s["start"] for s in shots if s.get("stamp"))

@@ -223,7 +223,7 @@ def chunks(words, lim=15):
 
     def cut(g):
         if size(g) <= lim or len(g) < 3: return [g]
-        i = min(range(1, len(g)), key=lambda i: abs(size(g[:i]) - size(g[i:])) + (4 if len(g[i - 1][2]) == 1 else 0)); return cut(g[:i]) + cut(g[i:])
+        i = min(range(1, len(g)), key=lambda i: abs(size(g[:i]) - size(g[i:])) + (4 if len(g[i - 1][2]) == 1 else 0) + (8 if re.match(r"(날|채|달|뒤|해|때|수|것|번째|지|등|된|하면)(부터|까지|도|라고|에서|에|를|을|가|이|은|는|보다|인지보다|였다|일까요)?[.,?!]?$", g[i][2]) else 0)); return cut(g[:i]) + cut(g[i:])
     return [c for g in out for c in cut(g)]
 
 

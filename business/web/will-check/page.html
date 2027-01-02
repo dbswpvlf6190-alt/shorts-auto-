@@ -39,7 +39,7 @@ section{margin-top:2.1rem}section h2{font-size:1.35rem}
 <main class="in" id="app"></main>
 <script>
 'use strict';
-var VIDEO=''; // 24번 공개 뒤 영상 주소를 넣으면 결과 화면에 단추가 생긴다
+var VIDEO='https://youtu.be/DCEhuwHIiT0'; // 24번 공개 뒤 영상 주소를 넣으면 결과 화면에 단추가 생긴다
 var N=['내용','날짜','주소','이름','도장'];
 var Q=[
  {q:'내용을 전부 손으로 썼나요?',h:'제목부터 마지막 줄까지 모두 본인 글씨여야 해요.',o:[['g','전부 손으로 썼다'],['r','컴퓨터로 친 부분이 있다','복사한 종이도 여기예요'],['y','잘 모르겠어요']],
@@ -69,7 +69,7 @@ function ask(){var x=Q[i];show('<p class="num">'+(i+1)+'번째 칸, '+N[i]+'</p>
 function todo(t,a){return'<section><h2>'+t+'</h2><ul class="todo">'+a.map(function(x){return'<li><label><input type="checkbox"><span>'+x+'</span></label></li>'}).join('')+'</ul></section>'}
 var MINE=['고친 글자가 있으면, 고친 자리도 직접 쓰고 도장을 찍었다','예전에 쓴 유언장이 있는지 확인했다','믿을 수 있는 사람이 보관 장소를 안다','적어 둔 집이나 땅을 팔았다면 유언장도 새로 썼다'];
 var FAM=['종이와 봉투를 고치거나 버리지 않고 그대로 두었다','돌아가셨다면, 지체 없이 법원에 내고 검인을 청구한다','다른 유언장이 더 있는지 찾아보았다','효력이 있는지는 변호사에게 확인한다'];
-function foot(){return'<section><h2>종이로 챙겨 두세요</h2>'+(VIDEO?'<a class="go" href="'+VIDEO+'">영상으로 자세히 보기</a>':'')+'<a class="go'+(VIDEO?' w2':'')+'" href="checklist.pdf" download="유언장_작성_전_체크리스트.pdf">무료 체크리스트 받기 (PDF)</a><button class="go w2" id="sh">가족에게 보내기</button><p class="msg" id="m" role="status"></p><button class="back" id="re">처음부터 다시</button></section><p class="note">2026년 12월 31일에 확인한 법과 판결 기준입니다. 민법 제1066조, 제1091조, 대법원 2006다25103, 2012다71688, 2009다9768, 97다38510 판결을 참고했습니다. 변호사가 쓰거나 검수한 자료가 아니며, 내 유언장이 유효한지 판단해 드리지 않습니다. 재산이 여러 곳에 있거나 가족 사정이 복잡하면 변호사나 공증 사무소에 확인하세요.</p>'}
+function foot(){return'<section><h2>종이로 챙겨 두세요</h2><a class="go" href="checklist.pdf" download="유언장_작성_전_체크리스트.pdf">무료 체크리스트 받기 (PDF)</a>'+(VIDEO?'<a class="go w2" href="'+VIDEO+'">영상으로 자세히 보기</a>':'')+'<button class="go w2" id="sh">가족에게 보내기</button><p class="msg" id="m" role="status"></p><button class="back" id="re">처음부터 다시</button></section><p class="note">2026년 12월 31일에 확인한 법과 판결 기준입니다. 민법 제1066조, 제1091조, 대법원 2006다25103, 2012다71688, 2009다9768, 97다38510 판결을 참고했습니다. 변호사가 쓰거나 검수한 자료가 아니며, 내 유언장이 유효한지 판단해 드리지 않습니다. 재산이 여러 곳에 있거나 가족 사정이 복잡하면 변호사나 공증 사무소에 확인하세요.</p>'}
 function wire(){document.getElementById('re').onclick=start;document.getElementById('sh').onclick=function(){var u=location.href.split('#')[0],m=document.getElementById('m');if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){m.textContent='주소를 복사했어요. 문자나 카톡에 붙여 넣으세요.'},function(){m.textContent='주소를 복사하지 못했어요. 주소창의 주소를 보내 주세요.'});else m.textContent='주소창의 주소를 복사해서 보내 주세요.'}}
 function result(){i=7;var red=[],yel=[];A.forEach(function(a,k){if(a==='r')red.push(k);else if(a!=='g')yel.push(k)});
  var nm=function(a){return a.map(function(k){return N[k]}).join(', ')};
